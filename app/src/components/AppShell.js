@@ -1,7 +1,7 @@
 import{useEffect,useState}from'react';import{useNavigate,useLocation}from'react-router-dom';
 import{useAuth}from'../context/AuthContext';
-import{LayoutDashboard,Zap,Map,TrendingUp,MessageSquare,Award,LogOut,User,Sun,Moon,Landmark}from'lucide-react';
-const NAV=[{path:'/dashboard',icon:LayoutDashboard,label:'Overview',color:'#111111'},{path:'/analyze',icon:Zap,label:'AI Skill Scan',color:'#111111'},{path:'/roadmap',icon:Map,label:'Roadmap Generator',color:'#111111'},{path:'/market',icon:TrendingUp,label:'Market Intel',color:'#111111'},{path:'/chat',icon:MessageSquare,label:'AI Mentor',color:'#111111'},{path:'/badges',icon:Award,label:'Achievements',color:'#111111'}];
+import{LayoutDashboard,Zap,Map,TrendingUp,MessageSquare,Award,LogOut,User,Sun,Moon,Landmark,BookOpen}from'lucide-react';
+const NAV=[{path:'/dashboard',icon:LayoutDashboard,label:'Overview',color:'#111111'},{path:'/courses',icon:BookOpen,label:'Courses',color:'#268271'},{path:'/analyze',icon:Zap,label:'AI Skill Scan',color:'#111111'},{path:'/roadmap',icon:Map,label:'Roadmap Generator',color:'#111111'},{path:'/market',icon:TrendingUp,label:'Market Intel',color:'#111111'},{path:'/chat',icon:MessageSquare,label:'AI Mentor',color:'#111111'},{path:'/badges',icon:Award,label:'Achievements',color:'#111111'}];
 export function Logo({size=28}){return<svg width={size} height={size} viewBox="0 0 100 100" fill="none"><path d="M15 45 Q22 72 50 80 Q28 70 20 50 Z" fill="#2B9E96"/><path d="M85 45 Q78 72 50 80 Q72 70 80 50 Z" fill="#E8601A"/><path d="M50 12 L50 78 M37 32 L50 19 L63 32 M37 50 L50 37 L63 50" stroke="#4A9E3A" strokeWidth="5.5" strokeLinecap="round"/></svg>;}
 export default function AppShell({children}){
   const{user,logout}=useAuth();const navigate=useNavigate();const{pathname}=useLocation();const[dark,setDark]=useState(()=>localStorage.getItem('mg_theme')==='dark');
@@ -20,7 +20,7 @@ export default function AppShell({children}){
     <div className="app-shell">
       <aside className="sidebar">
         <div className="ss">Main</div>
-        {NAV.map(n=><button key={n.path} className={'si '+(pathname===n.path?'active':'')} onClick={()=>navigate(n.path)}><div className="si-icon" style={{background:pathname===n.path?n.color+'12':'transparent'}}><n.icon size={16} color={pathname===n.path?n.color:'var(--muted)'}/></div>{n.label}</button>)}
+        {NAV.map(n=><button key={n.path} className={'si '+((pathname===n.path||pathname.startsWith(n.path+'/'))?'active':'')} onClick={()=>navigate(n.path)}><div className="si-icon" style={{background:(pathname===n.path||pathname.startsWith(n.path+'/'))?n.color+'12':'transparent'}}><n.icon size={16} color={(pathname===n.path||pathname.startsWith(n.path+'/'))?n.color:'var(--muted)'}/></div>{n.label}</button>)}
         <div className="ss">Account</div>
         <button className={'si '+(pathname==='/profile'?'active':'')} onClick={()=>navigate('/profile')}><div className="si-icon"><User size={16} color={pathname==='/profile'?'var(--teal)':'var(--muted)'}/></div>Profile</button>
         <button className="si" onClick={logout} style={{color:'var(--muted2)'}}><div className="si-icon"><LogOut size={16} color="var(--muted2)"/></div>Sign Out</button>

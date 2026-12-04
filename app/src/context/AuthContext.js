@@ -62,6 +62,12 @@ export function AuthProvider({ children }) {
       },
       body: o.body ? JSON.stringify(o.body) : undefined,
     });
+    if (r.status === 401 && tok && localStorage.getItem('mg_tok') === tok) {
+      localStorage.removeItem('mg_tok');
+      localStorage.removeItem('mg_usr');
+      setToken(null);
+      setUser(null);
+    }
     const d = await r.json();
     if (!r.ok) throw new Error(d.error || 'Request failed');
     return d;

@@ -204,6 +204,8 @@ function auth(req, res, next) {
 }
 
 // ─── User Routes ──────────────────────────────────────────────────────────────
+app.use('/api', require('./courses/routes').courseRoutes(db, auth));
+
 app.get('/api/me', auth, (req, res) => res.json(safe(req.user)));
 
 app.put('/api/me', auth, (req, res) => {
@@ -318,12 +320,12 @@ app.get('/', (req, res) => {
 app.use(express.static(BUILD));
 
 // React app routes — these serve React's index.html (NOT the landing page)
-['/auth', '/dashboard', '/analyze', '/roadmap', '/market', '/chat', '/badges', '/profile'].forEach(r =>
+['/auth', '/dashboard', '/analyze', '/roadmap', '/market', '/chat', '/badges', '/profile', '/courses', '/courses/:course', '/verify/:id'].forEach(r =>
   app.get(r, (req, res) => res.sendFile(path.join(BUILD, 'index.html')))
 );
 
 const PORT = process.env.PORT || 3001;
-app.listen(PORT, () => {
+app.listen(PORT, process.env.HOST, () => {
   console.log('\n✅  MARGDARSHAK → http://localhost:' + PORT);
   console.log('🗃️  Database: ' + (db ? 'SQLite (margdarshak.db) — data persists across restarts' : 'In-memory (install better-sqlite3 for persistence)'));
   console.log('🤖  AI: ' + (HAS_KEY ? 'Gemini Live ✨' : 'Prototype mode (smart fallbacks) 🔧'));

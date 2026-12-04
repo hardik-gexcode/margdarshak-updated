@@ -1,0 +1,154 @@
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const express = require('express');
+const Database = require('better-sqlite3');
+const { courseRoutes } = require('./routes');
+const catalog = require('./catalog');
+
+async function fixture(t, course = catalog[0]) {
+  const db = new Database(':memory:');
+  let now = 100000;
+  const app = express();
+  app.use(express.json());
+  app.use('/api', courseRoutes(db, (req, res, next) => {
+    const id = req.get('authorization');
+    if (!id) return res.sendStatus(401);
+    req.user = { id, name: 'Example Learner' };
+    next();
+  }, () => now));
+  const server = app.listen(0, '127.0.0.1');
+  await new Promise(resolve => server.once('listening', resolve));
+  t.after(async () => {
+    await new Promise(resolve => server.close(resolve));
+    db.close();
+  });
+  const origin = 'http://127.0.0.1:' + server.address().port;
+  async function api(path, body, user = 'first') {
+    const headers = { 'Content-Type': 'application/json' };
+    if (user) headers.authorization = user;
+    const response = await fetch(origin + '/api' + path, {
+      method: body === undefined ? 'GET' : 'POST', headers, body: JSON.stringify(body),
+    });
+    const type = response.headers.get('content-type') || '';
+    return { status: response.status, data: type.includes('json') ? await response.json() : await response.text() };
+  }
+  const base = '/courses/' + course.id;
+  const route = lecture => base + '/lectures/' + lecture.id;
+  async function play(lecture, position) {
+    const { status, data } = await api(route(lecture) + '/play', { position });
+    assert.equal(status, 200); return data.token;
+  }
+  async function progress(lecture, token, position, elapsed, event = 'tick') {
+    now += Math.round(elapsed * 1000);
+    return api(route(lecture) + '/progress', { token, position, event });
+  }
+  async function watchEnd(lecture, seconds) {
+    let position = lecture.duration - seconds;
+    const token = await play(lecture, position);
+    while (position < lecture.duration) {
+      const delta = Math.min(20, lecture.duration - position);
+      position += delta;
+      const { status } = await progress(lecture, token, position, delta, position === lecture.duration ? 'ended' : 'tick');
+      assert.equal(status, 200);
+    }
+  }
+  return { api, base, route, play, progress, watchEnd };
+}
+
+test('sign-in, enrollment, lecture allowlist, and server-side quiz permissions', async t => {
+  const { api, base, route } = await fixture(t);
+  const lesson = catalog[0].lectures[0];
+  assert.equal((await api('/courses', undefined, '')).status, 401);
+  assert.equal((await api(route(lesson) + '/play', { position: 0 })).status, 403);
+  assert.equal((await api(base + '/enroll', {})).data.enrolled, true);
+  assert.equal((await api(base + '/enroll', {})).data.enrolled, true);
+  assert.equal((await api(base, undefined, 'second')).data.enrolled, false);
+  assert.equal((await api(base + '/lectures/unknown/play', { position: 0 })).status, 404);
+  assert.equal((await api(route(lesson) + '/play', { position: -1 })).status, 400);
+  assert.equal((await api(route(lesson) + '/checkpoint', { answers: [0, 1] })).status, 403);
+  assert.equal((await api(route(lesson) + '/checkpoint', { answers: [false] })).status, 400);
+  assert.equal((await api(base)).data.lectures[0].questions, undefined);
+  assert.equal((await api('/certificates/unknown', undefined, '')).status, 404);
+});
+
+test('only unique observed intervals count, with one player across courses', async t => {
+  const { api, base, play, progress } = await fixture(t);
+  const lesson = catalog[0].lectures[0];
+  await api(base + '/enroll', {});
+  const token = await play(lesson, 0);
+  assert.equal((await progress(lesson, token, 10, 10)).data.watched, 10);
+  assert.equal((await progress(lesson, token, 300, 1)).data.watched, 10);
+  assert.equal((await progress(lesson, token, 307, 7)).data.watched, 17);
+  assert.equal((await progress(lesson, token, 5, 1)).data.watched, 17);
+  assert.equal((await progress(lesson, token, 10, 5)).data.watched, 17);
+  assert.equal((await progress(lesson, token, 20, 40)).data.watched, 17);
+  const other = catalog[1];
+  await api('/courses/' + other.id + '/enroll', {});
+  await api('/courses/' + other.id + '/lectures/' + other.lectures[0].id + '/play', { position: 0 });
+  assert.equal((await progress(lesson, token, 25, 5)).status, 409);
+  assert.equal((await api(base)).data.watched, 17);
+});
+
+test('every checkpoint and both inclusive 80% thresholds gate one immutable public certificate', async t => {
+  const course = catalog[1];
+  const { api, base, route, play, progress, watchEnd } = await fixture(t, course);
+  await api(base + '/enroll', {});
+  const total = course.lectures.reduce((sum, l) => sum + l.duration, 0);
+  const exact = total * 0.8;
+  const lengths = course.lectures.map(l => l.duration);
+  lengths[4] = 100;
+  lengths[3] = exact - 1 - lengths[0] - lengths[1] - lengths[2] - lengths[4];
+  for (const [i, l] of course.lectures.entries()) {
+    await watchEnd(l, lengths[i]);
+    const lesson = (await api(base)).data.lectures[i];
+    assert.ok(lesson.ended);
+    assert.ok(lesson.questions.every(q => !('answer' in q)));
+    if (i === 4) continue;
+    const answers = l.questions.map(q => q.answer);
+    if (i === 0) answers[0] = (answers[0] + 1) % l.questions[0].options.length;
+    assert.equal((await api(route(l) + '/checkpoint', { answers })).data.course.certificateId, null);
+  }
+  const final = course.lectures[4];
+  const wrong = final.questions.map(q => (q.answer + 1) % q.options.length);
+  let result = (await api(route(final) + '/checkpoint', { answers: wrong })).data.course;
+  assert.equal(result.correct, 7);
+  assert.equal(result.submitted, 5);
+  assert.equal(result.watched, Math.round((exact - 1) * 1000) / 1000);
+  assert.equal(result.certificateId, null);
+  const passing = [final.questions[0].answer, wrong[1]];
+  result = (await api(route(final) + '/checkpoint', { answers: passing })).data.course;
+  assert.equal(result.correct, 8); assert.equal(result.certificateId, null);
+  const token = await play(final, 0);
+  result = (await progress(final, token, 1, 1, 'stop')).data;
+  assert.equal(result.watched, exact);
+  assert.ok(result.certificateId);
+  const record = (await api('/certificates/' + result.certificateId, undefined, '')).data;
+  assert.equal(record.recipient, 'Example Learner');
+  assert.equal(record.total, total); assert.equal(record.correct, 8);
+  assert.ok(!('learner' in record));
+  const retry = (await api(route(final) + '/checkpoint', { answers: wrong })).data.course;
+  assert.equal(retry.correct, 8);
+  assert.equal(retry.certificateId, record.id);
+  await api(route(final) + '/checkpoint', { answers: final.questions.map(q => q.answer) });
+  assert.deepEqual((await api('/certificates/' + record.id, undefined, '')).data, record);
+  const qr = await api('/certificates/' + record.id + '/qr', undefined, '');
+  assert.equal(qr.status, 200); assert.match(qr.data, /<svg/);
+});
+
+test('full watch time and a passing score still require the final checkpoint', async t => {
+  const course = catalog[1];
+  const { api, base, route, watchEnd } = await fixture(t, course);
+  await api(base + '/enroll', {});
+  for (const lecture of course.lectures) await watchEnd(lecture, lecture.duration);
+  for (const [index, lecture] of course.lectures.slice(0, 4).entries()) {
+    const answers = lecture.questions.map(q => q.answer);
+    const result = (await api(route(lecture) + '/checkpoint', { answers })).data.course;
+    assert.equal(result.submitted, index + 1);
+    assert.equal(result.certificateId, null);
+  }
+  const missing = (await api(base)).data;
+  assert.equal(missing.correct, 8); assert.equal(missing.watched, missing.total);
+  const final = course.lectures[4];
+  const complete = (await api(route(final) + '/checkpoint', { answers: final.questions.map(q => q.answer) })).data.course;
+  assert.ok(complete.certificateId);
+});

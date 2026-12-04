@@ -26,6 +26,24 @@ That's it. Landing page + React app + API all on **one port (3001)**.
 
 ---
 
+## Course portal
+
+Open **Courses** from the landing page or learner dashboard. Signing in returns the learner to the course they selected. The portal works independently of the Gemini API key.
+
+| Margdarshak course | NPTEL lecture source | Lectures |
+| --- | --- | --- |
+| Algorithms with Python | Programming, Data Structures and Algorithms Using Python, week 1 | 4 |
+| Relational database foundations | Data Base Management System, week 1 | 5 |
+| Querying data with SQL | Data Base Management System, week 2 | 5 |
+
+Each course uses the official videos listed in its NPTEL syllabus. Each lecture ends with two original Margdarshak questions. Learners can retry checkpoints. Their best complete attempt per lecture counts toward the overall score.
+
+The server issues one **Margdarshak certificate of completion** after all lectures end, every checkpoint is submitted, the overall score reaches 80%, and unique watched video time reaches 80% of the total runtime. Playback samples are bounded by elapsed time and overlapping segments count once. Enrollment, progress, and issued records persist in the application's SQLite database.
+
+On deployment, use a persistent disk for `DB_PATH` and set `PUBLIC_BASE_URL` to the site's public HTTPS origin before printing certificates. The QR links to `/verify/:id`, where anyone can view the issued record without signing in. The certificate can be printed or saved as PDF. Issuance and verification run on the Margdarshak server.
+
+Run the portal integration tests from the repository root with `node --test courses/routes.test.js`.
+
 ## 🔑 Getting Your Free Gemini API Key (30 seconds)
 
 1. Go to → https://aistudio.google.com/app/apikey

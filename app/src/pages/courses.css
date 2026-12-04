@@ -1,0 +1,128 @@
+.cp, .cp-dialog, .cp-verification {
+  --cp-paper: #fff; --cp-ink: #192d30; --cp-muted: #52676a; --cp-line: #d8e2df;
+  --cp-accent: #156854; --cp-soft: #eff6f2;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--cp-ink);
+}
+:root[data-theme="dark"] .cp, :root[data-theme="dark"] .cp-dialog {
+  --cp-paper: #192323; --cp-ink: #eff5f2; --cp-muted: #b2c8c1; --cp-line: #384b46;
+  --cp-accent: #94e3bb; --cp-soft: #22342d;
+}
+.main:has(> .cp) {min-width:0}
+.cp {max-width:1160px; margin:auto; min-width:0; padding-bottom:32px}
+.cp a, .cp-verification a {color:inherit}
+.cp-heading {padding:30px 0 28px; border-bottom:1px solid var(--cp-line)}
+.cp-heading h1 {font-size:clamp(35px,5vw,62px); letter-spacing:-.055em; line-height:1.05; margin:13px 0}
+.cp-heading p, .cp-card-body>p, .cp-enroll p, .cp-progress>p, .cp-empty p, .cp-result p {color:var(--cp-muted); line-height:1.55}
+.cp-heading p {font-size:16px; max-width:660px}
+.cp-label {display:inline-flex; align-items:center; gap:7px; font-size:11px; font-weight:750; letter-spacing:.095em; text-transform:uppercase; color:var(--cp-accent)}
+.cp-filters {display:flex; gap:5px; margin:22px 0; flex-wrap:wrap}
+.cp-filters button, .cp button, .cp-dialog button, .cp-verification button {font-family:inherit; cursor:pointer}
+.cp-filters button {border:1px solid transparent; border-radius:24px; padding:8px 14px; background:transparent; color:var(--cp-muted); font-weight:650}
+.cp-filters button[aria-pressed="true"] {background:var(--cp-soft); color:var(--cp-accent); border-color:var(--cp-line)}
+.cp-filters b {margin-left:5px; font-size:11px}
+.cp-grid {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr)); gap:18px}
+.cp-card, .cp-outline, .cp-lesson, .cp-progress, .cp-empty {border:1px solid var(--cp-line); border-radius:18px; background:var(--cp-paper); overflow:hidden; min-width:0}
+.cp-card {display:flex; flex-direction:column}
+.cp-cover {height:140px; display:grid; place-content:center; position:relative; isolation:isolate; overflow:hidden; color:#fff;
+  background-color:#124b49; background-image:linear-gradient(#ffffff0e 1px,transparent 1px),linear-gradient(90deg,#ffffff0e 1px,transparent 1px); background-size:19px 19px}
+.cp-cover.relational-foundations {background-color:#303b62}
+.cp-cover.querying-with-sql {background-color:#68432d}
+.cp-code {transform:rotate(-4deg); padding:12px 23px; font:600 15px/1.55 "SFMono-Regular",Consolas,monospace; letter-spacing:.02em; border:1px solid #ffffff42; border-radius:7px; background:#03272b66; box-shadow:5px 6px 0 #0002}
+.cp-code span,.cp-code i {color:#abebce; font-style:normal}
+.querying-with-sql .cp-code {transform:rotate(3deg); background:#452c1e77}
+.querying-with-sql .cp-code span,.querying-with-sql .cp-code i {color:#ffd397}
+.cp-schema {display:flex; align-items:center; transform:rotate(-3deg); font:12px/1.5 Consolas,monospace}
+.cp-schema div {border:1px solid #abbbe495; border-radius:6px; background:#223052; overflow:hidden}
+.cp-schema b,.cp-schema small {display:block; padding:1px 10px}
+.cp-schema b {background:#596792; padding-block:4px}
+.cp-card-body {flex:1; display:flex; flex-direction:column; padding:22px}
+.cp-card-body h2 {font-size:23px; line-height:1.15; letter-spacing:-.04em; margin:9px 0}
+.cp-card-body h2 a {text-decoration:none}
+.cp-card-body>p {font-size:14px; margin:0 0 19px}
+.cp-credit {font-size:12px; font-weight:650; margin-top:auto}
+.cp-meta,.cp-lesson-footer,.cp-buttons {display:flex; align-items:center; gap:14px; flex-wrap:wrap}
+.cp-meta {font-size:12px; margin-top:12px; color:var(--cp-muted)}
+.cp-meta span,.cp-lesson-footer span,.cp-progress-title,.cp-verified {display:flex; align-items:center; gap:7px}
+.cp-card-link, .cp-back, .cp-source, .cp-btn {display:inline-flex; align-items:center; gap:8px; text-decoration:none; font-weight:650}
+.cp-card-link {justify-content:space-between; margin-top:17px; padding-top:14px; border-top:1px solid var(--cp-line); font-size:14px}
+.cp-enrolled {font-size:12px; color:var(--cp-accent); padding-top:12px}
+.cp-back,.cp-source {font-size:13px}
+.cp .cp-source {color:var(--cp-accent); margin-top:8px}
+.cp-heading.detail {padding:22px 0}
+.detail .cp-credit {margin-top:13px}
+.cp-btn {border:0; border-radius:9px; background:#145d4e; color:white !important; padding:10px 16px; font-family:inherit; font-weight:650; font-size:14px; line-height:1.4; justify-content:center; width:fit-content}
+.cp-btn:hover {background:#0a493d}
+.cp-btn.secondary {background:var(--cp-soft); color:var(--cp-accent) !important}
+.cp-btn:disabled {opacity:.6}
+.cp-enroll {display:flex; justify-content:space-between; align-items:center; gap:18px; flex-wrap:wrap; background:var(--cp-soft); padding:20px; margin-top:18px; border-radius:14px}
+.cp-enroll p,.cp-progress>p {font-size:13px; margin-top:5px}
+.cp-classroom {display:grid; grid-template-columns:minmax(0,1.9fr) minmax(218px,1fr); gap:17px; margin:20px 0; align-items:start}
+.cp-classroom.preview {display:block}
+.cp-lesson-head, .cp-outline>h2 {padding:18px 20px}
+.cp-lesson h2,.cp-outline h2,.cp-progress h2,.cp-empty h2 {font-size:20px; letter-spacing:-.03em}
+.cp-lesson h2 {margin-top:4px}
+.cp-player, .cp-paused {aspect-ratio:16/9; min-height:200px; width:100%; background:#102521}
+.cp-player iframe {display:block; width:100%; height:100%; border:0}
+.cp-paused {display:grid; align-content:center; justify-items:center; gap:8px; color:#dbefe6}
+.cp-lesson-footer {padding:14px 18px; justify-content:space-between; font-size:12px; color:var(--cp-muted)}
+.cp-lesson-footer small {font-size:12px}
+.cp-text-btn,.cp-alert button {color:var(--cp-accent); font-weight:700; font-size:13px; border:0; background:transparent; text-decoration:underline; text-underline-offset:3px}
+.cp-outline ol {margin:0; padding:0 8px 8px; list-style:none}
+.cp-outline li button {width:100%; display:flex; text-align:left; align-items:center; padding:12px; gap:10px; background:transparent; border:1px solid transparent; border-radius:9px; color:var(--cp-ink)}
+.cp-outline li svg {flex-shrink:0; color:var(--cp-accent)}
+.cp-outline strong,.cp-outline small {display:block}
+.cp-outline strong {font-size:13px}
+.cp-outline small {color:var(--cp-muted); font-size:11px; margin-top:3px}
+.cp-outline button.selected,.cp-outline button:enabled:hover {background:var(--cp-soft); border-color:var(--cp-line)}
+.cp-outline button:disabled {cursor:default; opacity:1}
+.cp-progress,.cp-empty {padding:22px; margin-top:18px}
+.cp-meters {display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin:20px 0}
+.cp-meters span {display:flex; justify-content:space-between; font-size:13px}
+.cp-meters progress {width:100%; display:block; height:6px; margin:8px 0; appearance:none; background:var(--cp-line); border:0; border-radius:8px; overflow:hidden}
+.cp-meters progress::-webkit-progress-bar {background:var(--cp-line)}
+.cp-meters progress::-webkit-progress-value {background:var(--cp-accent)}
+.cp-meters progress::-moz-progress-bar {background:var(--cp-accent)}
+.cp-meters small {color:var(--cp-muted); font-size:12px}
+.cp-alert {padding:14px; background:#fff2df; color:#673c08; font-size:14px; border-radius:9px; margin:10px 0}
+.cp-alert button {color:#673c08}
+.cp-empty,.cp-result {display:grid; justify-items:start; gap:10px}
+.cp-dialog {background:var(--cp-paper); margin:auto; padding:clamp(18px,4vw,32px); border:1px solid var(--cp-line); border-radius:18px; width:min(520px,94vw); max-height:90dvh; overflow:auto; box-shadow:0 20px 80px #0003}
+.cp-dialog::backdrop {background:#0b171dc9}
+.cp-dialog header {display:flex; justify-content:space-between; align-items:flex-start; gap:14px}
+.cp-dialog h2 {font-size:24px; line-height:1.2; margin:7px 0 20px}
+.cp-icon {border:0; background:var(--cp-soft); color:var(--cp-ink); border-radius:50%; width:34px; height:34px; flex-shrink:0; display:grid; place-items:center}
+.cp-dialog fieldset {border:0; margin:0 0 18px; padding:0}
+.cp-dialog legend {font-weight:700; line-height:1.35; margin-bottom:8px}
+.cp-dialog fieldset label {display:flex; align-items:baseline; gap:10px; padding:9px 11px; border:1px solid var(--cp-line); font-size:14px; border-radius:7px; margin-bottom:5px; cursor:pointer}
+.cp-dialog input {accent-color:#156854}
+.cp-dialog label:has(input:checked) {background:var(--cp-soft); border-color:var(--cp-accent)}
+.cp-result {padding-block:10px}
+.cp-verification {min-height:100vh; background:#edf2ee; padding:22px clamp(14px,4vw,60px); color:#19372f}
+.cp-verify-nav {max-width:860px; margin:0 auto 24px; display:flex; align-items:center; justify-content:space-between; gap:12px}
+.cp-verify-nav a {display:flex; align-items:center; gap:8px; text-decoration:none; font-size:17px; font-weight:750}
+.cp-verify-nav img {width:28px}
+.cp-sheet {max-width:860px; margin:auto; padding:clamp(25px,6vw,70px); border:1px solid #b3c8bb; outline:1px solid #d6e1d7; outline-offset:-11px; background:#fffef8; text-align:center; overflow-wrap:anywhere}
+.cp-seal {margin:0 auto 20px; background:#e5efe4; color:#216348; border:1px solid #b8cbbb; border-radius:50%; width:66px; height:66px; display:grid; place-items:center}
+.cp-sheet h1,.cp-sheet h2,.cp-sheet h3 {font-family:Georgia,serif; font-weight:500; line-height:1.1}
+.cp-sheet h1 {font-size:clamp(31px,5.5vw,59px); letter-spacing:-.04em; margin:14px 0 30px}
+.cp-sheet h2 {font-size:clamp(30px,4.3vw,46px); margin:8px 0 17px}
+.cp-sheet h3 {font-size:clamp(22px,3.4vw,35px); margin:10px 0}
+.cp-sheet p {line-height:1.5}
+.cp-cert-stats {display:flex; flex-wrap:wrap; justify-content:center; gap:clamp(12px,4vw,42px); margin:30px 0}
+.cp-cert-stats strong,.cp-cert-stats span {display:block}
+.cp-cert-stats strong {font-size:20px}
+.cp-cert-stats span,.cp-sheet footer p,.cp-sheet small,.cp-sheet figcaption {font-size:12px; color:#506258}
+.cp-sheet footer {display:flex; justify-content:space-between; align-items:center; text-align:left; gap:12px; border-top:1px solid #c4d4c9; padding-top:16px}
+.cp-sheet footer p {margin:6px 0}
+.cp-sheet figure {text-align:center; flex-shrink:0; margin:0}
+.cp-sheet figure img {display:block}
+.cp-verified {font-size:14px; font-weight:700}
+@media (max-width:1050px) {.cp-classroom {grid-template-columns:1fr}}
+@media (max-width:620px) {.cp-heading {padding-top:12px}.cp-meters {grid-template-columns:1fr; gap:16px}.cp-verification {padding:14px}.cp-sheet footer {flex-wrap:wrap}}
+@media print {
+  @page {size:auto; margin:12mm}
+  .cp-verify-nav {display:none}
+  .cp-verification {min-height:0; padding:0; background:white}
+  .cp-sheet {max-width:none; margin:0; break-inside:avoid; padding:12mm; print-color-adjust:exact}
+}

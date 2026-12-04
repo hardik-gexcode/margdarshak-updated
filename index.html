@@ -246,6 +246,7 @@ footer{padding:34px 5vw;border-top:1px solid var(--bdr);background:var(--w);disp
   </a>
   <div class="nlinks">
     <a href="#features">Features</a>
+    <a href="/courses">Courses</a>
     <a href="#how">How it works</a>
     <a href="#rec">Recognition</a>
   </div>
@@ -772,7 +773,8 @@ new IntersectionObserver(es=>{
       if(!res.ok) throw new Error(data.error||'Something went wrong. Please try again.');
       localStorage.setItem('mg_tok',data.token);
       localStorage.setItem('mg_usr',JSON.stringify(data.user));
-      window.location.href='/dashboard';
+      const next=qp.get('next') || '';
+      window.location.href=/^\/courses(?:\/[a-z0-9-]+)?$/.test(next)?next:'/dashboard';
     }catch(err){
       errorEl.textContent=err.message;
       errorEl.hidden=false;

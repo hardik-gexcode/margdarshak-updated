@@ -1,0 +1,204 @@
+const express = require('express');
+const { randomUUID } = require('crypto');
+const QRCode = require('qrcode');
+const catalog = require('./catalog');
+
+function mergeRange(ranges, start, end) {
+  const merged = [];
+  for (const [a, b] of [...ranges, [start, end]].sort((left, right) => left[0] - right[0])) {
+    const last = merged[merged.length - 1];
+    if (last && a <= last[1]) last[1] = Math.max(last[1], b);
+    else merged.push([a, b]);
+  }
+  return merged;
+}
+
+function describe(course, state, certificateId, detail = false) {
+  const { lectures, ...info } = course;
+  let watched = 0, total = 0, correct = 0, questions = 0, submitted = 0, ended = 0;
+  const lessons = lectures.map(lecture => {
+    const progress = state?.[lecture.id] || {};
+    const seconds = (progress.ranges || []).reduce((sum, [a, b]) => sum + b - a, 0);
+    watched += seconds;
+    total += lecture.duration;
+    questions += lecture.questions.length;
+    correct += progress.best || 0;
+    if (progress.best != null) submitted++;
+    if (progress.ended) ended++;
+    const lesson = {
+      id: lecture.id, title: lecture.title, duration: lecture.duration,
+      watched: Math.floor(seconds), resume: progress.resume || 0, ended: !!progress.ended,
+      best: progress.best ?? null, questionCount: lecture.questions.length,
+    };
+    if (detail && progress.ended) lesson.questions = lecture.questions.map(({ prompt, options }) => ({ prompt, options }));
+    return lesson;
+  });
+  return {
+    ...info, count: lectures.length, enrolled: state != null, certificateId: certificateId || null,
+    watched: Math.round(watched * 1000) / 1000, total, correct, questions, submitted, ended,
+    ...(detail && { lectures: lessons }),
+  };
+}
+
+function courseRoutes(db, auth, now = Date.now) {
+  const router = express.Router();
+  router.use('/courses', auth);
+  router.use(['/courses', '/certificates'], (req, res, next) => {
+    res.set('Cache-Control', 'no-store');
+    if (!db) return res.status(503).json({ error: 'Course storage is unavailable. Please try again once SQLite is online.' });
+    next();
+  });
+  if (!db) return router;
+
+  db.exec(`
+    CREATE TABLE IF NOT EXISTS course_enrollments (
+      learner TEXT NOT NULL, course TEXT NOT NULL, progress TEXT NOT NULL DEFAULT '{}',
+      PRIMARY KEY(learner, course)
+    );
+    CREATE TABLE IF NOT EXISTS course_playback (
+      learner TEXT PRIMARY KEY, token TEXT NOT NULL, course TEXT NOT NULL, lecture TEXT NOT NULL,
+      position REAL NOT NULL, sampled_at INTEGER NOT NULL
+    );
+    CREATE TABLE IF NOT EXISTS course_certificates (
+      id TEXT PRIMARY KEY, learner TEXT NOT NULL, course TEXT NOT NULL,
+      recipient TEXT NOT NULL, title TEXT NOT NULL, issued_at TEXT NOT NULL,
+      watched INTEGER NOT NULL, total INTEGER NOT NULL, correct INTEGER NOT NULL, questions INTEGER NOT NULL,
+      UNIQUE(learner, course)
+    );
+  `);
+  const enrollment = db.prepare('SELECT progress FROM course_enrollments WHERE learner = ? AND course = ?');
+  const enroll = db.prepare('INSERT OR IGNORE INTO course_enrollments (learner, course) VALUES (?, ?)');
+  const persist = db.prepare('UPDATE course_enrollments SET progress = ? WHERE learner = ? AND course = ?');
+  const issued = db.prepare('SELECT id FROM course_certificates WHERE learner = ? AND course = ?');
+  const insertCertificate = db.prepare(`INSERT OR IGNORE INTO course_certificates
+    (id, learner, course, recipient, title, issued_at, watched, total, correct, questions)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`);
+  const publicRecord = db.prepare('SELECT id, recipient, title, issued_at, watched, total, correct, questions FROM course_certificates WHERE id = ?');
+  const lease = db.prepare('SELECT * FROM course_playback WHERE learner = ?');
+  const startLease = db.prepare('INSERT OR REPLACE INTO course_playback (learner, token, course, lecture, position, sampled_at) VALUES (?, ?, ?, ?, ?, ?)');
+  const advance = db.prepare('UPDATE course_playback SET position = ?, sampled_at = ? WHERE learner = ?');
+  const release = db.prepare('DELETE FROM course_playback WHERE learner = ? AND token = ?');
+
+  function stateFor(user, course) {
+    const record = enrollment.get(user.id, course.id);
+    return record ? JSON.parse(record.progress) : null;
+  }
+  function view(user, course, detail) {
+    return describe(course, stateFor(user, course), issued.get(user.id, course.id)?.id, detail);
+  }
+  function save(user, course, state) {
+    persist.run(JSON.stringify(state), user.id, course.id);
+    const result = describe(course, state, issued.get(user.id, course.id)?.id, true);
+    if (!result.certificateId && result.ended === result.count && result.submitted === result.count &&
+        result.watched * 100 >= result.total * 80 && result.correct * 100 >= result.questions * 80) {
+      insertCertificate.run(randomUUID(), user.id, course.id, user.name, course.title,
+        new Date(now()).toISOString(), result.watched, result.total, result.correct, result.questions);
+      result.certificateId = issued.get(user.id, course.id).id;
+    }
+    return result;
+  }
+  router.get('/courses', (req, res) => res.json(catalog.map(course => view(req.user, course, false))));
+  router.param('course', (req, res, next, id) => {
+    req.course = catalog.find(course => course.id === id);
+    if (!req.course) return res.status(404).json({ error: 'Course not found.' });
+    next();
+  });
+  router.get('/courses/:course', (req, res) => res.json(view(req.user, req.course, true)));
+  router.post('/courses/:course/enroll', (req, res) => {
+    enroll.run(req.user.id, req.course.id);
+    res.json(view(req.user, req.course, true));
+  });
+  router.param('lecture', (req, res, next, id) => {
+    req.lecture = req.course.lectures.find(lecture => lecture.id === id);
+    if (!req.lecture) return res.status(404).json({ error: 'Lecture not found.' });
+    if (!enrollment.get(req.user.id, req.course.id)) return res.status(403).json({ error: 'Enroll to start this lecture.' });
+    next();
+  });
+  const base = '/courses/:course/lectures/:lecture';
+  function validPosition(req, res, next) {
+    const pos = req.body.position;
+    if (!Number.isFinite(pos) || pos < 0 || pos > req.lecture.duration + 2) {
+      return res.status(400).json({ error: 'Invalid video position.' });
+    }
+    req.position = Math.min(req.lecture.duration, pos);
+    next();
+  }
+  router.post(base + '/play', validPosition, (req, res) => {
+    const token = randomUUID();
+    startLease.run(req.user.id, token, req.course.id, req.lecture.id, req.position, now());
+    res.json({ token });
+  });
+  const sample = db.transaction(req => {
+    const { user, course, lecture, position } = req;
+    const session = lease.get(user.id);
+    if (!session || session.token !== req.body.token || session.course !== course.id || session.lecture !== lecture.id) {
+      return { status: 409, error: 'Playback changed. Press play here to continue tracking.' };
+    }
+    const time = now();
+    const elapsed = Math.max(0, (time - session.sampled_at) / 1000);
+    const delta = position - session.position;
+    const state = stateFor(user, course);
+    const lesson = state[lecture.id] ||= { ranges: [], resume: 0 };
+    // One active player per learner. Bound credit to elapsed server time at up
+    // to 2x speed. A seek or a stale heartbeat establishes a fresh anchor.
+    if (elapsed <= 25 && delta > 0 && delta <= elapsed * 2 + 0.6) {
+      const start = Math.max(session.position, position - elapsed * 2);
+      if (position > start) lesson.ranges = mergeRange(lesson.ranges, start, position);
+    }
+    lesson.resume = Math.floor(position);
+    const last = lesson.ranges[lesson.ranges.length - 1];
+    if (req.body.event === 'ended' && position >= lecture.duration - 2 && last &&
+        last[1] >= lecture.duration - 2 && last[1] - last[0] >= 0.5) {
+      lesson.ended = true;
+      lesson.resume = 0;
+    }
+    if (req.body.event === 'ended') release.run(user.id, session.token);
+    else advance.run(position, req.body.event === 'stop' ? 0 : time, user.id);
+    return { course: save(user, course, state) };
+  });
+  router.post(base + '/progress', validPosition, (req, res) => {
+    if (!['tick', 'stop', 'ended'].includes(req.body.event) || typeof req.body.token !== 'string') {
+      return res.status(400).json({ error: 'Invalid playback update.' });
+    }
+    const result = sample.immediate(req);
+    if (result.error) return res.status(result.status).json({ error: result.error });
+    res.json(result.course);
+  });
+  const grade = db.transaction(req => {
+    const { user, course, lecture } = req;
+    const state = stateFor(user, course);
+    const lesson = state[lecture.id];
+    if (!lesson?.ended) return null;
+    const score = lecture.questions.filter((q, i) => q.answer === req.body.answers[i]).length;
+    lesson.best = Math.max(lesson.best ?? 0, score);
+    return { score, course: save(user, course, state) };
+  });
+  router.post(base + '/checkpoint', (req, res) => {
+    const { answers } = req.body;
+    if (!Array.isArray(answers) || answers.length !== req.lecture.questions.length ||
+        !req.lecture.questions.every((q, i) => Number.isInteger(answers[i]) && answers[i] >= 0 && answers[i] < q.options.length)) {
+      return res.status(400).json({ error: 'Choose one answer for every question.' });
+    }
+    const result = grade.immediate(req);
+    if (!result) return res.status(403).json({ error: 'Finish the video to open its checkpoint.' });
+    res.json(result);
+  });
+  router.get('/certificates/:id', (req, res) => {
+    const record = publicRecord.get(req.params.id);
+    if (!record) return res.status(404).json({ error: 'No Margdarshak certificate matches this ID.' });
+    res.json(record);
+  });
+  router.get('/certificates/:id/qr', async (req, res, next) => {
+    const record = publicRecord.get(req.params.id);
+    if (!record) return res.status(404).end();
+    try {
+      const protocol = ['localhost', '127.0.0.1', '[::1]'].includes(req.hostname) ? req.protocol : 'https';
+      const url = new URL('/verify/' + record.id, process.env.PUBLIC_BASE_URL || protocol + '://' + req.get('host'));
+      const svg = await QRCode.toString(url.href, { type: 'svg', margin: 4, errorCorrectionLevel: 'M' });
+      res.type('image/svg+xml').send(svg);
+    } catch (error) { next(error); }
+  });
+  return router;
+}
+
+module.exports = { courseRoutes };
