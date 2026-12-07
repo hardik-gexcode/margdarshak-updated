@@ -4,7 +4,7 @@ import AppShell from '../components/AppShell';
 import {ArrowRight,BookOpen,BrainCircuit,ChevronRight,Compass,MessageCircle,Map,ScanSearch,Sparkles} from 'lucide-react';
 
 const actions=[
-  {icon:BookOpen,label:'Courses',desc:'Learn with NPTEL lectures and checkpoints',path:'/courses',tone:'blue'},
+  {icon:BookOpen,label:'Explore Courses',desc:'Browse full NPTEL courses and syllabi',path:'/courses',tone:'blue'},
   {icon:ScanSearch,label:'AI Skill Scan',desc:'Understand your strengths and gaps',path:'/analyze',tone:'violet'},
   {icon:Map,label:'Roadmap generator',desc:'Get your personal 90-day plan',path:'/roadmap',tone:'blue'},
   {icon:MessageCircle,label:'Ask AI Mentor',desc:'Get a thoughtful answer instantly',path:'/chat',tone:'dark'}

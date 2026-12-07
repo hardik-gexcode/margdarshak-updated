@@ -1,0 +1,122 @@
+{
+  "event": {
+    "label": "Event",
+    "scenario": "A subset of the sample space specifies the outcomes of interest."
+  },
+  "cond": {
+    "label": "Conditional probability",
+    "scenario": "The probability of an event is updated after restricting attention to a known event of positive probability."
+  },
+  "bayes": {
+    "label": "Bayes' rule",
+    "scenario": "Priors and likelihoods are combined to compute posterior probabilities."
+  },
+  "ind": {
+    "label": "Independence of events",
+    "scenario": "The probability of the intersection equals the product of the probabilities."
+  },
+  "rv": {
+    "label": "Random variable",
+    "scenario": "A measurable rule maps outcomes to numerical values."
+  },
+  "cdf": {
+    "label": "Cumulative distribution function",
+    "scenario": "At a given threshold x, the function returns the probability that the variable is at most x."
+  },
+  "cheb": {
+    "label": "Chebyshev's inequality",
+    "scenario": "A finite variance bounds the chance of a specified deviation from the mean."
+  },
+  "borel": {
+    "label": "First Borel–Cantelli lemma",
+    "scenario": "A summable sequence of event probabilities implies that infinitely many of the events occur with probability zero."
+  },
+  "lln": {
+    "label": "Law of large numbers",
+    "scenario": "Under suitable conditions, the sample average approaches the population expectation."
+  },
+  "clt": {
+    "label": "Central limit theorem",
+    "scenario": "Under suitable conditions, standardized sums converge in distribution to a normal law."
+  },
+  "ce": {
+    "label": "Conditional expectation",
+    "scenario": "An integrable variable is averaged using the information available in a specified sigma-algebra."
+  },
+  "tower": {
+    "label": "Tower property",
+    "scenario": "Conditioning first on finer information and then on coarser information yields the coarser conditional expectation."
+  },
+  "fil": {
+    "label": "Filtration",
+    "scenario": "An increasing family of sigma-algebras represents information accumulating over time."
+  },
+  "mart": {
+    "label": "Martingale",
+    "scenario": "Given the present information, the conditional expectation of a future value equals the current value."
+  },
+  "brown": {
+    "label": "Standard Brownian motion",
+    "scenario": "A continuous process starts at zero and has independent normal increments with variance equal to elapsed time."
+  },
+  "inc": {
+    "label": "Stationary increments",
+    "scenario": "The distribution of an increment depends on the time interval's length and not its starting instant."
+  },
+  "quad": {
+    "label": "Quadratic variation of standard Brownian motion",
+    "scenario": "The sum of squared increments along increasingly fine partitions converges to elapsed time."
+  },
+  "adapt": {
+    "label": "Adapted process",
+    "scenario": "At each time the process value is measurable with respect to the information available at that time."
+  },
+  "ito": {
+    "label": "Itô integral",
+    "scenario": "A stochastic integral is defined through limits of sums using non-anticipating integrands."
+  },
+  "iso": {
+    "label": "Itô isometry",
+    "scenario": "The second moment of a square-integrable Brownian stochastic integral equals the expected integral of the squared integrand."
+  },
+  "drift": {
+    "label": "Drift coefficient",
+    "scenario": "In a diffusion model this term multiplies elapsed time and represents the local mean rate of change."
+  },
+  "diff": {
+    "label": "Diffusion coefficient",
+    "scenario": "In a stochastic differential equation this coefficient multiplies the Brownian increment."
+  },
+  "formula": {
+    "label": "Itô's formula",
+    "scenario": "The chain rule for a smooth function of a diffusion includes a second-derivative correction."
+  },
+  "cov": {
+    "label": "Quadratic covariation",
+    "scenario": "Products of simultaneous increments of two processes are summed along increasingly fine partitions."
+  },
+  "gbm": {
+    "label": "Geometric Brownian motion",
+    "scenario": "The drift and diffusion coefficients in the asset price equation are proportional to the current price."
+  },
+  "discount": {
+    "label": "Risk-neutral valuation",
+    "scenario": "Under suitable assumptions a derivative is priced by discounting its expected payoff under a pricing measure."
+  },
+  "rep": {
+    "label": "Replicating portfolio",
+    "scenario": "A trading strategy matches the derivative's future payoff."
+  },
+  "delta": {
+    "label": "Option delta",
+    "scenario": "The derivative of an option price with respect to the underlying price gives its local sensitivity."
+  },
+  "call": {
+    "label": "European call payoff",
+    "scenario": "At maturity the holder receives the positive part of the terminal asset price minus the strike."
+  },
+  "put": {
+    "label": "European put payoff",
+    "scenario": "At maturity the holder receives the positive part of the strike minus the terminal asset price."
+  }
+}

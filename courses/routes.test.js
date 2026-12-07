@@ -3,9 +3,9 @@ const assert = require('node:assert/strict');
 const express = require('express');
 const Database = require('better-sqlite3');
 const { courseRoutes } = require('./routes');
-const catalog = require('./catalog');
+const catalog = require('./legacy-catalog');
 
-async function fixture(t, course = catalog[0]) {
+async function fixture(t, course = catalog[0], published = catalog) {
   const db = new Database(':memory:');
   let now = 100000;
   const app = express();
@@ -15,7 +15,7 @@ async function fixture(t, course = catalog[0]) {
     if (!id) return res.sendStatus(401);
     req.user = { id, name: 'Example Learner' };
     next();
-  }, () => now));
+  }, () => now, published));
   const server = app.listen(0, '127.0.0.1');
   await new Promise(resolve => server.once('listening', resolve));
   t.after(async () => {
@@ -151,4 +151,37 @@ test('full watch time and a passing score still require the final checkpoint', a
   const final = course.lectures[4];
   const complete = (await api(route(final) + '/checkpoint', { answers: final.questions.map(q => q.answer) })).data.course;
   assert.ok(complete.certificateId);
+});
+
+test('the public catalog exposes every published syllabus without a learner session', async t => {
+  const published = require('./catalog');
+  const { api } = await fixture(t, published[0], published);
+  const catalogResponse = await api('/catalog', undefined, '');
+  assert.equal(catalogResponse.status, 200);
+  assert.equal(catalogResponse.data.length, 9);
+  let videos = 0, seconds = 0;
+  for (const summary of catalogResponse.data) {
+    const detail = await api('/catalog/' + summary.id, undefined, '');
+    assert.equal(detail.status, 200);
+    const { lectures, syllabus } = detail.data;
+    assert.equal(lectures.length, summary.count);
+    assert.equal(new Set(lectures.map(l => l.id)).size, lectures.length);
+    assert.ok(lectures.every(l => /^[\w-]{11}$/.test(l.id) && l.duration > 0 && l.questionCount === 2 && !('questions' in l)));
+    assert.ok(lectures.every(l => syllabus[l.section]?.name && syllabus[l.section].topic));
+    assert.equal(lectures.reduce((sum,l) => sum + l.duration, 0), summary.total);
+    videos += summary.count; seconds += summary.total;
+  }
+  assert.equal(videos, 408); assert.equal(seconds, 725501);
+  assert.ok(catalogResponse.data.some(c => c.subject === 'Finance' && c.weeks === 12));
+  assert.ok(catalogResponse.data.some(c => c.subject === 'Programming'));
+  assert.ok(catalogResponse.data.some(c => c.weeks === 4));
+  assert.ok(catalogResponse.data.some(c => c.studyWeeks === 6));
+  const path = '/courses/' + published[0].id;
+  assert.equal((await api(path + '/enroll', {}, '')).status, 401);
+  assert.equal((await api(path + '/enroll', {})).data.enrolled, true);
+  assert.equal((await api('/catalog/' + published[0].id, undefined, '')).data.enrolled, false);
+  assert.equal((await api('/catalog/unknown', undefined, '')).status, 404);
+  for (const c of published) for (const l of c.lectures) for (const q of l.questions) {
+    assert.ok(q.prompt && q.options[q.answer] && new Set(q.options).size === q.options.length);
+  }
 });

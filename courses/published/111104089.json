@@ -1,0 +1,217 @@
+{
+  "id": "nptel-111104089",
+  "title": "Probability and Stochastics for finance",
+  "subject": "Finance",
+  "bank": "probability",
+  "description": "Develop the probability, martingale, and stochastic calculus tools used in mathematical finance.",
+  "faculty": "Prof.Joydeep Dutta",
+  "institute": "IIT Kanpur",
+  "weeks": 4,
+  "source": "https://nptel.ac.in/courses/111104089",
+  "units": [
+    {
+      "name": "Module01",
+      "topic": "Probability, independence, inequalities, and limit theorems",
+      "lectures": [
+        {
+          "id": "732bzOEhQpM",
+          "title": "Basic Probability",
+          "duration": 2289,
+          "concepts": [
+            "event",
+            "cond"
+          ]
+        },
+        {
+          "id": "olYxcBhR9yM",
+          "title": "Interesting Problems In Probability",
+          "duration": 2291,
+          "concepts": [
+            "bayes",
+            "cond"
+          ]
+        },
+        {
+          "id": "MLsDzBx1LB4",
+          "title": "Random variables,distribution function and independence",
+          "duration": 2730,
+          "concepts": [
+            "rv",
+            "cdf"
+          ]
+        },
+        {
+          "id": "xR6dz1MVWUs",
+          "title": "Chebyshev inequality, Borel-Cantelli Lemmas and related issues",
+          "duration": 2205,
+          "concepts": [
+            "cheb",
+            "borel"
+          ]
+        },
+        {
+          "id": "fzj23m241m0",
+          "title": "Law of Large Number and Central Limit Theorem",
+          "duration": 2078,
+          "concepts": [
+            "lln",
+            "clt"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Module02",
+      "topic": "Conditional expectation, martingales, and Brownian motion",
+      "lectures": [
+        {
+          "id": "jD0EYKJ9mig",
+          "title": "Conditional Expectation-I",
+          "duration": 2077,
+          "concepts": [
+            "ce",
+            "cond"
+          ]
+        },
+        {
+          "id": "WV_Iz5o1qGQ",
+          "title": "Conditional Expectation-II",
+          "duration": 1873,
+          "concepts": [
+            "tower",
+            "fil"
+          ]
+        },
+        {
+          "id": "qTg0mqxuGeA",
+          "title": "Martingales",
+          "duration": 2147,
+          "concepts": [
+            "mart",
+            "ce"
+          ]
+        },
+        {
+          "id": "4-Tas6Uw_OQ",
+          "title": "Brownian Motion-I",
+          "duration": 1893,
+          "concepts": [
+            "brown",
+            "inc"
+          ]
+        },
+        {
+          "id": "8aesZvl_P_k",
+          "title": "Brownian Motion-II",
+          "duration": 2296,
+          "concepts": [
+            "inc",
+            "fil"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Module03",
+      "topic": "Brownian motion, Itô integration, and calculus",
+      "lectures": [
+        {
+          "id": "-MMnSlhGGTg",
+          "title": "Brownian Motion-III",
+          "duration": 1652,
+          "concepts": [
+            "quad",
+            "brown"
+          ]
+        },
+        {
+          "id": "jwCJHvY13X8",
+          "title": "Ito Integral-I",
+          "duration": 2025,
+          "concepts": [
+            "ito",
+            "adapt"
+          ]
+        },
+        {
+          "id": "tRAI_2NAZ_A",
+          "title": "Ito Integral-II",
+          "duration": 2416,
+          "concepts": [
+            "iso",
+            "ito"
+          ]
+        },
+        {
+          "id": "6Ao6uGACt3w",
+          "title": "Ito Calculus-I",
+          "duration": 1625,
+          "concepts": [
+            "formula",
+            "quad"
+          ]
+        },
+        {
+          "id": "twEcP-Honvs",
+          "title": "Ito Calculus-II",
+          "duration": 1717,
+          "concepts": [
+            "drift",
+            "diff"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Module04",
+      "topic": "Multidimensional integrals, applications, and Black–Scholes pricing",
+      "lectures": [
+        {
+          "id": "cE-oiSelriU",
+          "title": "Ito Integral In Higher Dimension",
+          "duration": 1725,
+          "concepts": [
+            "cov",
+            "ito"
+          ]
+        },
+        {
+          "id": "FnVdQoSK9AI",
+          "title": "Application to Ito Integral I",
+          "duration": 1623,
+          "concepts": [
+            "iso",
+            "adapt"
+          ]
+        },
+        {
+          "id": "17EzaTzgLPI",
+          "title": "Application to Ito Integral II",
+          "duration": 2009,
+          "concepts": [
+            "gbm",
+            "formula"
+          ]
+        },
+        {
+          "id": "mPXBbQDWJWg",
+          "title": "Black Scholes Formula I",
+          "duration": 1953,
+          "concepts": [
+            "rep",
+            "delta"
+          ]
+        },
+        {
+          "id": "ywp0kQJHY2E",
+          "title": "Black Scholes Formula II",
+          "duration": 2546,
+          "concepts": [
+            "discount",
+            "call"
+          ]
+        }
+      ]
+    }
+  ]
+}

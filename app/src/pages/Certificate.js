@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { Award, BadgeCheck, Printer } from 'lucide-react';
-import { timeLabel } from './Courses';
+import { timeLabel } from '../components/CourseSyllabus';
 import './courses.css';
 
 export default function Certificate() {

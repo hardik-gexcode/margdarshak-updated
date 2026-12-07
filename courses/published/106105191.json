@@ -1,0 +1,625 @@
+{
+  "id": "nptel-106105191",
+  "title": "Programming In Java",
+  "subject": "Programming",
+  "bank": "programming",
+  "description": "Build Java applications using objects, interfaces, exceptions, threads, graphical interfaces, and database access.",
+  "faculty": "Prof. Debasis Samanta",
+  "institute": "IIT Kharagpur",
+  "weeks": 12,
+  "source": "https://nptel.ac.in/courses/106105191",
+  "units": [
+    {
+      "name": "Week 1 :",
+      "topic": "Overview of Object-Oriented Programming and Java",
+      "lectures": [
+        {
+          "id": "OjdT2l-EZJA",
+          "title": "Lecture 01 : Introduction",
+          "duration": 2013,
+          "concepts": [
+            "jvm",
+            "class"
+          ]
+        },
+        {
+          "id": "VksxhzfD8kQ",
+          "title": "Lecture 02 : Java Programming Steps",
+          "duration": 1739,
+          "concepts": [
+            "javac",
+            "byte"
+          ]
+        },
+        {
+          "id": "1B5ppTif5ZY",
+          "title": "Lecture 03 : Java Tools and Resources",
+          "duration": 2289,
+          "concepts": [
+            "javac",
+            "jvm"
+          ]
+        },
+        {
+          "id": "2duE6dWb6dY",
+          "title": "Lecture 04 : Demonstration-I",
+          "duration": 1741,
+          "concepts": [
+            "main",
+            "class"
+          ]
+        },
+        {
+          "id": "0pzR2FGTEhk",
+          "title": "Lecture 05 : Java Applet Programming",
+          "duration": 2155,
+          "concepts": [
+            "applet",
+            "life"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Week 2 :",
+      "topic": "Java Programming Elements",
+      "lectures": [
+        {
+          "id": "DLyCB2a4Tb4",
+          "title": "Lecture 06 : Demonstration-II",
+          "duration": 1822,
+          "concepts": [
+            "object",
+            "construct"
+          ]
+        },
+        {
+          "id": "K9gQwLeNXyw",
+          "title": "Lecture 07 : Encapsulation",
+          "duration": 2138,
+          "concepts": [
+            "enc",
+            "private"
+          ]
+        },
+        {
+          "id": "4wZ_3oLoYiY",
+          "title": "Lecture 08 : Demonstration-III",
+          "duration": 2095,
+          "concepts": [
+            "construct",
+            "object"
+          ]
+        },
+        {
+          "id": "Ep1UB12YkzI",
+          "title": "Lecture 09 : Java Programming Insights",
+          "duration": 2205,
+          "concepts": [
+            "class",
+            "main"
+          ]
+        },
+        {
+          "id": "o_2f3rujJUo",
+          "title": "Lecture 10 : Demonstration-IV",
+          "duration": 2335,
+          "concepts": [
+            "enc",
+            "construct"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Week 3 :",
+      "topic": "Input-Output Handling in Java",
+      "lectures": [
+        {
+          "id": "VNvyB0wjE5Y",
+          "title": "Lecture 11 : Java Static Scope Rule",
+          "duration": 1980,
+          "concepts": [
+            "static",
+            "scope"
+          ]
+        },
+        {
+          "id": "eKckLidjtP8",
+          "title": "Lecture 12 : Demonstration-V",
+          "duration": 2291,
+          "concepts": [
+            "static",
+            "object"
+          ]
+        },
+        {
+          "id": "rxsl1TzcEgg",
+          "title": "Lecture 13 : Inheritance",
+          "duration": 2002,
+          "concepts": [
+            "inherit",
+            "override"
+          ]
+        },
+        {
+          "id": "Xpw11pR41ps",
+          "title": "Lecture 14 : Demonstration-VI",
+          "duration": 2212,
+          "concepts": [
+            "override",
+            "poly"
+          ]
+        },
+        {
+          "id": "t4GPGkLh4Vg",
+          "title": "Lecture 15 : Information Hiding",
+          "duration": 2077,
+          "concepts": [
+            "private",
+            "enc"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Week 4 :",
+      "topic": "Encapsulation",
+      "lectures": [
+        {
+          "id": "UarOS8o-_7Q",
+          "title": "Lecture 16 : Demonstration-VII",
+          "duration": 2237,
+          "concepts": [
+            "inherit",
+            "private"
+          ]
+        },
+        {
+          "id": "TwU3cv1FFis",
+          "title": "Lecture 17 : Packages-I",
+          "duration": 1763,
+          "concepts": [
+            "pkg",
+            "class"
+          ]
+        },
+        {
+          "id": "cXtUhpZJYz8",
+          "title": "Lecture 18 : Packages-II",
+          "duration": 2115,
+          "concepts": [
+            "import",
+            "pkg"
+          ]
+        },
+        {
+          "id": "ujwFdWjw8uY",
+          "title": "Lecture 19 : Demonstration-VIII",
+          "duration": 2034,
+          "concepts": [
+            "pkg",
+            "import"
+          ]
+        },
+        {
+          "id": "qgBv1_Plldo",
+          "title": "Lecture 20 : Interface-I",
+          "duration": 1988,
+          "concepts": [
+            "interface",
+            "poly"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Week 5 :",
+      "topic": "Inheritance",
+      "lectures": [
+        {
+          "id": "nFH-Hm8iTR0",
+          "title": "Lecture 21 : Interface-II",
+          "duration": 1774,
+          "concepts": [
+            "interface",
+            "class"
+          ]
+        },
+        {
+          "id": "NfC_WDL5ugo",
+          "title": "Lecture 22 : Demonstration-IX",
+          "duration": 2476,
+          "concepts": [
+            "poly",
+            "override"
+          ]
+        },
+        {
+          "id": "vUov8EkjZjU",
+          "title": "Lecture 23 : Exception Handling-I",
+          "duration": 1635,
+          "concepts": [
+            "exception",
+            "throw"
+          ]
+        },
+        {
+          "id": "QFbxzynUij4",
+          "title": "Lecture 24 : Exception Handling-II",
+          "duration": 1685,
+          "concepts": [
+            "throw",
+            "finally"
+          ]
+        },
+        {
+          "id": "W4Zve_x0o30",
+          "title": "Lecture 25 : Exception Handling-III",
+          "duration": 1909,
+          "concepts": [
+            "finally",
+            "exception"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Week 6 :",
+      "topic": "Exception Handling",
+      "lectures": [
+        {
+          "id": "DATCrVTsPcU",
+          "title": "Lecture 26 : Demonstration-X",
+          "duration": 1343,
+          "concepts": [
+            "throw",
+            "exception"
+          ]
+        },
+        {
+          "id": "6rYOyIGfy3w",
+          "title": "Lecture 27 : Multithreading-I",
+          "duration": 2169,
+          "concepts": [
+            "thread",
+            "race"
+          ]
+        },
+        {
+          "id": "Kni0HMvq1Ig",
+          "title": "Lecture 28 : Multithreading-II",
+          "duration": 2076,
+          "concepts": [
+            "lock",
+            "thread"
+          ]
+        },
+        {
+          "id": "gTUa53wRwA8",
+          "title": "Lecture 29 : Demonstration-XI",
+          "duration": 2229,
+          "concepts": [
+            "race",
+            "lock"
+          ]
+        },
+        {
+          "id": "lYuj9nn0PBU",
+          "title": "Lecture 30 : I-O Stream-I",
+          "duration": 1318,
+          "concepts": [
+            "bytes",
+            "reader"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Week 7 :",
+      "topic": "Multithreaded Programming",
+      "lectures": [
+        {
+          "id": "fnFQWtZZE-4",
+          "title": "Lecture 31 : I-O Stream-II",
+          "duration": 2324,
+          "concepts": [
+            "reader",
+            "bytes"
+          ]
+        },
+        {
+          "id": "yaMB5waxHK4",
+          "title": "Lecture 32 : I-O Stream-III",
+          "duration": 2208,
+          "concepts": [
+            "buffer",
+            "reader"
+          ]
+        },
+        {
+          "id": "nAmHYh-1_eI",
+          "title": "Lecture 33 : Demonstration-XII",
+          "duration": 2730,
+          "concepts": [
+            "file",
+            "buffer"
+          ]
+        },
+        {
+          "id": "cC_Ij7WmP_k",
+          "title": "Lecture 34 : Applet Programming - I",
+          "duration": 1766,
+          "concepts": [
+            "applet",
+            "life"
+          ]
+        },
+        {
+          "id": "WA4FDPTZsQk",
+          "title": "Lecture 35 : Applet Programming - II",
+          "duration": 2015,
+          "concepts": [
+            "life",
+            "paint"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Week 8 :",
+      "topic": "Java Applets and Servlets",
+      "lectures": [
+        {
+          "id": "hDgPoi7PrzM",
+          "title": "Lecture 36 : Applet Programming - III",
+          "duration": 2079,
+          "concepts": [
+            "paint",
+            "event"
+          ]
+        },
+        {
+          "id": "8bpt6loanHM",
+          "title": "Lecture 37 : Demonstration - XIII",
+          "duration": 2083,
+          "concepts": [
+            "applet",
+            "event"
+          ]
+        },
+        {
+          "id": "2LuqZ9t0ciE",
+          "title": "Lecture 38 : Demonstration - XIV",
+          "duration": 1705,
+          "concepts": [
+            "paint",
+            "life"
+          ]
+        },
+        {
+          "id": "Vtc-eipVgL0",
+          "title": "Lecture 39 : AWT Programming - I",
+          "duration": 2280,
+          "concepts": [
+            "awt",
+            "layout"
+          ]
+        },
+        {
+          "id": "QWg4D2Yvrak",
+          "title": "Lecture 40 : AWT Programming - II",
+          "duration": 2126,
+          "concepts": [
+            "event",
+            "awt"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Week 9 :",
+      "topic": "Java Swing and Abstract Windowing Toolkit (AWT)",
+      "lectures": [
+        {
+          "id": "uffpa4o7-9E",
+          "title": "Lecture 41 : Demonstration-XV",
+          "duration": 2265,
+          "concepts": [
+            "event",
+            "layout"
+          ]
+        },
+        {
+          "id": "4La3ChRGCtY",
+          "title": "Lecture 42 : AWT Programming--III",
+          "duration": 2284,
+          "concepts": [
+            "layout",
+            "awt"
+          ]
+        },
+        {
+          "id": "mQj34vUhpts",
+          "title": "Lecture 43 : Swing Programming - I",
+          "duration": 1702,
+          "concepts": [
+            "swing",
+            "edt"
+          ]
+        },
+        {
+          "id": "FY3g4gGPhio",
+          "title": "Lecture 44 : Swing Programming - II",
+          "duration": 1940,
+          "concepts": [
+            "swing",
+            "event"
+          ]
+        },
+        {
+          "id": "r8068SmxFXo",
+          "title": "Lecture 45 : Demonstration-XVI",
+          "duration": 2148,
+          "concepts": [
+            "edt",
+            "layout"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Week 10 :",
+      "topic": "Networking with Java",
+      "lectures": [
+        {
+          "id": "QBLZ4aD-SiQ",
+          "title": "Lecture 46 : Demonstration-XVII",
+          "duration": 1272,
+          "concepts": [
+            "swing",
+            "layout"
+          ]
+        },
+        {
+          "id": "0Gnmx3mQeFA",
+          "title": "Lecture 47 : Demonstration-XVIII",
+          "duration": 2022,
+          "concepts": [
+            "event",
+            "edt"
+          ]
+        },
+        {
+          "id": "A-nBeR_2s7I",
+          "title": "Lecture 48 : Networking with Java",
+          "duration": 2740,
+          "concepts": [
+            "socket",
+            "tcp"
+          ]
+        },
+        {
+          "id": "iJUQHvsU68c",
+          "title": "Lecture 49 : Demonstration-XIX",
+          "duration": 1973,
+          "concepts": [
+            "tcp",
+            "bytes"
+          ]
+        },
+        {
+          "id": "ajhWv31oN1k",
+          "title": "Lecture 50 : JDBC - I",
+          "duration": 2079,
+          "concepts": [
+            "jdbc",
+            "resultset"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Week 11:",
+      "topic": "Java Object Database Connectivity (ODBC)",
+      "lectures": [
+        {
+          "id": "v5vLuCBv8vg",
+          "title": "Lecture 51 : JDBC—II",
+          "duration": 2222,
+          "concepts": [
+            "prepared",
+            "jdbc"
+          ]
+        },
+        {
+          "id": "eEqPrlu28Sc",
+          "title": "Lecture 52 : JDBC—III",
+          "duration": 1152,
+          "concepts": [
+            "resultset",
+            "prepared"
+          ]
+        },
+        {
+          "id": "0PYh9Y-igz4",
+          "title": "Lecture 53 : Demonstration—XX",
+          "duration": 1668,
+          "concepts": [
+            "jdbc",
+            "tx"
+          ]
+        },
+        {
+          "id": "j7fpQ6U4jvI",
+          "title": "Lecture 54 : Demonstration—XXI",
+          "duration": 1417,
+          "concepts": [
+            "tx",
+            "prepared"
+          ]
+        },
+        {
+          "id": "khXT_gUNlRc",
+          "title": "Lecture 55 : Demonstration—XXII",
+          "duration": 1335,
+          "concepts": [
+            "resultset",
+            "jdbc"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Week 12 :",
+      "topic": "Interface and Packages for Software Development",
+      "lectures": [
+        {
+          "id": "IWORtnqgzEQ",
+          "title": "Lecture 56 : Case Study - I",
+          "duration": 1518,
+          "concepts": [
+            "model",
+            "enc"
+          ]
+        },
+        {
+          "id": "1JH31fFyGjY",
+          "title": "Lecture 57 : Case Study - II",
+          "duration": 1693,
+          "concepts": [
+            "model",
+            "interface"
+          ]
+        },
+        {
+          "id": "1PgVAM5kkNs",
+          "title": "Lecture 58 : Case Study - III",
+          "duration": 1414,
+          "concepts": [
+            "event",
+            "object"
+          ]
+        },
+        {
+          "id": "sRJPJVN1dJQ",
+          "title": "Lecture 59 : Case Study - IV",
+          "duration": 1336,
+          "concepts": [
+            "jdbc",
+            "model"
+          ]
+        },
+        {
+          "id": "Nwwtio_Qd2I",
+          "title": "Lecture 60 : Case Study - V",
+          "duration": 1517,
+          "concepts": [
+            "enc",
+            "poly"
+          ]
+        }
+      ]
+    }
+  ]
+}

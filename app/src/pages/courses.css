@@ -24,18 +24,6 @@
 .cp-grid {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr)); gap:18px}
 .cp-card, .cp-outline, .cp-lesson, .cp-progress, .cp-empty {border:1px solid var(--cp-line); border-radius:18px; background:var(--cp-paper); overflow:hidden; min-width:0}
 .cp-card {display:flex; flex-direction:column}
-.cp-cover {height:140px; display:grid; place-content:center; position:relative; isolation:isolate; overflow:hidden; color:#fff;
-  background-color:#124b49; background-image:linear-gradient(#ffffff0e 1px,transparent 1px),linear-gradient(90deg,#ffffff0e 1px,transparent 1px); background-size:19px 19px}
-.cp-cover.relational-foundations {background-color:#303b62}
-.cp-cover.querying-with-sql {background-color:#68432d}
-.cp-code {transform:rotate(-4deg); padding:12px 23px; font:600 15px/1.55 "SFMono-Regular",Consolas,monospace; letter-spacing:.02em; border:1px solid #ffffff42; border-radius:7px; background:#03272b66; box-shadow:5px 6px 0 #0002}
-.cp-code span,.cp-code i {color:#abebce; font-style:normal}
-.querying-with-sql .cp-code {transform:rotate(3deg); background:#452c1e77}
-.querying-with-sql .cp-code span,.querying-with-sql .cp-code i {color:#ffd397}
-.cp-schema {display:flex; align-items:center; transform:rotate(-3deg); font:12px/1.5 Consolas,monospace}
-.cp-schema div {border:1px solid #abbbe495; border-radius:6px; background:#223052; overflow:hidden}
-.cp-schema b,.cp-schema small {display:block; padding:1px 10px}
-.cp-schema b {background:#596792; padding-block:4px}
 .cp-card-body {flex:1; display:flex; flex-direction:column; padding:22px}
 .cp-card-body h2 {font-size:23px; line-height:1.15; letter-spacing:-.04em; margin:9px 0}
 .cp-card-body h2 a {text-decoration:none}
@@ -126,3 +114,34 @@
   .cp-verification {min-height:0; padding:0; background:white}
   .cp-sheet {max-width:none; margin:0; break-inside:avoid; padding:12mm; print-color-adjust:exact}
 }
+
+.cp-public {min-height:100vh; background:#f7faf8; color:#192d30}
+.cp-public > .cp {padding:12px 26px 60px}
+.cp-public-nav {display:flex; align-items:center; justify-content:space-between; padding:14px max(24px,calc((100vw - 1110px)/2)); border-bottom:1px solid #d8e2df; background:white}
+.cp-public-nav a {display:inline-flex; align-items:center; gap:9px; text-decoration:none; font:700 16px Inter,system-ui,sans-serif; color:#193b32}
+.cp-public-nav a:last-child {font-size:14px; border:1px solid #c1d7cc; padding:8px 17px; border-radius:20px}
+.cp-public-nav img {width:26px;height:28px;object-fit:contain}
+.cp-library-stats {display:flex; flex-wrap:wrap; gap:8px 22px; margin-top:18px; font-size:14px; color:var(--cp-ink)}
+.cp-filters {align-items:center; gap:12px; border-bottom:1px solid var(--cp-line); padding-bottom:16px}
+.cp-filters label {display:flex; align-items:center; gap:8px; color:var(--cp-muted); font-size:13px}
+.cp-filters select {border:1px solid var(--cp-line); border-radius:8px; padding:8px 10px; font:inherit; color:var(--cp-ink); background:var(--cp-paper)}
+.cp-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
+.cp-photo {height:146px; position:relative; overflow:hidden; background:#173e3b}
+.cp-photo.cp-finance {background:#3a354d}
+.cp-photo img {width:100%; height:100%; object-fit:cover; object-position:center}
+.cp-photo span {position:absolute; left:12px; bottom:10px; padding:5px 10px; border-radius:20px; color:white; background:#12312eef; font-size:12px; font-weight:700}
+.cp-classroom:not(.preview) {grid-template-columns:minmax(0,1.6fr) minmax(285px,1fr)}
+.cp-outline-head {padding:18px 20px; display:grid; justify-items:start; gap:12px}
+.cp-outline-head h2 {padding:0}
+.cp-outline-head p,.cp-week-topic {font-size:13px;line-height:1.6;color:var(--cp-muted)}
+.cp-mode {display:flex; flex-wrap:wrap; gap:6px}
+.cp-mode button {border:1px solid var(--cp-line); border-radius:7px; padding:7px 10px; font-size:12px; background:var(--cp-paper); color:var(--cp-ink)}
+.cp-mode button[aria-pressed="true"] {color:var(--cp-accent); background:var(--cp-soft); font-weight:700}
+.cp-unit {border-top:1px solid var(--cp-line)}
+.cp-unit summary {padding:14px 18px; cursor:pointer; font-size:14px; background:var(--cp-soft)}
+.cp-unit summary small {display:block; margin-left:15px; margin-top:3px; font-size:12px; color:var(--cp-muted)}
+.cp-week-topic {padding:11px 18px 5px}
+.cp-classroom:not(.preview) .cp-outline {max-height:72vh; overflow-y:auto}
+@media(max-width:1000px){.cp-grid {grid-template-columns:repeat(2,minmax(0,1fr))}.cp-classroom:not(.preview){grid-template-columns:1fr}.cp-classroom:not(.preview) .cp-outline{max-height:none}}
+@media(max-width:620px){.cp-grid{grid-template-columns:1fr}.cp-public>.cp{padding:10px 16px 32px}.cp-public-nav{padding:12px 16px}.cp-filters label{flex-wrap:wrap}.cp-heading h1{font-size:37px}}
+:root[data-theme="dark"] .cp-public {background:#132020}

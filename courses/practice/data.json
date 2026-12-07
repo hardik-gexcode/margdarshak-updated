@@ -1,0 +1,346 @@
+{
+  "spyder": {
+    "label": "Spyder",
+    "scenario": "A scientific Python IDE combines a script editor, console and variable explorer."
+  },
+  "cwd": {
+    "label": "Working directory",
+    "scenario": "Relative file paths are resolved from this location."
+  },
+  "script": {
+    "label": "Python script",
+    "scenario": "A saved series of Python statements can be run again from a file."
+  },
+  "console": {
+    "label": "Interactive console",
+    "scenario": "Expressions can be evaluated one at a time and their results inspected immediately."
+  },
+  "dtype": {
+    "label": "Data type",
+    "scenario": "A value's category determines which operations and representations are appropriate."
+  },
+  "name": {
+    "label": "Variable binding",
+    "scenario": "Assignment associates a Python name with an object."
+  },
+  "mod": {
+    "label": "Remainder",
+    "scenario": "The result of 17 % 5 is the amount left after removing three complete groups of five."
+  },
+  "notebook": {
+    "label": "Jupyter notebook",
+    "scenario": "An interactive document combines executable cells, their output and narrative text."
+  },
+  "kernel": {
+    "label": "Notebook kernel",
+    "scenario": "A running process retains variables between executions of cells in a notebook."
+  },
+  "list": {
+    "label": "Python list",
+    "scenario": "An ordered mutable sequence supports appending and indexed assignment."
+  },
+  "tuple": {
+    "label": "Python tuple",
+    "scenario": "A sequence's element references cannot be reassigned after it is constructed."
+  },
+  "slice": {
+    "label": "Python slice",
+    "scenario": "A start, exclusive stop and optional step select a subsequence."
+  },
+  "dict": {
+    "label": "Python dictionary",
+    "scenario": "A mapping associates keys with values."
+  },
+  "array": {
+    "label": "NumPy array",
+    "scenario": "An n-dimensional homogeneous array supports element-wise numerical computation."
+  },
+  "broadcast": {
+    "label": "Broadcasting",
+    "scenario": "Compatible array shapes allow element-wise operations without explicitly copying a smaller array."
+  },
+  "frame": {
+    "label": "DataFrame",
+    "scenario": "A table has labeled rows and columns, and different columns can have different types."
+  },
+  "series": {
+    "label": "pandas Series",
+    "scenario": "A one-dimensional labeled array can represent one selected table column."
+  },
+  "csv": {
+    "label": "CSV input",
+    "scenario": "A reader splits delimited text records into rows and fields."
+  },
+  "iloc": {
+    "label": "Integer-position indexing",
+    "scenario": "A pandas selection uses row or column positions instead of their labels."
+  },
+  "loc": {
+    "label": "Label-based indexing",
+    "scenario": "A pandas selection uses index labels or a Boolean mask with loc."
+  },
+  "group": {
+    "label": "Group-by aggregation",
+    "scenario": "Rows sharing a key are collected before a summary is calculated for each group."
+  },
+  "func": {
+    "label": "Function",
+    "scenario": "A named block accepts inputs and returns a reusable computation."
+  },
+  "if": {
+    "label": "Conditional branch",
+    "scenario": "Only the block corresponding to a satisfied condition is executed."
+  },
+  "median": {
+    "label": "Median",
+    "scenario": "After sorting the observations, the middle location defines this statistic."
+  },
+  "iqr": {
+    "label": "Interquartile range",
+    "scenario": "Subtracting the first quartile from the third measures the spread of the middle half of the observations."
+  },
+  "hist": {
+    "label": "Histogram",
+    "scenario": "A numeric variable's distribution is shown as counts in consecutive value intervals."
+  },
+  "scatter": {
+    "label": "Scatter plot",
+    "scenario": "Each observation is shown using the values of two quantitative variables as coordinates."
+  },
+  "box": {
+    "label": "Box plot",
+    "scenario": "Quartiles and a median line summarize a distribution and can help identify potential outliers."
+  },
+  "impute": {
+    "label": "Imputation",
+    "scenario": "A missing observation is replaced using an explicit estimation rule."
+  },
+  "missing": {
+    "label": "Missingness indicator",
+    "scenario": "A feature records whether another field was originally absent."
+  },
+  "class": {
+    "label": "Classification",
+    "scenario": "The prediction target is a category such as approved or declined."
+  },
+  "conf": {
+    "label": "Confusion matrix",
+    "scenario": "True class labels are cross-tabulated against predicted labels."
+  },
+  "precision": {
+    "label": "Precision",
+    "scenario": "True positive predictions are divided by all positive predictions."
+  },
+  "recall": {
+    "label": "Recall",
+    "scenario": "True positives are divided by the number of actual positives."
+  },
+  "reg": {
+    "label": "Regression",
+    "scenario": "A model predicts a continuous quantity such as a sale price."
+  },
+  "resid": {
+    "label": "Residual",
+    "scenario": "The actual numeric response minus its fitted value is examined."
+  },
+  "mse": {
+    "label": "Mean squared error",
+    "scenario": "Squared differences between predictions and observations are averaged."
+  },
+  "train": {
+    "label": "Training set",
+    "scenario": "These examples are used to estimate a model's parameters."
+  },
+  "held": {
+    "label": "Held-out test set",
+    "scenario": "Examples kept outside model fitting and selection are used for a final performance estimate."
+  },
+  "slope": {
+    "label": "Linear regression coefficient",
+    "scenario": "A unit increase in a predictor changes the fitted mean response by this amount, holding other predictors fixed."
+  },
+  "cv": {
+    "label": "K-fold cross-validation",
+    "scenario": "Each of several disjoint folds serves as validation data in turn."
+  },
+  "logit": {
+    "label": "Logistic regression",
+    "scenario": "A binary response probability is modeled using a linear predictor on the log-odds scale."
+  },
+  "knn": {
+    "label": "K-nearest neighbors classifier",
+    "scenario": "A label is assigned from the labels of the closest training observations."
+  },
+  "km": {
+    "label": "K-means clustering",
+    "scenario": "Observations are assigned to the nearest centroid and centroid locations are updated iteratively."
+  },
+  "tree": {
+    "label": "Decision tree",
+    "scenario": "A prediction follows a sequence of feature-based splits from a root to a leaf."
+  },
+  "multi": {
+    "label": "Multiple linear regression",
+    "scenario": "Several predictors enter the same linear model for a numeric outcome."
+  },
+  "scale": {
+    "label": "Feature scaling",
+    "scenario": "Predictors are put on comparable numerical scales before using distance-based methods."
+  },
+  "join": {
+    "label": "Relational join",
+    "scenario": "Rows from two relations are combined according to a matching condition."
+  },
+  "row": {
+    "label": "Tuple in the relational model",
+    "scenario": "One row contains the attribute values for one record."
+  },
+  "attr": {
+    "label": "Relational attribute",
+    "scenario": "A named column defines one component of a tuple."
+  },
+  "schema": {
+    "label": "Database schema",
+    "scenario": "The declared organization of tables, columns and constraints describes the database structure."
+  },
+  "key": {
+    "label": "Candidate key",
+    "scenario": "A minimal set of attributes uniquely identifies each tuple."
+  },
+  "fk": {
+    "label": "Foreign key",
+    "scenario": "A constraint requires a referencing value to match an allowed key in a related table, subject to null rules."
+  },
+  "where": {
+    "label": "WHERE clause",
+    "scenario": "Individual rows are filtered according to a predicate before grouping."
+  },
+  "having": {
+    "label": "HAVING clause",
+    "scenario": "Groups are filtered based on a condition after aggregation."
+  },
+  "null": {
+    "label": "IS NULL predicate",
+    "scenario": "SQL tests whether a value is missing using this predicate."
+  },
+  "view": {
+    "label": "SQL view",
+    "scenario": "A named query presents a derived relation to users."
+  },
+  "proj": {
+    "label": "Relational projection",
+    "scenario": "Specified attributes are retained while other attributes are removed from a relation."
+  },
+  "entity": {
+    "label": "Entity set",
+    "scenario": "Similar distinguishable real-world objects are represented together in an ER model."
+  },
+  "card": {
+    "label": "Relationship cardinality",
+    "scenario": "A modeling constraint specifies whether relationships are one-to-one, one-to-many or many-to-many."
+  },
+  "weak": {
+    "label": "Weak entity",
+    "scenario": "An entity needs its owner's key along with a partial key for unique identification."
+  },
+  "fd": {
+    "label": "Functional dependency",
+    "scenario": "Equal values for a determinant require equal values for the dependent attributes."
+  },
+  "decomp": {
+    "label": "Lossless decomposition",
+    "scenario": "Joining the decomposed relations reconstructs exactly the original relation."
+  },
+  "normal": {
+    "label": "Normalization",
+    "scenario": "Relations are reorganized using dependencies to reduce redundancy and update anomalies."
+  },
+  "bcnf": {
+    "label": "Boyce–Codd normal form",
+    "scenario": "Every determinant of a nontrivial functional dependency is a superkey."
+  },
+  "preserve": {
+    "label": "Dependency preservation",
+    "scenario": "Constraints can be checked on the decomposed relations without joining them first."
+  },
+  "bind": {
+    "label": "Bound parameter",
+    "scenario": "A query receives an input value separately from the SQL statement's structure."
+  },
+  "tier": {
+    "label": "Three-tier architecture",
+    "scenario": "Presentation, application logic and database services are organized in separate layers."
+  },
+  "unit": {
+    "label": "Atomic transaction",
+    "scenario": "Its changes take effect as a whole or are undone as a whole."
+  },
+  "block": {
+    "label": "Disk block",
+    "scenario": "The storage manager transfers a fixed-size unit of data between disk and memory."
+  },
+  "heapfile": {
+    "label": "Heap file",
+    "scenario": "Records are stored without maintaining a search-key order."
+  },
+  "bplus": {
+    "label": "B+ tree index",
+    "scenario": "An ordered, balanced index keeps data entries at leaves and supports range scans."
+  },
+  "dense": {
+    "label": "Dense index",
+    "scenario": "There is an index entry for every search-key value present."
+  },
+  "sparse": {
+    "label": "Sparse index",
+    "scenario": "Only selected search-key values have entries, typically over sorted data."
+  },
+  "hash": {
+    "label": "Hash index",
+    "scenario": "A hash function maps a search key to a bucket for equality lookup."
+  },
+  "selectivity": {
+    "label": "Predicate selectivity",
+    "scenario": "The fraction of rows satisfying a condition helps estimate access cost."
+  },
+  "serial": {
+    "label": "Conflict serializability",
+    "scenario": "A schedule can be transformed to a serial ordering by swapping nonconflicting operations."
+  },
+  "graph": {
+    "label": "Precedence graph",
+    "scenario": "Edges encode conflicting operation order between transactions, and cycles matter for serializability."
+  },
+  "recover": {
+    "label": "Recoverable schedule",
+    "scenario": "A transaction that reads another's write commits only after that writer commits."
+  },
+  "twophase": {
+    "label": "Two-phase locking",
+    "scenario": "A transaction first acquires locks and then enters a phase in which it only releases them."
+  },
+  "deadlock": {
+    "label": "Deadlock",
+    "scenario": "Transactions wait in a cycle for resources held by one another."
+  },
+  "wal": {
+    "label": "Write-ahead logging",
+    "scenario": "Relevant log records reach stable storage before the corresponding changed data pages."
+  },
+  "checkpoint": {
+    "label": "Recovery checkpoint",
+    "scenario": "The database records recovery information that helps bound restart work."
+  },
+  "plan": {
+    "label": "Query execution plan",
+    "scenario": "Physical operators and access paths specify how a query will be evaluated."
+  },
+  "cost": {
+    "label": "Cost-based optimization",
+    "scenario": "Estimated resource costs guide the choice among equivalent execution plans."
+  },
+  "buffer": {
+    "label": "Database buffer pool",
+    "scenario": "A database keeps frequently used disk pages in main memory to avoid unnecessary reads."
+  }
+}

@@ -1,0 +1,649 @@
+{
+  "id": "nptel-110105121",
+  "title": "Financial Institutions and Markets",
+  "subject": "Finance",
+  "bank": "finance",
+  "description": "Follow funds through banks, regulators, and financial markets, from overnight borrowing to derivatives and foreign exchange.",
+  "faculty": "Prof. Jitendra Mahakud",
+  "institute": "IIT Kharagpur",
+  "weeks": 12,
+  "source": "https://nptel.ac.in/courses/110105121",
+  "units": [
+    {
+      "name": "WEEK 1",
+      "topic": "Functions of the financial system and market efficiency",
+      "lectures": [
+        {
+          "id": "p1KD-Y1e2Hg",
+          "title": "Lecture 01 : Introduction to Financial System",
+          "duration": 1924,
+          "concepts": [
+            "intermed",
+            "allocation"
+          ]
+        },
+        {
+          "id": "oEfjWGQFvLk",
+          "title": "Lecture 02 : Equilibrium in Financial Markets",
+          "duration": 1782,
+          "concepts": [
+            "clearing",
+            "liquid"
+          ]
+        },
+        {
+          "id": "Yr31G7f0UmA",
+          "title": "Lecture 03 : Efficiency of Financial Markets",
+          "duration": 1798,
+          "concepts": [
+            "efficiency",
+            "weak"
+          ]
+        },
+        {
+          "id": "oUMMPARe6dU",
+          "title": "Lecture 04 : Measures of Financial Development",
+          "duration": 1779,
+          "concepts": [
+            "depth",
+            "intermed"
+          ]
+        },
+        {
+          "id": "epg4R7J-3Fg",
+          "title": "Lecture 05 : Financial Development and Economic Growth",
+          "duration": 2017,
+          "concepts": [
+            "allocation",
+            "depth"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "WEEK 2",
+      "topic": "Risk, return, fundamental analysis, and technical analysis",
+      "lectures": [
+        {
+          "id": "5DGwoLGI12Q",
+          "title": "Lecture 06: Systematic risks in financial system",
+          "duration": 1874,
+          "concepts": [
+            "system",
+            "contagion"
+          ]
+        },
+        {
+          "id": "gXuS9Frn1WM",
+          "title": "Lecture 07:Unsystematic risks in financial system",
+          "duration": 1850,
+          "concepts": [
+            "specific",
+            "diversify"
+          ]
+        },
+        {
+          "id": "Kc4kaAKzyr4",
+          "title": "Lecture 08: Return concepts in financial system",
+          "duration": 1947,
+          "concepts": [
+            "hpr",
+            "real"
+          ]
+        },
+        {
+          "id": "gns8IAmum0w",
+          "title": "Lecture 09: Fundamental analysis of financial assets",
+          "duration": 1906,
+          "concepts": [
+            "fundamental",
+            "pe"
+          ]
+        },
+        {
+          "id": "Mw4Jkhd5_so",
+          "title": "Lecture 10: Technical analysis of financial assets",
+          "duration": 2032,
+          "concepts": [
+            "technical",
+            "index"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "WEEK 3",
+      "topic": "Interest rates and the term structure of yields",
+      "lectures": [
+        {
+          "id": "vJjjNVKSkgg",
+          "title": "Lecture 11 : Theories of interest rate determination-I",
+          "duration": 1862,
+          "concepts": [
+            "loanable",
+            "interest"
+          ]
+        },
+        {
+          "id": "WH9FE8W_XKk",
+          "title": "Lecture 12 : Theories of interest rate determination-II",
+          "duration": 1969,
+          "concepts": [
+            "liqpref",
+            "interest"
+          ]
+        },
+        {
+          "id": "kSAkTTcUYTI",
+          "title": "Lecture 13 : Term structure theories of interest rate-I",
+          "duration": 1632,
+          "concepts": [
+            "curve",
+            "term"
+          ]
+        },
+        {
+          "id": "Ik6noFdu9dg",
+          "title": "Lecture 14 : Term structure theories of interest rate-II",
+          "duration": 1729,
+          "concepts": [
+            "forwardrate",
+            "curve"
+          ]
+        },
+        {
+          "id": "1iF8Jb9OfQI",
+          "title": "Lecture 15 : Term structure theories of interest rate-III",
+          "duration": 1752,
+          "concepts": [
+            "segment",
+            "term"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "WEEK 4",
+      "topic": "Financial regulation and monetary policy",
+      "lectures": [
+        {
+          "id": "M29GTtraLVI",
+          "title": "Lecture 16 : Financial market regulation",
+          "duration": 1862,
+          "concepts": [
+            "sebi",
+            "rbi"
+          ]
+        },
+        {
+          "id": "GJdj_6B7sBk",
+          "title": "Lecture 17 : RBI- structure and objective functions",
+          "duration": 1900,
+          "concepts": [
+            "rbi",
+            "reserve"
+          ]
+        },
+        {
+          "id": "Z9_4KTSl380",
+          "title": "Lecture 18 : Monetary policy instruments",
+          "duration": 2015,
+          "concepts": [
+            "omop",
+            "policy"
+          ]
+        },
+        {
+          "id": "1wmtrgEJCYg",
+          "title": "Lecture 19 : Challenges and reforms in monetary policy and central bank autonomy",
+          "duration": 1883,
+          "concepts": [
+            "autonomy",
+            "policy"
+          ]
+        },
+        {
+          "id": "Ac9j4NGuf2w",
+          "title": "Lecture 20 : SEBI, IROA and PFRDA: structure and function",
+          "duration": 1843,
+          "concepts": [
+            "sebi",
+            "pension"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "WEEK 5",
+      "topic": "Commercial banks, bank performance, and capital adequacy",
+      "lectures": [
+        {
+          "id": "snvBHzrP4Fg",
+          "title": "Lecture 21: Commercial banks: Role and Services",
+          "duration": 1853,
+          "concepts": [
+            "bank",
+            "intermed"
+          ]
+        },
+        {
+          "id": "KEd_JeEH4_4",
+          "title": "Lecture 22: Commercial banks: Financial statements",
+          "duration": 1758,
+          "concepts": [
+            "bs",
+            "nim"
+          ]
+        },
+        {
+          "id": "jqCfhCb5fZI",
+          "title": "Lecture 23: Commercial bank performance",
+          "duration": 1781,
+          "concepts": [
+            "nim",
+            "npl"
+          ]
+        },
+        {
+          "id": "tDv4Z7eaXa0",
+          "title": "Lecture 24: Basel Accords",
+          "duration": 1879,
+          "concepts": [
+            "capital",
+            "issuerisk"
+          ]
+        },
+        {
+          "id": "aHoIwjCMWgQ",
+          "title": "Lecture 25: Measure of risk in commercial banks",
+          "duration": 2033,
+          "concepts": [
+            "npl",
+            "issuerisk"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "WEEK 6",
+      "topic": "Pension funds, insurance, mutual funds, and NBFCs",
+      "lectures": [
+        {
+          "id": "_Ex2ncPqYVE",
+          "title": "Lecture 26 : Provident fund and pension fund",
+          "duration": 1985,
+          "concepts": [
+            "pension",
+            "horizon"
+          ]
+        },
+        {
+          "id": "tVm1mnqSQrU",
+          "title": "Lecture 27 : Insurance companies",
+          "duration": 2005,
+          "concepts": [
+            "insurance",
+            "risk"
+          ]
+        },
+        {
+          "id": "aoGXKUr5RT8",
+          "title": "Lecture 28 : Mutual funds-I",
+          "duration": 1828,
+          "concepts": [
+            "fund",
+            "nav"
+          ]
+        },
+        {
+          "id": "Q1TRM1YOdmE",
+          "title": "Lecture 29 : Mutual funds-II",
+          "duration": 1911,
+          "concepts": [
+            "expense",
+            "nav"
+          ]
+        },
+        {
+          "id": "9lbB-vCV8lU",
+          "title": "Lecture 30 : NBFCs-I",
+          "duration": 1933,
+          "concepts": [
+            "nbfc",
+            "intermed"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "WEEK 7",
+      "topic": "Non-bank intermediaries, venture capital, and credit ratings",
+      "lectures": [
+        {
+          "id": "gWhAyko5ASo",
+          "title": "Lecture 31: NBFCs-II",
+          "duration": 1997,
+          "concepts": [
+            "nbfc",
+            "issuerisk"
+          ]
+        },
+        {
+          "id": "5hWkJAcc6LQ",
+          "title": "Lecture 32: Venture capital",
+          "duration": 1833,
+          "concepts": [
+            "venture",
+            "equity"
+          ]
+        },
+        {
+          "id": "Ht81MWEzu5E",
+          "title": "Lecture 33: Merchant banks",
+          "duration": 1884,
+          "concepts": [
+            "underwrite",
+            "primary"
+          ]
+        },
+        {
+          "id": "rJJzC9DTsGY",
+          "title": "Lecture 34: Credit Rating Agencies",
+          "duration": 1816,
+          "concepts": [
+            "rating",
+            "issuerisk"
+          ]
+        },
+        {
+          "id": "ItEGCYtJyf4",
+          "title": "Lecture 35: Non-banking statutory financial organization",
+          "duration": 1915,
+          "concepts": [
+            "intermed",
+            "debt"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "WEEK 8",
+      "topic": "Call money, treasury bills, and short-term instruments",
+      "lectures": [
+        {
+          "id": "JkYXW2NiF_c",
+          "title": "Lecture 36: Call Money Market-I",
+          "duration": 1881,
+          "concepts": [
+            "call",
+            "repo"
+          ]
+        },
+        {
+          "id": "--6plJnLuTs",
+          "title": "Lecture 37: Call Money Market-II",
+          "duration": 1935,
+          "concepts": [
+            "call",
+            "liquid"
+          ]
+        },
+        {
+          "id": "6Xw5llFLnH0",
+          "title": "Lecture 38: Treasury Bills Market",
+          "duration": 1953,
+          "concepts": [
+            "bill",
+            "ytm"
+          ]
+        },
+        {
+          "id": "txLgd_qUWVk",
+          "title": "Lecture 39: Miscellaneous short-term money market-I",
+          "duration": 1887,
+          "concepts": [
+            "cp",
+            "bill"
+          ]
+        },
+        {
+          "id": "oZga-EwQ0bg",
+          "title": "Lecture 40: Miscellaneous short-term money market-II",
+          "duration": 1855,
+          "concepts": [
+            "cd",
+            "cp"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "WEEK 9",
+      "topic": "Bond valuation, risk, and the Indian bond market",
+      "lectures": [
+        {
+          "id": "v8doOlynIbo",
+          "title": "Lecture 41 : Bond Analysis-I",
+          "duration": 1797,
+          "concepts": [
+            "coupon",
+            "pv"
+          ]
+        },
+        {
+          "id": "9Whbi40US7I",
+          "title": "Lecture 42 : Bond Analysis-II",
+          "duration": 1935,
+          "concepts": [
+            "ytm",
+            "coupon"
+          ]
+        },
+        {
+          "id": "A5IR1MXWyGk",
+          "title": "Lecture 43 : Bond Analysis-III",
+          "duration": 1845,
+          "concepts": [
+            "duration",
+            "moddur"
+          ]
+        },
+        {
+          "id": "aESODj5mvU0",
+          "title": "Lecture 44 : Bond Analysis-IV",
+          "duration": 1902,
+          "concepts": [
+            "convex",
+            "moddur"
+          ]
+        },
+        {
+          "id": "v4IChOw2XB8",
+          "title": "Lecture 45 : Bond market in India",
+          "duration": 1928,
+          "concepts": [
+            "bill",
+            "primary"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "WEEK 10",
+      "topic": "Stock markets and trading",
+      "lectures": [
+        {
+          "id": "JLEHMTkIhGg",
+          "title": "Lecture 46 : Stock market-I",
+          "duration": 1819,
+          "concepts": [
+            "equity",
+            "primary"
+          ]
+        },
+        {
+          "id": "Y--ncHK8cP8",
+          "title": "Lecture 47 : Stock market-II",
+          "duration": 1832,
+          "concepts": [
+            "secondary",
+            "primary"
+          ]
+        },
+        {
+          "id": "HeX_dlmN1Bo",
+          "title": "Lecture 48 : Stock market-III",
+          "duration": 1872,
+          "concepts": [
+            "index",
+            "spread"
+          ]
+        },
+        {
+          "id": "gYh1ZxVN-iE",
+          "title": "Lecture 49 : Stock market-IV",
+          "duration": 1788,
+          "concepts": [
+            "limit",
+            "liquid"
+          ]
+        },
+        {
+          "id": "7ZLcUgmqoRw",
+          "title": "Lecture 50 : Stock market-V",
+          "duration": 1945,
+          "concepts": [
+            "spread",
+            "secondary"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "WEEK 11",
+      "topic": "Derivatives markets and contracts",
+      "lectures": [
+        {
+          "id": "CFs9txOytkU",
+          "title": "Lecture 51: Derivatives Market-I",
+          "duration": 1864,
+          "concepts": [
+            "forward",
+            "futures"
+          ]
+        },
+        {
+          "id": "AVt_IDlvApI",
+          "title": "Lecture 52: Derivatives Market-II",
+          "duration": 1939,
+          "concepts": [
+            "futures",
+            "hedge"
+          ]
+        },
+        {
+          "id": "eeZC9CioMJI",
+          "title": "Lecture 53: Derivatives Market-III",
+          "duration": 1809,
+          "concepts": [
+            "put",
+            "callopt"
+          ]
+        },
+        {
+          "id": "hKKAerhl2ms",
+          "title": "Lecture 54: Derivatives Market-IV",
+          "duration": 1871,
+          "concepts": [
+            "swap",
+            "forward"
+          ]
+        },
+        {
+          "id": "hxR_tXIgmm8",
+          "title": "Lecture 55: Derivatives Market-V",
+          "duration": 1784,
+          "concepts": [
+            "hedge",
+            "put"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "WEEK 12",
+      "topic": "Foreign exchange markets",
+      "lectures": [
+        {
+          "id": "QCXb3Ypx3oY",
+          "title": "Lecture 56: Foreign Exchange Market-I",
+          "duration": 1868,
+          "concepts": [
+            "fx",
+            "fxrisk"
+          ]
+        },
+        {
+          "id": "g-1GhlxgJCU",
+          "title": "Lecture 57: Foreign Exchange Market-II",
+          "duration": 1843,
+          "concepts": [
+            "fxf",
+            "fx"
+          ]
+        },
+        {
+          "id": "Czymq3b_skU",
+          "title": "Lecture 58: Foreign Exchange Market-III",
+          "duration": 1898,
+          "concepts": [
+            "fxrisk",
+            "hedge"
+          ]
+        },
+        {
+          "id": "vgGJ7IfeIPk",
+          "title": "Lecture 59: Foreign Exchange Market-IV",
+          "duration": 1968,
+          "concepts": [
+            "ppp",
+            "fx"
+          ]
+        },
+        {
+          "id": "9Vl98TXwCgs",
+          "title": "Lecture 60: Foreign Exchange Market-V",
+          "duration": 2014,
+          "concepts": [
+            "irp",
+            "fxf"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Live Session",
+      "topic": "Recorded course discussions",
+      "lectures": [
+        {
+          "id": "oSb1UjgwRgQ",
+          "title": "Live Session 30-03-2021",
+          "duration": 2850,
+          "concepts": [
+            "intermed",
+            "liquid"
+          ]
+        },
+        {
+          "id": "xD2LEkJMMfg",
+          "title": "Live Session 11-03-2020",
+          "duration": 3048,
+          "concepts": [
+            "system",
+            "diversify"
+          ]
+        }
+      ]
+    }
+  ]
+}

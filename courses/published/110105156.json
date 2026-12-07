@@ -1,0 +1,422 @@
+{
+  "id": "nptel-110105156",
+  "title": "Corporate Finance",
+  "subject": "Finance",
+  "bank": "finance",
+  "description": "Evaluate investment projects, financing choices, liquidity, inventory, and dividend policy.",
+  "faculty": "Prof. Abhijeet Chandra",
+  "institute": "IIT Kharagpur",
+  "weeks": 8,
+  "source": "https://nptel.ac.in/courses/110105156",
+  "units": [
+    {
+      "name": "Week 1",
+      "topic": "Introduction to Corporate Finance and Related Concepts ( Sources of finance and risk and return)",
+      "lectures": [
+        {
+          "id": "ghuj_EkrJgk",
+          "title": "Lecture-01 : Introduction to Corporate Finance",
+          "duration": 2160,
+          "concepts": [
+            "allocation",
+            "wc"
+          ]
+        },
+        {
+          "id": "BIRZ5SEsoiA",
+          "title": "Lecture-02 : Corporate Finance and Corporate Governance",
+          "duration": 1530,
+          "concepts": [
+            "agency",
+            "board"
+          ]
+        },
+        {
+          "id": "kDukuzwxx_I",
+          "title": "Lecture-03 : Sources of Finance for a Firm",
+          "duration": 1670,
+          "concepts": [
+            "debt",
+            "equity"
+          ]
+        },
+        {
+          "id": "mTzrVZip5iY",
+          "title": "Lecture-04 : Return and Risk",
+          "duration": 2276,
+          "concepts": [
+            "hpr",
+            "risk"
+          ]
+        },
+        {
+          "id": "yrLuCiFHHy0",
+          "title": "Lecture-05 : Return, Risk and Portfolio Theory",
+          "duration": 2734,
+          "concepts": [
+            "diversify",
+            "system"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Week 2",
+      "topic": "Ti me value of money and long - term investment decisions",
+      "lectures": [
+        {
+          "id": "d4VSp8XvhLI",
+          "title": "Lecture-06 :Time Value of Money",
+          "duration": 2487,
+          "concepts": [
+            "pv",
+            "fv"
+          ]
+        },
+        {
+          "id": "DN7BTXPpibI",
+          "title": "Lecture-07 : Valuation of Future Cash Flows",
+          "duration": 2741,
+          "concepts": [
+            "pv",
+            "annuity"
+          ]
+        },
+        {
+          "id": "14hWTlQiMSM",
+          "title": "Lecture-08 : Valuation of Future Cash Flows (Cont.)",
+          "duration": 1827,
+          "concepts": [
+            "fv",
+            "pv"
+          ]
+        },
+        {
+          "id": "Ab1tOpe89nc",
+          "title": "Lecture-09 : Valuation of Bonds",
+          "duration": 1874,
+          "concepts": [
+            "coupon",
+            "ytm"
+          ]
+        },
+        {
+          "id": "B8TZU9IitFY",
+          "title": "Lecture-10 : Valuation of Stocks",
+          "duration": 2238,
+          "concepts": [
+            "ddm",
+            "equity"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Week 3",
+      "topic": "Investing Decisions: Project appraisal and capital budgeting decisions",
+      "lectures": [
+        {
+          "id": "xy951WSRjsI",
+          "title": "Lecture-11 : Capital Budgeting Decisions",
+          "duration": 1861,
+          "concepts": [
+            "npv",
+            "increment"
+          ]
+        },
+        {
+          "id": "Jr7BzRAMIRw",
+          "title": "Lecture-12 : Capital Budgeting Decisions (Contd.)",
+          "duration": 1656,
+          "concepts": [
+            "sunk",
+            "increment"
+          ]
+        },
+        {
+          "id": "AVWMd-FCp1E",
+          "title": "Lecture-13 : Capital Budgeting Techniques - I",
+          "duration": 2147,
+          "concepts": [
+            "payback",
+            "npv"
+          ]
+        },
+        {
+          "id": "RE-UhSX_laU",
+          "title": "Lecture-14 : Capital Budgeting Techniques - II",
+          "duration": 2031,
+          "concepts": [
+            "irr",
+            "npv"
+          ]
+        },
+        {
+          "id": "kTeI6txhNzk",
+          "title": "Lecture-15 : Capital Budgeting Techniques - III",
+          "duration": 1850,
+          "concepts": [
+            "irr",
+            "payback"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Week 4",
+      "topic": "Financing Decisions: C ost of capital and its impact on firm valuation",
+      "lectures": [
+        {
+          "id": "FKieG_q_31w",
+          "title": "Lecture-16 : Introduction to Cost of Capital",
+          "duration": 2095,
+          "concepts": [
+            "wacc",
+            "costeq"
+          ]
+        },
+        {
+          "id": "IF4Q502E4C4",
+          "title": "Lecture-17 : Cost of Capital - I",
+          "duration": 1929,
+          "concepts": [
+            "costeq",
+            "beta"
+          ]
+        },
+        {
+          "id": "fxZ76AJjyhg",
+          "title": "Lecture-18 : Cost of Capital - II",
+          "duration": 1995,
+          "concepts": [
+            "taxshield",
+            "wacc"
+          ]
+        },
+        {
+          "id": "sTCUZCtlUlA",
+          "title": "Lecture-19 : Cost of Capital and Firm Value - I",
+          "duration": 2475,
+          "concepts": [
+            "costeq",
+            "capm"
+          ]
+        },
+        {
+          "id": "TjrI9Gc4YsE",
+          "title": "Lecture-20 : Cost of Capital and Firm Value - II",
+          "duration": 2146,
+          "concepts": [
+            "wacc",
+            "npv"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Week 5",
+      "topic": "Financing Decisions: Capital structure theories and applications , concepts of leverage",
+      "lectures": [
+        {
+          "id": "mWQh9izyUJg",
+          "title": "Lecture-21 : Measures of Leverage",
+          "duration": 2064,
+          "concepts": [
+            "opLev",
+            "finLev"
+          ]
+        },
+        {
+          "id": "vsKmKNtoviw",
+          "title": "Lecture-22 : Measures of Leverage (Contd.)",
+          "duration": 2119,
+          "concepts": [
+            "finLev",
+            "opLev"
+          ]
+        },
+        {
+          "id": "EvxU1UCUdCg",
+          "title": "Lecture-23 : Theories of Capital Structure - I",
+          "duration": 2110,
+          "concepts": [
+            "tradeoff",
+            "taxshield"
+          ]
+        },
+        {
+          "id": "17GdwYf-nS4",
+          "title": "Lecture-24 : Theories of Capital Structure - II",
+          "duration": 1471,
+          "concepts": [
+            "peck",
+            "tradeoff"
+          ]
+        },
+        {
+          "id": "UCNFra0MuTE",
+          "title": "Lecture-25 : Practical Issues in Capital Structure",
+          "duration": 1874,
+          "concepts": [
+            "debt",
+            "agency"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Week 6",
+      "topic": "Working Capital Management: Profitability and liquidity, operating and cash conversion cycles",
+      "lectures": [
+        {
+          "id": "atMheylHIzg",
+          "title": "Lecture-26 : Working Capital Management - I",
+          "duration": 1852,
+          "concepts": [
+            "wc",
+            "cycle"
+          ]
+        },
+        {
+          "id": "HeBn3aEuZ2I",
+          "title": "Lecture-27 : Working Capital Management - II",
+          "duration": 1753,
+          "concepts": [
+            "cycle",
+            "receiv"
+          ]
+        },
+        {
+          "id": "2hjlZ7qy37Q",
+          "title": "Lecture-28 : Measuring Liquidity - I",
+          "duration": 2242,
+          "concepts": [
+            "current",
+            "quick"
+          ]
+        },
+        {
+          "id": "63tZ7IM-FD0",
+          "title": "Lecture-29 : Measuring Liquidity - II",
+          "duration": 2152,
+          "concepts": [
+            "quick",
+            "wc"
+          ]
+        },
+        {
+          "id": "CSzyJ7-iI-M",
+          "title": "Lecture-30 : Inventory Management - I",
+          "duration": 1911,
+          "concepts": [
+            "eoq",
+            "reorder"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Week 7",
+      "topic": "Working Capital Management: Debtors, inventory, and payables",
+      "lectures": [
+        {
+          "id": "EvGgxmG4jac",
+          "title": "Lecture-31 : Inventory Management - II",
+          "duration": 2187,
+          "concepts": [
+            "reorder",
+            "eoq"
+          ]
+        },
+        {
+          "id": "ObJaabqWR3I",
+          "title": "Lecture-32 : Inventory Management - III",
+          "duration": 1725,
+          "concepts": [
+            "eoq",
+            "cycle"
+          ]
+        },
+        {
+          "id": "4IsUciMpCMo",
+          "title": "Lecture-33 : Credit Management - I",
+          "duration": 2350,
+          "concepts": [
+            "terms",
+            "receiv"
+          ]
+        },
+        {
+          "id": "LlUTtBQ576U",
+          "title": "Lecture-34 : Credit Management - II",
+          "duration": 1823,
+          "concepts": [
+            "bad",
+            "receiv"
+          ]
+        },
+        {
+          "id": "q8F04HUtoZ4",
+          "title": "Lecture-35 : Credit Management - III",
+          "duration": 2202,
+          "concepts": [
+            "bad",
+            "terms"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Week 8",
+      "topic": "Payout Decisions: Dividend t heories, models, and applications",
+      "lectures": [
+        {
+          "id": "a3Zo6whDuy0",
+          "title": "Lecture-36 : Dividend Decisions - I",
+          "duration": 2050,
+          "concepts": [
+            "payout",
+            "retain"
+          ]
+        },
+        {
+          "id": "guz9houDUlQ",
+          "title": "Lecture-37 : Dividend Decisions - II",
+          "duration": 1975,
+          "concepts": [
+            "retain",
+            "residual"
+          ]
+        },
+        {
+          "id": "D8cq9yEZZI0",
+          "title": "Lecture-38 : Applications of Dividend Theories - I",
+          "duration": 1912,
+          "concepts": [
+            "residual",
+            "payout"
+          ]
+        },
+        {
+          "id": "cJ0wda04YbM",
+          "title": "Lecture-39 : Applications of Dividend Theories - II",
+          "duration": 1911,
+          "concepts": [
+            "ddm",
+            "payout"
+          ]
+        },
+        {
+          "id": "zRDiZ7YAfl8",
+          "title": "Lecture-40 : Some Issues in Corporate Finance",
+          "duration": 1675,
+          "concepts": [
+            "buyback",
+            "agency"
+          ]
+        }
+      ]
+    }
+  ],
+  "studyWeeks": 6
+}

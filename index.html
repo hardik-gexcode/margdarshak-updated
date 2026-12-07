@@ -231,6 +231,7 @@ footer{padding:34px 5vw;border-top:1px solid var(--bdr);background:var(--w);disp
 
 @media(max-width:860px){.sg{grid-template-columns:repeat(2,1fr)}.fg{grid-template-columns:1fr}.hwg{grid-template-columns:1fr}.pw{display:none}.nlinks{display:none}}
 @media(max-width:520px){h1{font-size:38px}.ls{gap:24px}}
+@media(max-width:620px){nav{padding:0 12px}.ncta{gap:5px}.ncta .btn{font-size:12px;padding:8px 10px}.ncta [data-auth="signup"]{display:none}.nl{font-size:13px;gap:4px}}
 </style>
 </head>
 <body>
@@ -246,11 +247,11 @@ footer{padding:34px 5vw;border-top:1px solid var(--bdr);background:var(--w);disp
   </a>
   <div class="nlinks">
     <a href="#features">Features</a>
-    <a href="/courses">Courses</a>
     <a href="#how">How it works</a>
     <a href="#rec">Recognition</a>
   </div>
   <div class="ncta">
+    <a href="/courses" class="btn btn-g btn-sm explore-tab">Explore Courses</a>
     <a href="/auth" data-auth="login" class="btn btn-g btn-sm">Sign In</a>
     <a href="/auth" data-auth="signup" class="btn btn-d btn-sm">Get Started →</a>
   </div>
@@ -774,7 +775,7 @@ new IntersectionObserver(es=>{
       localStorage.setItem('mg_tok',data.token);
       localStorage.setItem('mg_usr',JSON.stringify(data.user));
       const next=qp.get('next') || '';
-      window.location.href=/^\/courses(?:\/[a-z0-9-]+)?$/.test(next)?next:'/dashboard';
+      window.location.href=/^\/courses(?:\/[a-z0-9-]+)?(?:\?pace=6)?$/.test(next)?next:'/dashboard';
     }catch(err){
       errorEl.textContent=err.message;
       errorEl.hidden=false;

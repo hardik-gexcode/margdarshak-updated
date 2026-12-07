@@ -28,13 +28,21 @@ That's it. Landing page + React app + API all on **one port (3001)**.
 
 ## Course portal
 
-Open **Courses** from the landing page or learner dashboard. Signing in returns the learner to the course they selected. The portal works independently of the Gemini API key.
+Open **Explore Courses** from the home screen or learner dashboard. Anyone can browse the catalog, weekly syllabus, complete video list, and measured runtimes. Learners sign in when they choose to enroll and return to the selected course.
 
-| Margdarshak course | NPTEL lecture source | Lectures |
-| --- | --- | --- |
-| Algorithms with Python | Programming, Data Structures and Algorithms Using Python, week 1 | 4 |
-| Relational database foundations | Data Base Management System, week 1 | 5 |
-| Querying data with SQL | Data Base Management System, week 2 | 5 |
+| Full NPTEL course | NPTEL weeks | Videos | Video time |
+| --- | ---: | ---: | ---: |
+| [Problem Solving through Programming in C](https://nptel.ac.in/courses/106105171) | 12 | 61 | 30h 39m |
+| [Data Base Management System](https://nptel.ac.in/courses/106105175) | 8 | 40 | 21h 31m |
+| [Programming In Java](https://nptel.ac.in/courses/106105191) | 12 | 60 | 32h 27m |
+| [Programming, Data Structures And Algorithms Using Python](https://nptel.ac.in/courses/106106145) | 8 | 45 | 13h 26m |
+| [Python for Data Science](https://nptel.ac.in/courses/106106212) | 4 | 40 | 16h 12m |
+| [Financial Institutions and Markets](https://nptel.ac.in/courses/110105121) | 12 | 62 | 32h 58m |
+| [Corporate Finance](https://nptel.ac.in/courses/110105156) | 8 | 40 | 22h 31m |
+| [Investment Management](https://nptel.ac.in/courses/110105166) | 8 | 40 | 20h 18m |
+| [Probability and Stochastics for finance](https://nptel.ac.in/courses/111104089) | 4 | 20 | 11h 26m |
+
+The optional six-week Margdarshak schedule covers every lecture in order and balances weeks by video runtime. The official NPTEL schedule remains available for comparison. Earlier short-course enrollments and certificates retain their original requirements.
 
 Each course uses the official videos listed in its NPTEL syllabus. Each lecture ends with two original Margdarshak questions. Learners can retry checkpoints. Their best complete attempt per lecture counts toward the overall score.
 

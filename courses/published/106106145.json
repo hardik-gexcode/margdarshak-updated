@@ -1,0 +1,466 @@
+{
+  "id": "nptel-106106145",
+  "title": "Programming, Data Structures And Algorithms Using Python",
+  "subject": "Programming",
+  "bank": "programming",
+  "description": "Implement searching, sorting, backtracking, and dynamic programming in Python.",
+  "faculty": "Prof. Madhavan Mukund",
+  "institute": "Chennai Mathematical Institute",
+  "weeks": 8,
+  "source": "https://nptel.ac.in/courses/106106145",
+  "units": [
+    {
+      "name": "Week 1 : Introduction",
+      "topic": "Informal introduction to programmin, algorithms and data structures viagcd Downloading and installing Python gcd in Python: variables, operations, control flow - assignments, condition-als, loops, functions",
+      "lectures": [
+        {
+          "id": "9MmC_uGjBsM",
+          "title": "Lecture 1: Algorithms and programming: simple gcd",
+          "duration": 1648,
+          "concepts": [
+            "gcd",
+            "mod"
+          ]
+        },
+        {
+          "id": "Bc__4fV94lE",
+          "title": "Lecture 2: Improving naive gcd",
+          "duration": 832,
+          "concepts": [
+            "gcd",
+            "loop"
+          ]
+        },
+        {
+          "id": "TURlDFwVeEs",
+          "title": "Lecture 3: Euclid's algorithm for gcd",
+          "duration": 1435,
+          "concepts": [
+            "euclid",
+            "mod"
+          ]
+        },
+        {
+          "id": "Muzbm6FFS90",
+          "title": "Lecture 4: Downloading and installing Python",
+          "duration": 1282,
+          "concepts": [
+            "interp",
+            "func"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Week 2: Basics of Python",
+      "topic": "Python: types, expressions, strings, lists, tuples Python memory model: names, mutable and immutable values List operations: slices etc Binary search Inductive function denitions: numerical and structural induction Elementary inductive sorting: selection and insertion sort In-place sorting",
+      "lectures": [
+        {
+          "id": "CeHWTBQpiFE",
+          "title": "Lecture 1: Assignment statement, basic types - int, float, bool",
+          "duration": 1318,
+          "concepts": [
+            "assign",
+            "bool"
+          ]
+        },
+        {
+          "id": "I7zOYKF4AHc",
+          "title": "Lecture 2: Strings",
+          "duration": 1300,
+          "concepts": [
+            "immutable",
+            "slice"
+          ]
+        },
+        {
+          "id": "ffMgNo17Ork",
+          "title": "Lecture 3: Lists",
+          "duration": 1734,
+          "concepts": [
+            "list",
+            "index"
+          ]
+        },
+        {
+          "id": "oe6iF3yzMo8",
+          "title": "Lecture 4: Control Flow",
+          "duration": 1164,
+          "concepts": [
+            "branch",
+            "loop"
+          ]
+        },
+        {
+          "id": "HGGdN94SvC8",
+          "title": "Lecture 5: Functions",
+          "duration": 1107,
+          "concepts": [
+            "func",
+            "param"
+          ]
+        },
+        {
+          "id": "J_Cw3G5v460",
+          "title": "Lecture 6: Examples",
+          "duration": 695,
+          "concepts": [
+            "gcd",
+            "func"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Week 3: Lists, inductive function definitions, sorting",
+      "topic": "Basic algorithmic analysis: input size, asymptotic complexity, O() notation Arrays vs lists Merge sort Quicksort Stable sorting",
+      "lectures": [
+        {
+          "id": "ZgEB1oCzVnY",
+          "title": "Lecture 1: More about range()",
+          "duration": 624,
+          "concepts": [
+            "range",
+            "counter"
+          ]
+        },
+        {
+          "id": "lOhshXnJAJw",
+          "title": "Lecture 2: Manipulating lists",
+          "duration": 1125,
+          "concepts": [
+            "list",
+            "alias"
+          ]
+        },
+        {
+          "id": "ucjfYt6Q9Bo",
+          "title": "Lecture 3: Breaking out of a loop",
+          "duration": 745,
+          "concepts": [
+            "break",
+            "loop"
+          ]
+        },
+        {
+          "id": "0y5HOotxpys",
+          "title": "Lecture 4: Arrays vs lists, binary search",
+          "duration": 1496,
+          "concepts": [
+            "binary",
+            "index"
+          ]
+        },
+        {
+          "id": "a87JSpv4r44",
+          "title": "Lecture 5: Efficiency",
+          "duration": 673,
+          "concepts": [
+            "complex",
+            "binary"
+          ]
+        },
+        {
+          "id": "BruMUw6mV1c",
+          "title": "Lecture 6: Selection Sort",
+          "duration": 749,
+          "concepts": [
+            "selectsort",
+            "traverse"
+          ]
+        },
+        {
+          "id": "QnjToZfpi0E",
+          "title": "Lecture 7: Insertion Sort",
+          "duration": 654,
+          "concepts": [
+            "insert",
+            "stable"
+          ]
+        },
+        {
+          "id": "TAOziHOk7iA",
+          "title": "Lecture 8: Recursion",
+          "duration": 1078,
+          "concepts": [
+            "recur",
+            "base"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Week 4: Sorting, Tuples, Dictionaries, Passing Functions, List Comprehension",
+      "topic": "Dictionaries More on Python functions: optional arguments, default values Passing functions as arguments Higher order functions on lists: map, lter, list comprehension",
+      "lectures": [
+        {
+          "id": "V7fvTmhqokM",
+          "title": "Lecture 1: Mergesort",
+          "duration": 1444,
+          "concepts": [
+            "merge",
+            "recur"
+          ]
+        },
+        {
+          "id": "JusPS-aLd04",
+          "title": "Lecture 2: Mergesort, analysis",
+          "duration": 642,
+          "concepts": [
+            "merge",
+            "complex"
+          ]
+        },
+        {
+          "id": "zjqzrcljMlI",
+          "title": "Lecture 3: Quicksort",
+          "duration": 880,
+          "concepts": [
+            "partition",
+            "recur"
+          ]
+        },
+        {
+          "id": "uRmg6Jl0mYk",
+          "title": "Lecture 4: Quicksort analysis",
+          "duration": 754,
+          "concepts": [
+            "partition",
+            "complex"
+          ]
+        },
+        {
+          "id": "lR8DWx2fcbQ",
+          "title": "Lecture 5: Tuples and dictionaries",
+          "duration": 956,
+          "concepts": [
+            "tuple",
+            "dict"
+          ]
+        },
+        {
+          "id": "2aidDiaEst0",
+          "title": "Lecture 6: Function definitions",
+          "duration": 744,
+          "concepts": [
+            "func",
+            "param"
+          ]
+        },
+        {
+          "id": "Uu4PnnWlqsA",
+          "title": "Lecture 7: List Comprehension",
+          "duration": 1092,
+          "concepts": [
+            "comp",
+            "list"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Week 5: Exception handling, input/output, file handling, string processing",
+      "topic": "Exception handling Basic input/output Handling files String processing",
+      "lectures": [
+        {
+          "id": "RcTb2kpqTsg",
+          "title": "Lecture 1: Exception Handling",
+          "duration": 1045,
+          "concepts": [
+            "exception",
+            "branch"
+          ]
+        },
+        {
+          "id": "2DAYQeWS7Mw",
+          "title": "Lecture 2: Standard input and output",
+          "duration": 966,
+          "concepts": [
+            "stdin",
+            "format"
+          ]
+        },
+        {
+          "id": "FWB0t6TcH3E",
+          "title": "Lecture 3: Handling files",
+          "duration": 1412,
+          "concepts": [
+            "file",
+            "with"
+          ]
+        },
+        {
+          "id": "naRMZBvRLhg",
+          "title": "Lecture 4: String functions",
+          "duration": 992,
+          "concepts": [
+            "split",
+            "slice"
+          ]
+        },
+        {
+          "id": "LdEEkFL1Kvg",
+          "title": "Lecture 5: Formatting printed output",
+          "duration": 459,
+          "concepts": [
+            "fmt",
+            "type"
+          ]
+        },
+        {
+          "id": "7IwCDrIasps",
+          "title": "Lecture 6: pass, del() and None",
+          "duration": 467,
+          "concepts": [
+            "none",
+            "pass"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Week 6: Backtracking, scope, data structures; stacks, queues and heaps",
+      "topic": "Backtracking: N Queens, recording all solutions Scope in Python: local, global, nonlocal names Nested functions Data structures: stack, queue Heaps",
+      "lectures": [
+        {
+          "id": "kdBzkxdJ7bI",
+          "title": "Lecture 1: Backtracking, N queens",
+          "duration": 2151,
+          "concepts": [
+            "back",
+            "recur"
+          ]
+        },
+        {
+          "id": "v2MUlo-JuT4",
+          "title": "Lecture 2: Global scope, nested functions",
+          "duration": 620,
+          "concepts": [
+            "scope",
+            "func"
+          ]
+        },
+        {
+          "id": "rP9XZRGPvdQ",
+          "title": "Lecture 3: Generating permutations",
+          "duration": 444,
+          "concepts": [
+            "perm",
+            "back"
+          ]
+        },
+        {
+          "id": "l_5bPOV7qB8",
+          "title": "Lecture 4: Sets, stacks, queues",
+          "duration": 1100,
+          "concepts": [
+            "stack",
+            "queue"
+          ]
+        },
+        {
+          "id": "Npjk0qMfOM8",
+          "title": "Lecture 5: Priority queues and heaps",
+          "duration": 1287,
+          "concepts": [
+            "priority",
+            "heap"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Week 7: Classes, objects and user defined datatypes",
+      "topic": "Abstract datatypes Classes and objects in Python \"Linked\" lists: find, insert, delete Binary search trees: find, insert, delete Height-balanced binary search trees",
+      "lectures": [
+        {
+          "id": "D__znhgteJ0",
+          "title": "Lecture 1: Abstract datatypes, classes and objects",
+          "duration": 953,
+          "concepts": [
+            "adt",
+            "class"
+          ]
+        },
+        {
+          "id": "KhvV7EEEq4I",
+          "title": "Lecture 2: Classes and objects in Python",
+          "duration": 1181,
+          "concepts": [
+            "class",
+            "object"
+          ]
+        },
+        {
+          "id": "mK7u8wf6pMs",
+          "title": "Lecture 3: User defined lists",
+          "duration": 1406,
+          "concepts": [
+            "linked",
+            "traverse"
+          ]
+        },
+        {
+          "id": "JEqF-kIzYl8",
+          "title": "Lecture 4: Search trees",
+          "duration": 1403,
+          "concepts": [
+            "bst",
+            "recur"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Week 8: Dynamic programming, wrap-up",
+      "topic": "Effcient evaluation of recursive definitions: memoization Dynamic programming: examples Other programming languages: C and manual memory management Other programming paradigms: functional programming",
+      "lectures": [
+        {
+          "id": "h_YCj6CeutA",
+          "title": "Lecture 1: Memoization and dynamic programming",
+          "duration": 1130,
+          "concepts": [
+            "memo",
+            "dp"
+          ]
+        },
+        {
+          "id": "SD-hwfZykDM",
+          "title": "Lecture 2: Grid paths",
+          "duration": 1113,
+          "concepts": [
+            "dp",
+            "base"
+          ]
+        },
+        {
+          "id": "P-oDU7AQ8Mo",
+          "title": "Lesson 3: Longest common subsequence",
+          "duration": 1464,
+          "concepts": [
+            "lcs",
+            "dp"
+          ]
+        },
+        {
+          "id": "1iaItgJ3zLg",
+          "title": "Lecture 4: Matrix multiplication",
+          "duration": 988,
+          "concepts": [
+            "dot",
+            "matrix"
+          ]
+        },
+        {
+          "id": "dXVzBXhyMxY",
+          "title": "Lecture 5: Wrap-up, Python vs other languages",
+          "duration": 1656,
+          "concepts": [
+            "type",
+            "interp"
+          ]
+        }
+      ]
+    }
+  ]
+}

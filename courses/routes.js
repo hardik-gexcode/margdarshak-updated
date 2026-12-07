@@ -2,6 +2,7 @@ const express = require('express');
 const { randomUUID } = require('crypto');
 const QRCode = require('qrcode');
 const catalog = require('./catalog');
+const legacy = require('./legacy-catalog');
 
 function mergeRange(ranges, start, end) {
   const merged = [];
@@ -14,7 +15,7 @@ function mergeRange(ranges, start, end) {
 }
 
 function describe(course, state, certificateId, detail = false) {
-  const { lectures, ...info } = course;
+  const { lectures, syllabus, ...info } = course;
   let watched = 0, total = 0, correct = 0, questions = 0, submitted = 0, ended = 0;
   const lessons = lectures.map(lecture => {
     const progress = state?.[lecture.id] || {};
@@ -26,7 +27,7 @@ function describe(course, state, certificateId, detail = false) {
     if (progress.best != null) submitted++;
     if (progress.ended) ended++;
     const lesson = {
-      id: lecture.id, title: lecture.title, duration: lecture.duration,
+      id: lecture.id, title: lecture.title, duration: lecture.duration, section: lecture.section ?? 0,
       watched: Math.floor(seconds), resume: progress.resume || 0, ended: !!progress.ended,
       best: progress.best ?? null, questionCount: lecture.questions.length,
     };
@@ -34,14 +35,21 @@ function describe(course, state, certificateId, detail = false) {
     return lesson;
   });
   return {
-    ...info, count: lectures.length, enrolled: state != null, certificateId: certificateId || null,
+    ...info, previewVideo: lectures[0].id, count: lectures.length, enrolled: state != null, certificateId: certificateId || null,
     watched: Math.round(watched * 1000) / 1000, total, correct, questions, submitted, ended,
-    ...(detail && { lectures: lessons }),
+    ...(detail && { lectures: lessons, syllabus: syllabus || [{ name: course.unit, topic: course.description }] }),
   };
 }
 
-function courseRoutes(db, auth, now = Date.now) {
+function courseRoutes(db, auth, now = Date.now, published = catalog) {
   const router = express.Router();
+  // Guests can always inspect the published syllabus, including when learner storage is offline.
+  router.get('/catalog', (req, res) => res.json(published.map(c => describe(c, null, null))));
+  router.get('/catalog/:id', (req, res) => {
+    const course = published.find(c => c.id === req.params.id);
+    if (!course) return res.status(404).json({ error: 'Course not found.' });
+    res.json(describe(course, null, null, true));
+  });
   router.use('/courses', auth);
   router.use(['/courses', '/certificates'], (req, res, next) => {
     res.set('Cache-Control', 'no-store');
@@ -97,9 +105,13 @@ function courseRoutes(db, auth, now = Date.now) {
     }
     return result;
   }
-  router.get('/courses', (req, res) => res.json(catalog.map(course => view(req.user, course, false))));
+  router.get('/courses', (req, res) => {
+    const earlier = legacy.filter(c => !published.some(p => p.id === c.id) && enrollment.get(req.user.id, c.id));
+    res.json([...published, ...earlier].map(c => view(req.user, c, false)));
+  });
   router.param('course', (req, res, next, id) => {
-    req.course = catalog.find(course => course.id === id);
+    req.course = published.find(course => course.id === id);
+    if (!req.course && enrollment.get(req.user.id, id)) req.course = legacy.find(course => course.id === id);
     if (!req.course) return res.status(404).json({ error: 'Course not found.' });
     next();
   });

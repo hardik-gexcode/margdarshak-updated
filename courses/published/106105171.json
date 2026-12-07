@@ -1,0 +1,634 @@
+{
+  "id": "nptel-106105171",
+  "title": "Problem Solving through Programming in C",
+  "subject": "Programming",
+  "bank": "programming",
+  "description": "Trace C programs from flowcharts through arrays, pointers, recursion, and dynamic allocation.",
+  "faculty": "Prof. Anupam Basu",
+  "institute": "IIT Kharagpur",
+  "weeks": 12,
+  "source": "https://nptel.ac.in/courses/106105171",
+  "units": [
+    {
+      "name": "Week 1",
+      "topic": "Introduction to Problem Solving through programs, Flowcharts/Pseudo codes, the compilation process, Syntax and Semantic errors, Variables and Data Types",
+      "lectures": [
+        {
+          "id": "YfOdBx4WY7E",
+          "title": "Lecture 1 : Introduction",
+          "duration": 1707,
+          "concepts": [
+            "alg",
+            "pseudo"
+          ]
+        },
+        {
+          "id": "5AHRXOtn9bY",
+          "title": "Lecture 2: Idea of Algorithms",
+          "duration": 1667,
+          "concepts": [
+            "alg",
+            "base"
+          ]
+        },
+        {
+          "id": "O8vPR3zh5go",
+          "title": "Lecture 3: Flow Chart and Pseudocode",
+          "duration": 1936,
+          "concepts": [
+            "flow",
+            "pseudo"
+          ]
+        },
+        {
+          "id": "IdXrCPzNnkU",
+          "title": "Lecture 4 : Introduction to Programming Language Concepts",
+          "duration": 2080,
+          "concepts": [
+            "compiler",
+            "interp"
+          ]
+        },
+        {
+          "id": "PwWuOFYH92U",
+          "title": "Lecture 5 : Variables and Memory",
+          "duration": 2012,
+          "concepts": [
+            "var",
+            "type"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Week 2",
+      "topic": "Arithmetic expressions, Relational Operations, Logical expressions; Introduction to Conditional Branching",
+      "lectures": [
+        {
+          "id": "vzkcKq1e_yw",
+          "title": "Lecture 6 : Types of Software and Compilers",
+          "duration": 1916,
+          "concepts": [
+            "compiler",
+            "include"
+          ]
+        },
+        {
+          "id": "IoT0zP4YlMk",
+          "title": "Lecture 7: Introduction to C Programming Language",
+          "duration": 1850,
+          "concepts": [
+            "type",
+            "compiler"
+          ]
+        },
+        {
+          "id": "TZ_FrgbHqGk",
+          "title": "Lecture 8 : Variables and Variable Types in C",
+          "duration": 1775,
+          "concepts": [
+            "var",
+            "type"
+          ]
+        },
+        {
+          "id": "r0TLaa3KIvI",
+          "title": "Lecture 9 : Introducing Functions",
+          "duration": 1717,
+          "concepts": [
+            "func",
+            "param"
+          ]
+        },
+        {
+          "id": "icRUk3s4RWY",
+          "title": "Lecture 10 : Address and Content of Variables and Types",
+          "duration": 1971,
+          "concepts": [
+            "addr",
+            "deref"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Week 3",
+      "topic": "Conditional Branching and Iterative Loops",
+      "lectures": [
+        {
+          "id": "L2oataK7F10",
+          "title": "Lecture 11 : Assignment Statement and Operators in C",
+          "duration": 1823,
+          "concepts": [
+            "assign",
+            "mod"
+          ]
+        },
+        {
+          "id": "s4EiG4RXwyU",
+          "title": "Lecture 12 : Arithmetic Expressions and Relational Expressions",
+          "duration": 1867,
+          "concepts": [
+            "cmp",
+            "type"
+          ]
+        },
+        {
+          "id": "EdSNJzpViYU",
+          "title": "Lecture 13 : Logical Operators and Change in Control Flow",
+          "duration": 1648,
+          "concepts": [
+            "short",
+            "bool"
+          ]
+        },
+        {
+          "id": "K538VFFmFGc",
+          "title": "Lecture 14 : Use of Logical Operators in Branching",
+          "duration": 1929,
+          "concepts": [
+            "branch",
+            "short"
+          ]
+        },
+        {
+          "id": "HyDpW7Al6_E",
+          "title": "Lecture 15 : Branching : IF - ELSE Statement",
+          "duration": 1713,
+          "concepts": [
+            "else",
+            "branch"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Week 4",
+      "topic": "Arranging things : Arrays",
+      "lectures": [
+        {
+          "id": "wy5lKE2MO3E",
+          "title": "Lecture 16: IF-ELSE Statement (Contd.)",
+          "duration": 2004,
+          "concepts": [
+            "branch",
+            "else"
+          ]
+        },
+        {
+          "id": "0g82dDC-mtc",
+          "title": "Lecture 17: Switch statement",
+          "duration": 1573,
+          "concepts": [
+            "switch",
+            "break"
+          ]
+        },
+        {
+          "id": "pU2Nvsa_9zc",
+          "title": "Lecture 18: Switch Statement (Contd.) and Introduction to Loops",
+          "duration": 1607,
+          "concepts": [
+            "switch",
+            "loop"
+          ]
+        },
+        {
+          "id": "d1EHD8RoLDQ",
+          "title": "Lecture 19: Implementing Repetitions (Loops)",
+          "duration": 1878,
+          "concepts": [
+            "loop",
+            "counter"
+          ]
+        },
+        {
+          "id": "bvyoggXub2Y",
+          "title": "Lecture 20: Implementation of Loops with for Statement (Contd.)",
+          "duration": 1860,
+          "concepts": [
+            "counter",
+            "invariant"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Week 5",
+      "topic": "2-D arrays, Character Arrays and Strings",
+      "lectures": [
+        {
+          "id": "5xJ1GXTa7IU",
+          "title": "Lecture 21: For Statement (Contd.)",
+          "duration": 1646,
+          "concepts": [
+            "loop",
+            "counter"
+          ]
+        },
+        {
+          "id": "AhW0HMY-VsI",
+          "title": "Lecture 22: Example of If-Else",
+          "duration": 2080,
+          "concepts": [
+            "cmp",
+            "branch"
+          ]
+        },
+        {
+          "id": "dC-b_yT0kRE",
+          "title": "Lecture 23 : Example of Loops",
+          "duration": 1672,
+          "concepts": [
+            "accum",
+            "counter"
+          ]
+        },
+        {
+          "id": "CBZQcJstwkM",
+          "title": "Lecture 24 : Example of Loops (Contd.)",
+          "duration": 1418,
+          "concepts": [
+            "loop",
+            "invariant"
+          ]
+        },
+        {
+          "id": "VwkGHFYU6Y0",
+          "title": "Lecture 25 : Example of Loops (Contd.), Use of FOR Loops",
+          "duration": 1824,
+          "concepts": [
+            "counter",
+            "accum"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Week 6",
+      "topic": "Basic Algorithms including Numerical Algorithms",
+      "lectures": [
+        {
+          "id": "I9828WOCEMg",
+          "title": "Lecture 26: Introduction to Arrays",
+          "duration": 1653,
+          "concepts": [
+            "array",
+            "index"
+          ]
+        },
+        {
+          "id": "K92Nl2WT_AU",
+          "title": "Lecture 27: Arrays (Contd.)",
+          "duration": 1727,
+          "concepts": [
+            "index",
+            "bound"
+          ]
+        },
+        {
+          "id": "TV88Pkjt8yo",
+          "title": "Lecture 28: Arrays (Contd.)",
+          "duration": 1872,
+          "concepts": [
+            "bound",
+            "array"
+          ]
+        },
+        {
+          "id": "50kKQUQc1Qs",
+          "title": "Lecture 29: Program using Arrays",
+          "duration": 1812,
+          "concepts": [
+            "traverse",
+            "counter"
+          ]
+        },
+        {
+          "id": "kFGoxwThL4k",
+          "title": "Lecture 30: Array Problem",
+          "duration": 1703,
+          "concepts": [
+            "array",
+            "accum"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Week 7",
+      "topic": "Functions and Parameter Passing by Value",
+      "lectures": [
+        {
+          "id": "MJEUNhG7nKM",
+          "title": "Lecture 31 : Linear Search",
+          "duration": 2051,
+          "concepts": [
+            "linear",
+            "traverse"
+          ]
+        },
+        {
+          "id": "V7AZuMuJmXY",
+          "title": "Lecture 32 : Character Array and Strings",
+          "duration": 2366,
+          "concepts": [
+            "stringC",
+            "array"
+          ]
+        },
+        {
+          "id": "rcGeNl95Gv4",
+          "title": "Lecture 33 : String Operations",
+          "duration": 1968,
+          "concepts": [
+            "stringC",
+            "bound"
+          ]
+        },
+        {
+          "id": "TXcz8FTulzY",
+          "title": "Lecture 34 : 2-D Array Operation",
+          "duration": 1592,
+          "concepts": [
+            "matrix",
+            "index"
+          ]
+        },
+        {
+          "id": "JenkXelhImM",
+          "title": "Lecture 35 : Introducing Functions",
+          "duration": 2006,
+          "concepts": [
+            "func",
+            "param"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Week 8",
+      "topic": "Passing Arrays to Functions, Call by Reference",
+      "lectures": [
+        {
+          "id": "zUzEbLdt8zU",
+          "title": "Lecture 36: More on Functions",
+          "duration": 1928,
+          "concepts": [
+            "func",
+            "proto"
+          ]
+        },
+        {
+          "id": "AJvCmpt1UU8",
+          "title": "Lecture 37: Function (Contd.)",
+          "duration": 2091,
+          "concepts": [
+            "param",
+            "value"
+          ]
+        },
+        {
+          "id": "KA9_qTv-_mU",
+          "title": "Lecture 38: Scanf and Printf Functions; Function Prototype",
+          "duration": 1800,
+          "concepts": [
+            "format",
+            "proto"
+          ]
+        },
+        {
+          "id": "1iwmwEJhcMw",
+          "title": "Lecture 39 : Parameter Passing in Function Revision",
+          "duration": 2317,
+          "concepts": [
+            "value",
+            "pointer"
+          ]
+        },
+        {
+          "id": "Zh6bljd5IZU",
+          "title": "Lecture 40: Parameter Passing in Function Revision (Contd.)",
+          "duration": 2241,
+          "concepts": [
+            "deref",
+            "addr"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Week 9",
+      "topic": "Recursion",
+      "lectures": [
+        {
+          "id": "i4SXFn4Ra-g",
+          "title": "Lecture 41: Substitution of # include and Macro",
+          "duration": 1886,
+          "concepts": [
+            "macro",
+            "include"
+          ]
+        },
+        {
+          "id": "Gb7p_ztmfac",
+          "title": "Lecture 42: \"search\" as a function",
+          "duration": 1782,
+          "concepts": [
+            "linear",
+            "func"
+          ]
+        },
+        {
+          "id": "FTYgwvFpfP8",
+          "title": "Lecture 43: Binary Search",
+          "duration": 1643,
+          "concepts": [
+            "binary",
+            "bound"
+          ]
+        },
+        {
+          "id": "SSYiEDSUTGM",
+          "title": "Lecture 44: Binary Search (Contd.)",
+          "duration": 1737,
+          "concepts": [
+            "binary",
+            "invariant"
+          ]
+        },
+        {
+          "id": "K4qXMLItABI",
+          "title": "Lecture 45: Sorting Methods",
+          "duration": 1868,
+          "concepts": [
+            "stable",
+            "selectsort"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Week 10",
+      "topic": "Structures and Pointers",
+      "lectures": [
+        {
+          "id": "CATsie6bnfI",
+          "title": "Lecture 46: Bubble Sort (Contd.)",
+          "duration": 1855,
+          "concepts": [
+            "bubble",
+            "stable"
+          ]
+        },
+        {
+          "id": "R0dYN6dhceo",
+          "title": "Lecture 47: Use of Pointer in Function : Context Bubble Sort",
+          "duration": 1346,
+          "concepts": [
+            "pointer",
+            "deref"
+          ]
+        },
+        {
+          "id": "B4FssFvhTxk",
+          "title": "Lecture 48: Arrays at Strings",
+          "duration": 2188,
+          "concepts": [
+            "stringC",
+            "index"
+          ]
+        },
+        {
+          "id": "u76TKIMeMg0",
+          "title": "Lecture 49: Data Representation",
+          "duration": 1788,
+          "concepts": [
+            "bit",
+            "type"
+          ]
+        },
+        {
+          "id": "vEJW98rD-Ok",
+          "title": "Lecture 50: Bisection Method",
+          "duration": 2144,
+          "concepts": [
+            "bisect",
+            "invariant"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Week 11",
+      "topic": "Self-Referential Structures and Introduction to Lists",
+      "lectures": [
+        {
+          "id": "GPShB3gFuy8",
+          "title": "Lecture 51 : Interpolation",
+          "duration": 1580,
+          "concepts": [
+            "interpol",
+            "bisect"
+          ]
+        },
+        {
+          "id": "AthLVbMeRLI",
+          "title": "Lecture 52 : Trapezoidal Rule and Runge-Kutta Method",
+          "duration": 1838,
+          "concepts": [
+            "trap",
+            "rk"
+          ]
+        },
+        {
+          "id": "LoIe_9cTtPE",
+          "title": "Lecture 53 : Recursion",
+          "duration": 1641,
+          "concepts": [
+            "recur",
+            "base"
+          ]
+        },
+        {
+          "id": "6ZAitmMODIE",
+          "title": "Lecture 54 : Recursion(Contd.)",
+          "duration": 1118,
+          "concepts": [
+            "base",
+            "stack"
+          ]
+        },
+        {
+          "id": "kDDd7AmXq1w",
+          "title": "Lecture 55 : Structure",
+          "duration": 1638,
+          "concepts": [
+            "struct",
+            "type"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Week 12",
+      "topic": "Advanced Topics",
+      "lectures": [
+        {
+          "id": "PFebR3CbftE",
+          "title": "Lecture 56 : Structure (Contd.)",
+          "duration": 1586,
+          "concepts": [
+            "struct",
+            "array"
+          ]
+        },
+        {
+          "id": "nC_egkQnbJE",
+          "title": "Lecture 57 : Structure with typedef",
+          "duration": 1549,
+          "concepts": [
+            "typedef",
+            "struct"
+          ]
+        },
+        {
+          "id": "Z_0xXmOgYtY",
+          "title": "Lecture 58 : Pointer",
+          "duration": 1677,
+          "concepts": [
+            "pointer",
+            "addr"
+          ]
+        },
+        {
+          "id": "nAGjoysNM4s",
+          "title": "Lecture 59 : Pointer (Contd.)",
+          "duration": 1538,
+          "concepts": [
+            "deref",
+            "pointer"
+          ]
+        },
+        {
+          "id": "j5oy2Lwo9Ug",
+          "title": "Lecture 60 : Pointer in Structures",
+          "duration": 1464,
+          "concepts": [
+            "struct",
+            "pointer"
+          ]
+        },
+        {
+          "id": "u60YRSB2isQ",
+          "title": "Lecture 61 : Dynamic Allocation and File",
+          "duration": 2193,
+          "concepts": [
+            "malloc",
+            "file"
+          ]
+        }
+      ]
+    }
+  ]
+}

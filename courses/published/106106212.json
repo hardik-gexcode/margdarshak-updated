@@ -1,0 +1,397 @@
+{
+  "id": "nptel-106106212",
+  "title": "Python for Data Science",
+  "subject": "Data science",
+  "bank": "data",
+  "description": "Work from raw tables to visualizations, regression, classification, and model evaluation in Python.",
+  "faculty": "Prof. Ragunathan Rengasamy",
+  "institute": "IIT Madras",
+  "weeks": 4,
+  "source": "https://nptel.ac.in/courses/106106212",
+  "units": [
+    {
+      "name": "Week 1",
+      "topic": "BASICS OF PYTHON SPYDER (TOOL) • Introduction Spyder • Setting working Directory • Creating and saving a script file • File execution, clearing console, removing variables from environment, clearing environment • Commenting script files • Variable creation • Arithmetic and logical operators • Data types and associated operations",
+      "lectures": [
+        {
+          "id": "tA42nHmmEKw",
+          "title": "Introduction to Python for Data Science",
+          "duration": 961,
+          "concepts": [
+            "script",
+            "frame"
+          ]
+        },
+        {
+          "id": "cj-tmt_U6j8",
+          "title": "Introduction to Python",
+          "duration": 778,
+          "concepts": [
+            "console",
+            "dtype"
+          ]
+        },
+        {
+          "id": "MuYlV9C1BHg",
+          "title": "Introduction to Spyder - Part 1",
+          "duration": 608,
+          "concepts": [
+            "spyder",
+            "console"
+          ]
+        },
+        {
+          "id": "LtvkYFRGqME",
+          "title": "Introduction to Spyder - Part 2",
+          "duration": 900,
+          "concepts": [
+            "cwd",
+            "script"
+          ]
+        },
+        {
+          "id": "9uh9LU5ZZbs",
+          "title": "Variables and Datatypes",
+          "duration": 693,
+          "concepts": [
+            "name",
+            "dtype"
+          ]
+        },
+        {
+          "id": "N8RADjBmIws",
+          "title": "Operators",
+          "duration": 1286,
+          "concepts": [
+            "mod",
+            "dtype"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Week 2",
+      "topic": "Sequence data types and associated operations • Strings • Lists • Arrays • Tuples • Dictionary • Sets • Range NumPy • ndArray",
+      "lectures": [
+        {
+          "id": "eG7T6HzL4LY",
+          "title": "Jupyter setup",
+          "duration": 427,
+          "concepts": [
+            "notebook",
+            "kernel"
+          ]
+        },
+        {
+          "id": "yLf-soNRNII",
+          "title": "Sequence_data_part_1",
+          "duration": 773,
+          "concepts": [
+            "list",
+            "slice"
+          ]
+        },
+        {
+          "id": "ApMSoHn1cM4",
+          "title": "Sequence_data_part_2",
+          "duration": 843,
+          "concepts": [
+            "tuple",
+            "list"
+          ]
+        },
+        {
+          "id": "eaXiOpnRYDE",
+          "title": "Sequence_data_part_3",
+          "duration": 1179,
+          "concepts": [
+            "dict",
+            "slice"
+          ]
+        },
+        {
+          "id": "RziNWUlBPPM",
+          "title": "Sequence_data_part_4",
+          "duration": 2130,
+          "concepts": [
+            "list",
+            "dict"
+          ]
+        },
+        {
+          "id": "rjY59WLMK2o",
+          "title": "Numpy",
+          "duration": 1203,
+          "concepts": [
+            "array",
+            "broadcast"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Week 3",
+      "topic": "Pandas dataframe and dataframe related operations on Toyota Corolla dataset Reading files Exploratory data analysis Data preparation and preprocessing Data visualization on Toyoto Corolla dataset using matplotlib and seaborn libraries Scatter plot Line plot Bar plot Histogram Box plot Pair plot Control structures using Toyota Corolla dataset if-else family for loop for loop with if break while loop Functions",
+      "lectures": [
+        {
+          "id": "On6rLc1l_MU",
+          "title": "Reading data",
+          "duration": 1227,
+          "concepts": [
+            "csv",
+            "cwd"
+          ]
+        },
+        {
+          "id": "6DTFIKF8QIg",
+          "title": "Pandas Dataframes I",
+          "duration": 1347,
+          "concepts": [
+            "frame",
+            "series"
+          ]
+        },
+        {
+          "id": "9RfDQgae_cs",
+          "title": "Pandas Dataframes II",
+          "duration": 1453,
+          "concepts": [
+            "loc",
+            "iloc"
+          ]
+        },
+        {
+          "id": "Oku_RUmWGj4",
+          "title": "Pandas Dataframes III",
+          "duration": 1096,
+          "concepts": [
+            "group",
+            "frame"
+          ]
+        },
+        {
+          "id": "1AErcVrLpyQ",
+          "title": "Control structures & Functions",
+          "duration": 1703,
+          "concepts": [
+            "func",
+            "if"
+          ]
+        },
+        {
+          "id": "q4pyaVZjqk0",
+          "title": "Exploratory data analysis",
+          "duration": 1775,
+          "concepts": [
+            "median",
+            "iqr"
+          ]
+        },
+        {
+          "id": "eFByJkA3ti4",
+          "title": "Data Visualization-Part I",
+          "duration": 1083,
+          "concepts": [
+            "hist",
+            "scatter"
+          ]
+        },
+        {
+          "id": "JhK2qVi5dC4",
+          "title": "Data Visualization-Part II",
+          "duration": 2090,
+          "concepts": [
+            "box",
+            "hist"
+          ]
+        },
+        {
+          "id": "wHuIuO__7wk",
+          "title": "Dealing with missing data",
+          "duration": 1940,
+          "concepts": [
+            "impute",
+            "missing"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Week 4",
+      "topic": "CASE STUDY Regression Predicting price of pre-owned cars Classification Classifying personal income",
+      "lectures": [
+        {
+          "id": "B2J1Gtyn02U",
+          "title": "Introduction to Classification Case Study",
+          "duration": 1587,
+          "concepts": [
+            "class",
+            "reg"
+          ]
+        },
+        {
+          "id": "V3iMVyNSK7c",
+          "title": "Case Study on Classification Part I",
+          "duration": 2088,
+          "concepts": [
+            "train",
+            "class"
+          ]
+        },
+        {
+          "id": "DoZ5OMhVVE0",
+          "title": "Case Study on Classification Part II",
+          "duration": 1596,
+          "concepts": [
+            "conf",
+            "recall"
+          ]
+        },
+        {
+          "id": "_S16sSmjV6w",
+          "title": "Introduction to Regression Case Study",
+          "duration": 1076,
+          "concepts": [
+            "reg",
+            "slope"
+          ]
+        },
+        {
+          "id": "g4NKNvUUPiE",
+          "title": "Case Study on Regression Part I",
+          "duration": 1369,
+          "concepts": [
+            "resid",
+            "reg"
+          ]
+        },
+        {
+          "id": "cUy_MmCcQr8",
+          "title": "Case Study on Regression Part II",
+          "duration": 1510,
+          "concepts": [
+            "mse",
+            "reg"
+          ]
+        },
+        {
+          "id": "Bsm2zKgAZvI",
+          "title": "Case Study on Regression Part III",
+          "duration": 1782,
+          "concepts": [
+            "train",
+            "held"
+          ]
+        },
+        {
+          "id": "_KNDrnLILFI",
+          "title": "Module : Predictive Modelling",
+          "duration": 1423,
+          "concepts": [
+            "train",
+            "held"
+          ]
+        },
+        {
+          "id": "sg_qvRl9gAI",
+          "title": "Linear Regression",
+          "duration": 2462,
+          "concepts": [
+            "slope",
+            "reg"
+          ]
+        },
+        {
+          "id": "KvhEifwVxrE",
+          "title": "Model Assessment",
+          "duration": 2142,
+          "concepts": [
+            "mse",
+            "resid"
+          ]
+        },
+        {
+          "id": "5fJjWU7ovac",
+          "title": "Diagnostics to Improve Linear Model Fit",
+          "duration": 1749,
+          "concepts": [
+            "resid",
+            "scatter"
+          ]
+        },
+        {
+          "id": "jtZfCpo0858",
+          "title": "Cross Validation",
+          "duration": 1388,
+          "concepts": [
+            "cv",
+            "held"
+          ]
+        },
+        {
+          "id": "32M5v9jJtJ0",
+          "title": "Classification",
+          "duration": 1159,
+          "concepts": [
+            "class",
+            "conf"
+          ]
+        },
+        {
+          "id": "H4986KDZkeI",
+          "title": "Logistic Regression",
+          "duration": 1762,
+          "concepts": [
+            "logit",
+            "class"
+          ]
+        },
+        {
+          "id": "2ATqoglcHus",
+          "title": "K - Nearest Neighbors (kNN)",
+          "duration": 1584,
+          "concepts": [
+            "knn",
+            "scale"
+          ]
+        },
+        {
+          "id": "ZTP6b3LaVGg",
+          "title": "K - means Clustering",
+          "duration": 1880,
+          "concepts": [
+            "km",
+            "scale"
+          ]
+        },
+        {
+          "id": "lIHDgiluhQ8",
+          "title": "Logistic Regression ( Continued )",
+          "duration": 1117,
+          "concepts": [
+            "logit",
+            "precision"
+          ]
+        },
+        {
+          "id": "UE4UQjn6SOM",
+          "title": "Decision Trees",
+          "duration": 2850,
+          "concepts": [
+            "tree",
+            "class"
+          ]
+        },
+        {
+          "id": "I6AVFwkAMJc",
+          "title": "Multiple Linear Regression",
+          "duration": 2344,
+          "concepts": [
+            "multi",
+            "slope"
+          ]
+        }
+      ]
+    }
+  ]
+}

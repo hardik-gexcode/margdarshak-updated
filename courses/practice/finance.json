@@ -1,0 +1,514 @@
+{
+  "intermed": {
+    "label": "Financial intermediation",
+    "scenario": "An institution channels funds from savers to borrowers."
+  },
+  "clearing": {
+    "label": "Market-clearing price",
+    "scenario": "At this price, the quantity investors wish to buy equals the quantity offered for sale."
+  },
+  "liquid": {
+    "label": "Market liquidity",
+    "scenario": "A large trade can be executed promptly with little effect on the price."
+  },
+  "depth": {
+    "label": "Financial depth",
+    "scenario": "Private credit as a share of GDP is used to gauge the size of the financial system relative to the economy."
+  },
+  "allocation": {
+    "label": "Capital allocation",
+    "scenario": "Savings are directed toward productive projects with competing uses for funds."
+  },
+  "efficiency": {
+    "label": "Informational efficiency",
+    "scenario": "Security prices rapidly incorporate information available to market participants."
+  },
+  "system": {
+    "label": "Systematic risk",
+    "scenario": "A market-wide recession affects most stocks even in a well-diversified portfolio."
+  },
+  "specific": {
+    "label": "Firm-specific risk",
+    "scenario": "A factory fire affects one company and much of its effect can be diversified away."
+  },
+  "contagion": {
+    "label": "Financial contagion",
+    "scenario": "Distress at one lender spreads through interbank exposures to other institutions."
+  },
+  "hpr": {
+    "label": "Holding-period return",
+    "scenario": "An investor adds income and the change in price, then divides by the initial price."
+  },
+  "real": {
+    "label": "Real return",
+    "scenario": "A return is adjusted for the change in purchasing power during the holding period."
+  },
+  "fundamental": {
+    "label": "Fundamental analysis",
+    "scenario": "An analyst studies earnings, cash flows and industry conditions to estimate intrinsic value."
+  },
+  "technical": {
+    "label": "Technical analysis",
+    "scenario": "An analyst searches past price and volume patterns for trading signals."
+  },
+  "interest": {
+    "label": "Real interest rate",
+    "scenario": "The purchasing-power cost of borrowing is measured after adjusting for inflation."
+  },
+  "loanable": {
+    "label": "Loanable funds theory",
+    "scenario": "The interaction of planned saving and borrowing helps determine the interest rate."
+  },
+  "liqpref": {
+    "label": "Liquidity preference",
+    "scenario": "People demand money partly for its availability for transactions and precautionary needs."
+  },
+  "curve": {
+    "label": "Yield curve",
+    "scenario": "Yields on otherwise comparable bonds are plotted against their maturities on one date."
+  },
+  "forwardrate": {
+    "label": "Forward interest rate",
+    "scenario": "A rate implied today applies to borrowing for a specified future period."
+  },
+  "term": {
+    "label": "Term premium",
+    "scenario": "An investor requires extra compensation to hold a longer maturity rather than roll over short instruments."
+  },
+  "segment": {
+    "label": "Market segmentation theory",
+    "scenario": "Preferred maturity groups limit substitution across different parts of the bond market."
+  },
+  "issuerisk": {
+    "label": "Credit risk",
+    "scenario": "The borrower may fail to deliver the promised payments."
+  },
+  "rbi": {
+    "label": "Reserve Bank of India",
+    "scenario": "This institution conducts India's monetary policy and acts as banker to banks."
+  },
+  "sebi": {
+    "label": "Securities and Exchange Board of India",
+    "scenario": "This regulator oversees India's securities markets and their intermediaries."
+  },
+  "policy": {
+    "label": "Monetary policy transmission",
+    "scenario": "A change in the policy rate influences bank lending conditions, spending and prices."
+  },
+  "omop": {
+    "label": "Open market purchase",
+    "scenario": "A central bank buys government securities and injects liquidity into the banking system."
+  },
+  "reserve": {
+    "label": "Cash reserve requirement",
+    "scenario": "A bank must maintain a specified share of eligible liabilities as cash balances with its central bank."
+  },
+  "autonomy": {
+    "label": "Central bank instrument independence",
+    "scenario": "The monetary authority can choose its policy tools to pursue an assigned objective."
+  },
+  "bank": {
+    "label": "Maturity transformation",
+    "scenario": "A bank funds longer-term loans partly with short-term deposits."
+  },
+  "nim": {
+    "label": "Net interest margin",
+    "scenario": "A bank divides net interest income by average earning assets."
+  },
+  "bs": {
+    "label": "Bank balance sheet",
+    "scenario": "Outstanding loans appear as assets while customer deposits appear as liabilities."
+  },
+  "capital": {
+    "label": "Bank capital adequacy",
+    "scenario": "Eligible bank capital is measured against risk-weighted assets."
+  },
+  "npl": {
+    "label": "Nonperforming loan",
+    "scenario": "A loan has stopped performing according to specified repayment criteria."
+  },
+  "insurance": {
+    "label": "Insurance risk pooling",
+    "scenario": "Premiums from many policyholders fund claims for the smaller group experiencing covered losses."
+  },
+  "pension": {
+    "label": "Pension fund",
+    "scenario": "Contributions are invested to provide retirement income for participants."
+  },
+  "nav": {
+    "label": "Net asset value per unit",
+    "scenario": "A fund subtracts liabilities from asset value and divides by units outstanding."
+  },
+  "fund": {
+    "label": "Open-ended mutual fund",
+    "scenario": "Investors subscribe or redeem units with the fund at a price linked to its net asset value."
+  },
+  "nbfc": {
+    "label": "Non-banking financial company",
+    "scenario": "A company provides financing such as loans or leasing under India's non-bank regulatory framework."
+  },
+  "venture": {
+    "label": "Venture capital",
+    "scenario": "An investor supplies equity to an early-stage business expecting growth and a later exit."
+  },
+  "underwrite": {
+    "label": "Securities underwriting",
+    "scenario": "An intermediary helps place an issue and may commit to buy unsold securities."
+  },
+  "rating": {
+    "label": "Credit rating",
+    "scenario": "An agency gives an opinion on an issuer's or debt instrument's creditworthiness."
+  },
+  "call": {
+    "label": "Call money",
+    "scenario": "A financial institution borrows unsecured funds overnight in the money market."
+  },
+  "repo": {
+    "label": "Repurchase agreement",
+    "scenario": "A borrower sells securities and undertakes to buy them back at an agreed price."
+  },
+  "bill": {
+    "label": "Treasury bill",
+    "scenario": "The government issues a short-term instrument at a discount and redeems it at face value."
+  },
+  "cp": {
+    "label": "Commercial paper",
+    "scenario": "A company raises short-term funding by issuing an unsecured promissory note."
+  },
+  "cd": {
+    "label": "Certificate of deposit",
+    "scenario": "A bank issues a negotiable instrument acknowledging a time deposit."
+  },
+  "coupon": {
+    "label": "Coupon payment",
+    "scenario": "A bond pays periodic interest calculated on its face value."
+  },
+  "ytm": {
+    "label": "Yield to maturity",
+    "scenario": "This discount rate equates a bond's promised future cash flows with its market price."
+  },
+  "duration": {
+    "label": "Macaulay duration",
+    "scenario": "Each cash-flow date is weighted by its share of the present value of the bond."
+  },
+  "moddur": {
+    "label": "Modified duration",
+    "scenario": "A bond's approximate percentage price sensitivity to a small change in yield is measured."
+  },
+  "convex": {
+    "label": "Bond convexity",
+    "scenario": "The curvature of the price–yield relationship refines a duration-based price estimate."
+  },
+  "primary": {
+    "label": "Primary market",
+    "scenario": "A company issues new shares and receives the proceeds."
+  },
+  "secondary": {
+    "label": "Secondary market",
+    "scenario": "Investors trade existing securities with each other after issuance."
+  },
+  "index": {
+    "label": "Market index",
+    "scenario": "A weighted basket tracks the performance of a defined segment of securities."
+  },
+  "limit": {
+    "label": "Limit order",
+    "scenario": "An investor specifies the highest acceptable purchase price or the lowest acceptable sale price."
+  },
+  "spread": {
+    "label": "Bid–ask spread",
+    "scenario": "The best quoted offer price exceeds the best quoted bid by this amount."
+  },
+  "futures": {
+    "label": "Futures contract",
+    "scenario": "A standardized exchange-traded obligation is marked to market as prices change."
+  },
+  "forward": {
+    "label": "Forward contract",
+    "scenario": "Two parties privately agree on a future trade with a price fixed today."
+  },
+  "put": {
+    "label": "Put option",
+    "scenario": "Its holder has the right to sell the underlying asset at the strike price."
+  },
+  "callopt": {
+    "label": "Call option",
+    "scenario": "Its holder has the right to buy the underlying asset at the strike price."
+  },
+  "hedge": {
+    "label": "Hedging",
+    "scenario": "A firm takes an offsetting position to reduce an existing price exposure."
+  },
+  "swap": {
+    "label": "Interest rate swap",
+    "scenario": "Two parties exchange fixed and floating interest cash flows on an agreed notional amount."
+  },
+  "fx": {
+    "label": "Spot exchange rate",
+    "scenario": "A currency is exchanged for another at the prevailing rate for near-term settlement."
+  },
+  "fxf": {
+    "label": "Currency forward",
+    "scenario": "An exporter locks in the exchange rate for a foreign-currency receipt due later."
+  },
+  "ppp": {
+    "label": "Purchasing power parity",
+    "scenario": "Relative prices of comparable baskets are used to relate currency values."
+  },
+  "irp": {
+    "label": "Covered interest parity",
+    "scenario": "Spot rates, forward rates and interest rates are linked by a currency-hedged no-arbitrage condition."
+  },
+  "fxrisk": {
+    "label": "Transaction exposure",
+    "scenario": "A payable denominated in another currency changes in domestic-currency value before settlement."
+  },
+  "agency": {
+    "label": "Agency conflict",
+    "scenario": "A manager's private incentives may differ from shareholders' objectives."
+  },
+  "board": {
+    "label": "Board oversight",
+    "scenario": "Directors monitor management and review major corporate decisions on behalf of shareholders."
+  },
+  "debt": {
+    "label": "Debt financing",
+    "scenario": "A firm raises capital with a contractual promise to repay principal and interest."
+  },
+  "equity": {
+    "label": "Common equity",
+    "scenario": "Owners hold a residual claim on the firm's assets and cash flows."
+  },
+  "risk": {
+    "label": "Standard deviation of returns",
+    "scenario": "Dispersion about the mean measures the total variability of a return series."
+  },
+  "diversify": {
+    "label": "Diversification",
+    "scenario": "Combining assets with imperfectly correlated returns can reduce portfolio variability."
+  },
+  "pv": {
+    "label": "Present value",
+    "scenario": "A future payment is discounted to its equivalent amount today."
+  },
+  "fv": {
+    "label": "Future value",
+    "scenario": "An initial amount grows by compounding at the specified rate over time."
+  },
+  "annuity": {
+    "label": "Ordinary annuity",
+    "scenario": "Equal payments arrive at the end of equally spaced periods for a finite term."
+  },
+  "ddm": {
+    "label": "Dividend discount model",
+    "scenario": "An equity valuation uses the present value of expected future dividends."
+  },
+  "npv": {
+    "label": "Net present value",
+    "scenario": "An analyst subtracts the initial outlay from the present value of incremental project cash flows."
+  },
+  "irr": {
+    "label": "Internal rate of return",
+    "scenario": "This discount rate makes the project's net present value zero."
+  },
+  "payback": {
+    "label": "Payback period",
+    "scenario": "The analyst measures how long cumulative project cash inflows take to recover the initial outlay."
+  },
+  "increment": {
+    "label": "Incremental cash flow",
+    "scenario": "The analyst compares cash flows with a project against cash flows without it."
+  },
+  "sunk": {
+    "label": "Sunk cost",
+    "scenario": "A historical expenditure cannot be recovered by rejecting the proposed project."
+  },
+  "wacc": {
+    "label": "Weighted average cost of capital",
+    "scenario": "Market-value financing weights combine the costs of equity and after-tax debt."
+  },
+  "costeq": {
+    "label": "Cost of equity",
+    "scenario": "The return required by shareholders is used to discount cash flows to equity."
+  },
+  "taxshield": {
+    "label": "Interest tax shield",
+    "scenario": "Deductible interest reduces taxable income and therefore taxes payable."
+  },
+  "beta": {
+    "label": "Equity beta",
+    "scenario": "A stock's covariance with the market is divided by market return variance."
+  },
+  "capm": {
+    "label": "Capital asset pricing model",
+    "scenario": "Required return equals the risk-free rate plus beta times the market risk premium."
+  },
+  "opLev": {
+    "label": "Operating leverage",
+    "scenario": "Fixed operating costs cause operating profit to respond disproportionately to a sales change."
+  },
+  "finLev": {
+    "label": "Financial leverage",
+    "scenario": "Fixed financing charges amplify changes in the return to equity holders."
+  },
+  "tradeoff": {
+    "label": "Capital structure trade-off theory",
+    "scenario": "The tax benefits of debt are weighed against expected financial distress costs."
+  },
+  "peck": {
+    "label": "Pecking-order theory",
+    "scenario": "A firm generally prefers internal funds, then debt, before issuing new equity."
+  },
+  "wc": {
+    "label": "Net working capital",
+    "scenario": "Current liabilities are subtracted from current assets."
+  },
+  "cycle": {
+    "label": "Cash conversion cycle",
+    "scenario": "Inventory days plus receivable days are reduced by payable days."
+  },
+  "current": {
+    "label": "Current ratio",
+    "scenario": "Current assets are divided by current liabilities."
+  },
+  "quick": {
+    "label": "Quick ratio",
+    "scenario": "Cash, marketable securities and receivables are compared with current liabilities."
+  },
+  "eoq": {
+    "label": "Economic order quantity",
+    "scenario": "An order size balances annual ordering costs against inventory holding costs."
+  },
+  "reorder": {
+    "label": "Reorder point",
+    "scenario": "An inventory level triggers replenishment based on lead-time demand and safety stock."
+  },
+  "receiv": {
+    "label": "Receivables collection period",
+    "scenario": "The firm estimates the average number of days needed to collect credit sales."
+  },
+  "terms": {
+    "label": "Trade credit terms",
+    "scenario": "A supplier offers a cash discount or specifies a later payment deadline."
+  },
+  "bad": {
+    "label": "Bad-debt loss",
+    "scenario": "A credit sale ultimately fails to produce the expected collection."
+  },
+  "payout": {
+    "label": "Dividend payout ratio",
+    "scenario": "Cash dividends are compared with earnings available to common shareholders."
+  },
+  "retain": {
+    "label": "Retention ratio",
+    "scenario": "The portion of earnings kept in the business is measured."
+  },
+  "residual": {
+    "label": "Residual dividend policy",
+    "scenario": "A company funds its target equity share of planned investments before distributing remaining earnings."
+  },
+  "buyback": {
+    "label": "Share repurchase",
+    "scenario": "A company returns cash by buying back its own outstanding stock."
+  },
+  "ips": {
+    "label": "Investment policy statement",
+    "scenario": "Objectives, constraints and the rules for managing a portfolio are documented in advance."
+  },
+  "assetalloc": {
+    "label": "Asset allocation",
+    "scenario": "A portfolio manager sets weights across asset classes such as shares, bonds and cash."
+  },
+  "horizon": {
+    "label": "Investment horizon",
+    "scenario": "The expected date a goal must be funded limits how long the capital can stay invested."
+  },
+  "pe": {
+    "label": "Price-to-earnings ratio",
+    "scenario": "A share price is divided by earnings per share for a relative valuation."
+  },
+  "book": {
+    "label": "Price-to-book ratio",
+    "scenario": "The market value per share is compared with book value per share."
+  },
+  "growth": {
+    "label": "Growth investing",
+    "scenario": "An investor looks for businesses with above-average expected earnings expansion."
+  },
+  "value": {
+    "label": "Value investing",
+    "scenario": "An investor seeks a market price below an independently estimated intrinsic value."
+  },
+  "frontier": {
+    "label": "Efficient frontier",
+    "scenario": "Portfolios on this boundary offer the highest expected return for each given risk level."
+  },
+  "market": {
+    "label": "Market portfolio",
+    "scenario": "In the CAPM framework, risky assets are held in market-value proportions."
+  },
+  "indexmod": {
+    "label": "Single-index model",
+    "scenario": "A security return is represented by its exposure to a common market factor and a residual."
+  },
+  "consump": {
+    "label": "Consumption-based pricing",
+    "scenario": "An asset's value depends on how its payoff covaries with marginal utility across states."
+  },
+  "twofund": {
+    "label": "Two-fund separation",
+    "scenario": "Investors combine two suitable funds in differing proportions to obtain efficient portfolios under model assumptions."
+  },
+  "expense": {
+    "label": "Expense ratio",
+    "scenario": "Annual operating expenses are expressed as a percentage of the fund's assets."
+  },
+  "sharpe": {
+    "label": "Sharpe ratio",
+    "scenario": "Excess return is divided by total return volatility to evaluate risk-adjusted performance."
+  },
+  "treynor": {
+    "label": "Treynor ratio",
+    "scenario": "Excess portfolio return is divided by portfolio beta."
+  },
+  "track": {
+    "label": "Tracking error",
+    "scenario": "The standard deviation of return differences from a benchmark is calculated."
+  },
+  "weak": {
+    "label": "Weak-form efficiency",
+    "scenario": "Past price and trading information is already reflected in current prices under this hypothesis."
+  },
+  "semi": {
+    "label": "Semi-strong efficiency",
+    "scenario": "All publicly available information is already reflected in prices under this hypothesis."
+  },
+  "rebalance": {
+    "label": "Portfolio rebalancing",
+    "scenario": "Holdings are traded to restore target portfolio weights after prices move."
+  },
+  "etf": {
+    "label": "Exchange-traded fund",
+    "scenario": "Fund shares trade intraday on a stock exchange."
+  },
+  "crypto": {
+    "label": "Distributed ledger",
+    "scenario": "Transaction records are maintained across multiple participants under a consensus protocol."
+  },
+  "key": {
+    "label": "Private signing key",
+    "scenario": "Control of this cryptographic secret allows the holder to authorize transfers from a wallet."
+  },
+  "loss": {
+    "label": "Loss aversion",
+    "scenario": "An investor weighs a loss more heavily than an equal-sized gain."
+  },
+  "anchor": {
+    "label": "Anchoring bias",
+    "scenario": "An investor relies too heavily on an initial price estimate when updating a valuation."
+  },
+  "alpha": {
+    "label": "Jensen's alpha",
+    "scenario": "Realized excess performance is measured relative to the return predicted by CAPM."
+  }
+}

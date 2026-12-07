@@ -1,0 +1,506 @@
+{
+  "alg": {
+    "label": "Algorithm",
+    "scenario": "A finite sequence of well-defined steps solves a class of problems."
+  },
+  "pseudo": {
+    "label": "Pseudocode",
+    "scenario": "Structured, language-independent steps express a solution before it is coded."
+  },
+  "flow": {
+    "label": "Flowchart",
+    "scenario": "A diagram uses arrows and decision nodes to describe execution paths."
+  },
+  "compiler": {
+    "label": "Compiler",
+    "scenario": "A tool translates source code into another program representation before execution."
+  },
+  "interp": {
+    "label": "Interactive interpreter",
+    "scenario": "An expression is entered at a prompt and evaluated immediately."
+  },
+  "var": {
+    "label": "Variable",
+    "scenario": "A program uses a name to refer to a value that can change during execution."
+  },
+  "type": {
+    "label": "Data type",
+    "scenario": "The language uses a category to determine the values and operations allowed."
+  },
+  "addr": {
+    "label": "Address-of operator in C",
+    "scenario": "Applying the unary ampersand to an object obtains its memory address."
+  },
+  "func": {
+    "label": "Function",
+    "scenario": "A named block of code accepts arguments and can produce a result for its caller."
+  },
+  "param": {
+    "label": "Parameter",
+    "scenario": "A declared name receives an argument when a function is called."
+  },
+  "assign": {
+    "label": "Assignment",
+    "scenario": "The value on the right is stored in the target on the left."
+  },
+  "mod": {
+    "label": "Remainder operator",
+    "scenario": "For positive integers, this operation returns what is left after whole-number division."
+  },
+  "cmp": {
+    "label": "Relational comparison",
+    "scenario": "Two operands are compared to produce a truth value such as whether one is smaller."
+  },
+  "short": {
+    "label": "Short-circuit evaluation",
+    "scenario": "The right operand of a logical AND can be skipped when the left operand is false."
+  },
+  "branch": {
+    "label": "Conditional branch",
+    "scenario": "A condition determines which execution path to take."
+  },
+  "else": {
+    "label": "Else clause",
+    "scenario": "This block runs when the associated if condition is false."
+  },
+  "switch": {
+    "label": "Switch statement in C",
+    "scenario": "An integral expression selects among labeled cases."
+  },
+  "break": {
+    "label": "Break statement",
+    "scenario": "Control leaves the nearest enclosing loop or switch immediately."
+  },
+  "loop": {
+    "label": "Loop",
+    "scenario": "A block of instructions executes repeatedly under a control condition."
+  },
+  "counter": {
+    "label": "Loop counter",
+    "scenario": "A variable tracks iterations and is updated toward a stopping condition."
+  },
+  "invariant": {
+    "label": "Loop invariant",
+    "scenario": "A property remains true at a particular point on every iteration."
+  },
+  "accum": {
+    "label": "Accumulator",
+    "scenario": "A running total is updated as successive items are processed."
+  },
+  "array": {
+    "label": "Array in C",
+    "scenario": "Elements of one type occupy a contiguous sequence of storage locations."
+  },
+  "index": {
+    "label": "Zero-based indexing",
+    "scenario": "The first element is at position zero and the last of n elements is at n minus one."
+  },
+  "bound": {
+    "label": "Array bounds",
+    "scenario": "Valid element positions must remain within the declared range."
+  },
+  "traverse": {
+    "label": "Traversal",
+    "scenario": "A program visits each element of a collection in a chosen order."
+  },
+  "linear": {
+    "label": "Linear search",
+    "scenario": "Items are checked one at a time until a match is found or the input is exhausted."
+  },
+  "stringC": {
+    "label": "C string",
+    "scenario": "A sequence of characters is terminated by a zero-valued character."
+  },
+  "matrix": {
+    "label": "Two-dimensional array",
+    "scenario": "An element is located by specifying a row index and a column index."
+  },
+  "proto": {
+    "label": "Function prototype in C",
+    "scenario": "A declaration supplies a function's return and parameter types before a call."
+  },
+  "value": {
+    "label": "Pass by value",
+    "scenario": "A function receives a copy of the argument value."
+  },
+  "pointer": {
+    "label": "Pointer in C",
+    "scenario": "This object's value can designate the location of another object."
+  },
+  "deref": {
+    "label": "Dereference operator in C",
+    "scenario": "The unary star accesses the object to which a valid pointer points."
+  },
+  "format": {
+    "label": "Format specifier",
+    "scenario": "A conversion marker such as %d controls how a library function interprets a value."
+  },
+  "macro": {
+    "label": "Preprocessor macro",
+    "scenario": "A token sequence is expanded by the C preprocessor before compilation."
+  },
+  "include": {
+    "label": "Header inclusion",
+    "scenario": "A preprocessor directive incorporates declarations from another file."
+  },
+  "binary": {
+    "label": "Binary search",
+    "scenario": "The middle element of a sorted sequence determines which half can be discarded."
+  },
+  "bubble": {
+    "label": "Bubble sort",
+    "scenario": "Repeated comparisons and swaps of adjacent out-of-order elements move large values toward the end."
+  },
+  "stable": {
+    "label": "Stable sorting",
+    "scenario": "Items with equal keys retain their relative order after sorting."
+  },
+  "bit": {
+    "label": "Binary representation",
+    "scenario": "A number is expressed using digits with positional weights that are powers of two."
+  },
+  "bisect": {
+    "label": "Bisection method",
+    "scenario": "A bracketing interval for a continuous function's root is repeatedly halved."
+  },
+  "interpol": {
+    "label": "Interpolation",
+    "scenario": "Known sample points are used to estimate a value between them."
+  },
+  "trap": {
+    "label": "Trapezoidal rule",
+    "scenario": "An integral is approximated by adding areas of trapezoids across subintervals."
+  },
+  "rk": {
+    "label": "Runge–Kutta method",
+    "scenario": "Intermediate slope estimates advance a numerical solution of a differential equation."
+  },
+  "recur": {
+    "label": "Recursion",
+    "scenario": "A function solves a problem by calling itself on smaller instances."
+  },
+  "base": {
+    "label": "Base case",
+    "scenario": "A recursive computation returns directly for a designated simple input."
+  },
+  "struct": {
+    "label": "Structure in C",
+    "scenario": "A record groups named members that may have different types."
+  },
+  "typedef": {
+    "label": "Typedef declaration",
+    "scenario": "An existing C type is given another name."
+  },
+  "malloc": {
+    "label": "Dynamic allocation in C",
+    "scenario": "A program requests storage at runtime and later releases it with free."
+  },
+  "file": {
+    "label": "File handle",
+    "scenario": "An open stream is used by a program to read or write an external file."
+  },
+  "gcd": {
+    "label": "Greatest common divisor",
+    "scenario": "The largest positive integer dividing each of two positive inputs is sought."
+  },
+  "euclid": {
+    "label": "Euclid's algorithm",
+    "scenario": "A GCD problem for a and b is reduced to one for b and the remainder of a divided by b."
+  },
+  "bool": {
+    "label": "Boolean value",
+    "scenario": "A logical result can take one of the two values True and False."
+  },
+  "immutable": {
+    "label": "Immutability",
+    "scenario": "An existing object's contents cannot be changed in place."
+  },
+  "slice": {
+    "label": "Sequence slice",
+    "scenario": "Start, stop and step positions select part of an existing sequence."
+  },
+  "list": {
+    "label": "Python list",
+    "scenario": "An ordered mutable sequence can hold values of different types."
+  },
+  "range": {
+    "label": "Python range",
+    "scenario": "An arithmetic progression of integers has an exclusive stopping bound."
+  },
+  "alias": {
+    "label": "Aliasing",
+    "scenario": "Two names refer to the same mutable object and can observe the same changes."
+  },
+  "complex": {
+    "label": "Asymptotic complexity",
+    "scenario": "The growth of a resource requirement is analyzed as input size increases."
+  },
+  "selectsort": {
+    "label": "Selection sort",
+    "scenario": "Each pass selects a smallest remaining element for the next output position."
+  },
+  "insert": {
+    "label": "Insertion sort",
+    "scenario": "The next element is inserted into its place in an already sorted prefix."
+  },
+  "merge": {
+    "label": "Merge sort",
+    "scenario": "Sorted halves are combined by repeatedly choosing the smaller leading element."
+  },
+  "partition": {
+    "label": "Quicksort partition",
+    "scenario": "A pivot is used to separate elements before recursively sorting the resulting parts."
+  },
+  "tuple": {
+    "label": "Python tuple",
+    "scenario": "An ordered sequence has a fixed set of element references after construction."
+  },
+  "dict": {
+    "label": "Dictionary",
+    "scenario": "Values are retrieved using associated keys rather than numerical positions."
+  },
+  "comp": {
+    "label": "List comprehension",
+    "scenario": "A new list is built by applying an expression to items from an iterable, optionally filtering them."
+  },
+  "exception": {
+    "label": "Exception handler",
+    "scenario": "A matching handler takes control when an operation raises an exception."
+  },
+  "stdin": {
+    "label": "Standard input",
+    "scenario": "The program reads data from its default input stream."
+  },
+  "with": {
+    "label": "Python context manager",
+    "scenario": "A with block arranges setup and cleanup, including closing an opened file on exit."
+  },
+  "split": {
+    "label": "String splitting",
+    "scenario": "A string is separated into fields at a delimiter."
+  },
+  "fmt": {
+    "label": "String formatting",
+    "scenario": "A numeric value is rendered with a chosen width or precision inside output text."
+  },
+  "none": {
+    "label": "Python None",
+    "scenario": "A singleton represents the absence of a value and is returned by a function without an explicit result."
+  },
+  "pass": {
+    "label": "Python pass statement",
+    "scenario": "A syntactically required statement intentionally performs no operation."
+  },
+  "back": {
+    "label": "Backtracking",
+    "scenario": "An invalid partial solution is abandoned and an earlier choice is revised."
+  },
+  "scope": {
+    "label": "Lexical scope",
+    "scenario": "The nesting of code blocks helps determine which binding a name refers to."
+  },
+  "perm": {
+    "label": "Permutation",
+    "scenario": "A rearrangement uses each member of a collection exactly once."
+  },
+  "stack": {
+    "label": "Stack",
+    "scenario": "The most recently inserted item is the first one removed."
+  },
+  "queue": {
+    "label": "Queue",
+    "scenario": "Items leave in the same order in which they arrived."
+  },
+  "heap": {
+    "label": "Binary min-heap",
+    "scenario": "Every parent key is no greater than either child, keeping a minimum at the root."
+  },
+  "priority": {
+    "label": "Priority queue",
+    "scenario": "The next element removed depends on its priority."
+  },
+  "adt": {
+    "label": "Abstract data type",
+    "scenario": "Values and permitted operations are specified independently of their implementation."
+  },
+  "class": {
+    "label": "Class",
+    "scenario": "A type definition groups data and operations for the objects created from it."
+  },
+  "object": {
+    "label": "Object instance",
+    "scenario": "A concrete instance of a class holds its own state."
+  },
+  "linked": {
+    "label": "Linked list",
+    "scenario": "Each node stores a value and a link to another node."
+  },
+  "bst": {
+    "label": "Binary search tree",
+    "scenario": "An ordering rule between keys in left and right subtrees guides lookup."
+  },
+  "memo": {
+    "label": "Memoization",
+    "scenario": "Computed subproblem results are cached and returned when the same input recurs."
+  },
+  "dp": {
+    "label": "Dynamic programming",
+    "scenario": "A problem with overlapping subproblems is solved by combining previously computed subproblem values."
+  },
+  "lcs": {
+    "label": "Longest common subsequence",
+    "scenario": "The longest sequence appearing in order in both inputs is sought, allowing gaps."
+  },
+  "dot": {
+    "label": "Dot product",
+    "scenario": "Corresponding vector components are multiplied and the products summed."
+  },
+  "byte": {
+    "label": "Java bytecode",
+    "scenario": "A Java compiler generates instructions for a virtual machine in a class file."
+  },
+  "jvm": {
+    "label": "Java Virtual Machine",
+    "scenario": "This execution environment loads and runs instructions from class files."
+  },
+  "javac": {
+    "label": "javac",
+    "scenario": "This JDK command compiles Java source files into class files."
+  },
+  "main": {
+    "label": "Java main method",
+    "scenario": "The conventional public static entry point receives an array of command-line strings."
+  },
+  "applet": {
+    "label": "Java applet",
+    "scenario": "This historical Java program type used a container-managed lifecycle in a client environment."
+  },
+  "life": {
+    "label": "Applet init method",
+    "scenario": "This historical lifecycle callback performs initial setup when the applet is loaded."
+  },
+  "enc": {
+    "label": "Encapsulation",
+    "scenario": "A type controls access to its internal state through an exposed set of operations."
+  },
+  "private": {
+    "label": "Java private access",
+    "scenario": "A class restricts direct access to a member from unrelated classes."
+  },
+  "construct": {
+    "label": "Constructor",
+    "scenario": "Object initialization runs through a special declaration with the class's name in Java."
+  },
+  "static": {
+    "label": "Java static member",
+    "scenario": "A member belongs to the class rather than to each individual instance."
+  },
+  "inherit": {
+    "label": "Inheritance",
+    "scenario": "A subclass derives behavior and accessible members from a superclass."
+  },
+  "override": {
+    "label": "Method overriding",
+    "scenario": "A subclass supplies its own implementation of an inherited instance method."
+  },
+  "pkg": {
+    "label": "Java package",
+    "scenario": "Related types are placed in a named namespace."
+  },
+  "import": {
+    "label": "Java import declaration",
+    "scenario": "A source file can refer to a type from another package by its simple name."
+  },
+  "interface": {
+    "label": "Java interface",
+    "scenario": "A type declares a contract that implementing classes agree to satisfy."
+  },
+  "poly": {
+    "label": "Runtime polymorphism",
+    "scenario": "An overridden instance method is selected according to the object's runtime class."
+  },
+  "throw": {
+    "label": "Java throw statement",
+    "scenario": "A program explicitly signals an exception object."
+  },
+  "finally": {
+    "label": "Finally block",
+    "scenario": "Cleanup is arranged to run when control leaves an associated try block."
+  },
+  "thread": {
+    "label": "Thread",
+    "scenario": "An independent path of execution shares a process's resources with other paths."
+  },
+  "lock": {
+    "label": "Synchronized block",
+    "scenario": "A Java monitor is acquired before entering a protected region of code."
+  },
+  "race": {
+    "label": "Race condition",
+    "scenario": "A result depends on the ordering of concurrent accesses to shared mutable state."
+  },
+  "bytes": {
+    "label": "Byte stream",
+    "scenario": "Input or output is processed as a sequence of raw bytes."
+  },
+  "reader": {
+    "label": "Character reader",
+    "scenario": "An input abstraction supplies decoded characters rather than raw bytes."
+  },
+  "buffer": {
+    "label": "Buffered I/O",
+    "scenario": "A temporary memory area groups transfers to reduce repeated underlying I/O calls."
+  },
+  "event": {
+    "label": "Event listener",
+    "scenario": "A registered callback reacts when the user clicks or performs another GUI action."
+  },
+  "paint": {
+    "label": "Painting callback",
+    "scenario": "A GUI component renders its visual contents when asked by the framework."
+  },
+  "layout": {
+    "label": "Layout manager",
+    "scenario": "A container delegates component sizing and placement to a layout policy."
+  },
+  "awt": {
+    "label": "Abstract Window Toolkit",
+    "scenario": "Java's original GUI toolkit includes native-peer components such as Button and Frame."
+  },
+  "swing": {
+    "label": "Swing",
+    "scenario": "Java GUI classes such as JButton and JTable belong to this toolkit."
+  },
+  "edt": {
+    "label": "Event dispatch thread",
+    "scenario": "Swing normally processes user-interface callbacks on this dedicated thread."
+  },
+  "socket": {
+    "label": "Network socket",
+    "scenario": "A program communicates with a remote endpoint identified by an address and port."
+  },
+  "tcp": {
+    "label": "TCP",
+    "scenario": "A reliable ordered byte stream connects two network endpoints."
+  },
+  "jdbc": {
+    "label": "JDBC",
+    "scenario": "Java code uses this API to connect to a database and issue SQL operations."
+  },
+  "prepared": {
+    "label": "PreparedStatement",
+    "scenario": "A Java database operation uses parameter markers with separately bound values."
+  },
+  "resultset": {
+    "label": "ResultSet",
+    "scenario": "A cursor traverses rows returned by a JDBC query."
+  },
+  "tx": {
+    "label": "Database transaction",
+    "scenario": "A group of database changes is committed or rolled back as a unit."
+  },
+  "model": {
+    "label": "Separation of concerns",
+    "scenario": "A program isolates responsibilities such as presentation, data access and application logic."
+  }
+}

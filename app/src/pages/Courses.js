@@ -1,49 +1,60 @@
 import { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, Award, BookOpen, CheckCircle2, PlayCircle, Clock3, ExternalLink, ListVideo } from 'lucide-react';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
+import { ArrowLeft, ArrowRight, Award, BookOpen, Clock3, ExternalLink, ListVideo } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import AppShell from '../components/AppShell';
 import CoursePlayer from '../components/CoursePlayer';
 import CourseCheckpoint from '../components/CourseCheckpoint';
 import './courses.css';
 
-export function timeLabel(seconds) {
-  seconds = Math.floor(seconds);
-  const minutes = Math.floor(seconds / 60), hours = Math.floor(minutes / 60);
-  if (hours) return hours + 'h ' + (minutes % 60) + 'm';
-  return minutes ? minutes + 'm' : seconds + 's';
-}
+import CourseSyllabus, { timeLabel } from '../components/CourseSyllabus';
+
 function percent(n, d) { return d ? Math.floor(n * 100 / d) : 0; }
 
-function Cover({ course }) {
-  return <div aria-hidden="true" className={'cp-cover ' + course.id}>
-    {course.id === 'algorithms-with-python' ? <div className="cp-code"><span>def</span> gcd(a, b):<br/>&nbsp; <i>while</i> b:<br/>&nbsp; &nbsp; a, b = b, a % b</div>
-    : course.id === 'relational-foundations' ? <div className="cp-schema"><div><b>Students</b><small>student_id</small><small>name</small></div><i>───</i><div><b>Enrollments</b><small>student_id</small><small>course_id</small></div></div>
-    : <div className="cp-code"><span>SELECT</span> name<br/><span>FROM</span> students<br/><i>ORDER BY</i> name</div>}
-  </div>;
-}
-
-function Library({ courses }) {
+function Library({ courses, user }) {
+  const [params, setParams] = useSearchParams();
   const [mine, setMine] = useState(false);
-  const enrolled = courses.filter(c => c.enrolled);
-  const visible = mine ? enrolled : courses;
+  const subject = params.get('subject') || '', pace = params.get('pace') || '';
+  const published = courses.filter(c => c.weeks), enrolled = courses.filter(c => c.enrolled);
+  const visible = (mine ? enrolled : published).filter(c =>
+    (!subject || c.subject === subject) && (!pace || (pace === '6' ? !!c.weeks : String(c.weeks) === pace)));
+  function filter(key, value) {
+    const next = new URLSearchParams(params);
+    if (value) next.set(key, value); else next.delete(key);
+    setParams(next);
+  }
+  const subjects = [...new Set(published.map(c => c.subject))].sort();
   return <>
-    <header className="cp-heading"><span className="cp-label"><BookOpen size={15}/> Learning studio</span>
-      <h1>Course library</h1><p>Learn with NPTEL lectures, test your understanding, and earn a Margdarshak certificate.</p></header>
+    <header className="cp-heading"><span className="cp-label"><BookOpen size={15}/> NPTEL course library</span>
+      <h1>Explore Courses</h1><p>{user ? 'Choose a full course or resume one from My courses.' : 'Browse the full syllabus and video list. Sign in when you’re ready to enroll.'}</p>
+      <div className="cp-library-stats"><strong>{published.length} full courses</strong><span>{published.reduce((s,c) => s + c.count, 0)} lectures</span>
+        <span>{timeLabel(published.reduce((s,c) => s + c.total, 0))} of video</span></div>
+    </header>
     <div className="cp-filters" aria-label="Filter courses">
-      <button aria-pressed={!mine} onClick={() => setMine(false)}>All courses <b>{courses.length}</b></button>
-      <button aria-pressed={mine} onClick={() => setMine(true)}>My courses <b>{enrolled.length}</b></button>
+      {user && <><button aria-pressed={!mine} onClick={() => setMine(false)}>All courses <b>{published.length}</b></button>
+        <button aria-pressed={mine} onClick={() => setMine(true)}>My courses <b>{enrolled.length}</b></button></>}
+      <label>Subject <select aria-label="Subject" value={subject} onChange={e => filter('subject', e.target.value)}><option value="">All subjects</option>
+        {subjects.map(s => <option key={s}>{s}</option>)}</select></label>
+      <label>Schedule <select aria-label="Schedule" value={pace} onChange={e => filter('pace',e.target.value)}><option value="">All schedules</option>
+        <option value="4">4 weeks · NPTEL</option><option value="6">6 weeks · study plan</option><option value="8">8 weeks · NPTEL</option><option value="12">12 weeks · NPTEL</option></select></label>
     </div>
-    <div className="cp-grid">{visible.map(course => <article key={course.id} className="cp-card">
-      <Cover course={course}/><div className="cp-card-body"><span className="cp-label">{course.subject}</span>
-        <h2><Link to={'/courses/' + course.id}>{course.title}</Link></h2><p>{course.description}</p>
-        <div className="cp-credit">{course.institute} · NPTEL</div>
-        <div className="cp-meta"><span><ListVideo size={15}/>{course.count} lectures</span><span><Clock3 size={15}/>{timeLabel(course.total)}</span></div>
-        {course.enrolled && <div className="cp-enrolled">{course.certificateId ? 'Certificate earned' : percent(course.watched, course.total) + '% watched'}</div>}
-        <Link className="cp-card-link" to={'/courses/' + course.id}>{course.enrolled ? 'Open my course' : 'View course'}<ArrowRight size={16}/></Link>
-      </div></article>)}</div>
-    {!visible.length && <section className="cp-empty"><BookOpen size={30}/><h2>Your courses will appear here</h2><p>Choose a course from the library and enroll to save your progress.</p>
-      <button className="cp-btn" onClick={() => setMine(false)}>Browse courses</button></section>}
+    <div className="cp-grid">{visible.map(course => {
+      const useStudyPlan = pace === '6' || (!pace && course.studyWeeks === 6);
+      const url = '/courses/' + course.id + (useStudyPlan ? '?pace=6' : '');
+      return <article key={course.id} className="cp-card">
+        <div className={'cp-photo cp-' + course.subject.toLowerCase().replace(/ /g, '-')}>
+          <img loading="lazy" alt="" src={'https://i.ytimg.com/vi/' + course.previewVideo + '/hqdefault.jpg'} onError={e => { e.currentTarget.hidden = true; }}/>
+          <span>{course.weeks ? (useStudyPlan ? '6-week study plan' : course.weeks + '-week course') : course.unit}</span>
+        </div><div className="cp-card-body"><span className="cp-label">{course.subject}</span>
+          <h2><Link to={url}>{course.title}</Link></h2><p>{course.description}</p>
+          <div className="cp-credit">{course.institute} · NPTEL{useStudyPlan && course.weeks ? ' · ' + course.weeks + '-week syllabus' : ''}</div>
+          <div className="cp-meta"><span><ListVideo size={15}/>{course.count} lectures</span><span><Clock3 size={15}/>{timeLabel(course.total)}</span></div>
+          {course.enrolled && <div className="cp-enrolled">{course.certificateId ? 'Certificate earned' : percent(course.watched, course.total) + '% watched'}</div>}
+          <Link className="cp-card-link" to={url}>{course.enrolled ? 'Open my course' : 'View syllabus and videos'}<ArrowRight size={16}/></Link>
+        </div></article>;
+    })}</div>
+    {!visible.length && <section className="cp-empty"><h2>{mine && !enrolled.length ? 'Your courses will appear here' : 'No courses match these filters'}</h2>
+      <button className="cp-btn" onClick={() => { setMine(false); setParams({}); }}>Browse all courses</button></section>}
   </>;
 }
 
@@ -62,7 +73,8 @@ function CourseProgress({ course }) {
 }
 
 function Classroom({ initial }) {
-  const { api } = useAuth();
+  const { api, user } = useAuth();
+  const [params] = useSearchParams();
   const [course, setCourse] = useState(initial);
   const first = initial.lectures.find(l => l.best === null) ||
     [...initial.lectures].sort((a, b) => a.watched / a.duration - b.watched / b.duration)[0];
@@ -82,15 +94,15 @@ function Classroom({ initial }) {
     setQuiz(l.ended && l.best === null);
   }
   return <>
-    <Link className="cp-back" to="/courses"><ArrowLeft size={15}/> Course library</Link>
-    <header className="cp-heading detail"><span className="cp-label">{course.subject} · {course.unit}</span>
+    <Link className="cp-back" to="/courses"><ArrowLeft size={15}/> Explore Courses</Link>
+    <header className="cp-heading detail"><span className="cp-label">{course.subject} · {course.weeks ? course.weeks + ' weeks at NPTEL' : course.unit}</span>
       <h1>{course.title}</h1><p>{course.description}</p>
       <div className="cp-credit">{course.faculty} · {course.institute}</div>
-      <a className="cp-source" href={course.source} target="_blank" rel="noreferrer">NPTEL syllabus <ExternalLink size={12}/></a>
+      <a className="cp-source" href={course.source} target="_blank" rel="noreferrer">Official NPTEL course <ExternalLink size={12}/></a>
     </header>
     {!course.enrolled && <div className="cp-enroll"><div><strong>{course.count} lectures · {timeLabel(course.total)}</strong>
       <p>Two questions follow each lecture. Enroll to start watching and save your progress.</p></div>
-      <button className="cp-btn" onClick={enroll} disabled={busy}>{busy ? 'Enrolling…' : 'Enroll in course'}<ArrowRight size={15}/></button></div>}
+      {user ? <button className="cp-btn" onClick={enroll} disabled={busy}>{busy ? 'Enrolling…' : 'Enroll in course'}<ArrowRight size={15}/></button> : <a className="cp-btn" href={'/?auth=login&next='+encodeURIComponent('/courses/'+course.id+(params.get('pace')==='6'?'?pace=6':''))}>Sign in to enroll <ArrowRight size={15}/></a>}</div>}
     {error && <p className="cp-alert" role="alert">{error}</p>}
     <div className={'cp-classroom' + (course.enrolled ? '' : ' preview')}>
       {course.enrolled && <section className="cp-lesson"><div className="cp-lesson-head"><span className="cp-label">Lecture {index + 1} of {course.count}</span><h2>{lesson.title}</h2></div>
@@ -100,37 +112,38 @@ function Classroom({ initial }) {
           {lesson.ended ? <button className="cp-text-btn" onClick={() => setQuiz(true)}>{lesson.best === null ? 'Open checkpoint' : 'Retake checkpoint'}</button>
             : <small>The checkpoint opens when the video ends.</small>}</div>
       </section>}
-      <section className="cp-outline"><h2>Course outline</h2><ol>{course.lectures.map((l, i) => <li key={l.id}>
-        <button type="button" disabled={!course.enrolled} className={course.enrolled && active === l.id ? 'selected' : ''}
-          aria-current={course.enrolled && active === l.id ? 'step' : undefined} onClick={() => select(l)}>
-          {l.best !== null ? <CheckCircle2 size={18}/> : <PlayCircle size={18}/>}
-          <span><strong>{i + 1}. {l.title}</strong><small>{timeLabel(l.duration)} · {l.best === null ? l.questionCount + ' questions' : l.best + '/' + l.questionCount + ' correct'}</small></span>
-        </button></li>)}</ol></section>
+      <CourseSyllabus course={course} active={active} select={select}/>
     </div>
-    <CourseProgress course={course}/>
+    {course.enrolled && <CourseProgress course={course}/>}
     {quiz && lesson.questions && <CourseCheckpoint key={lesson.id} courseId={course.id} lecture={lesson} onProgress={setCourse}
       onClose={() => setQuiz(false)} onNext={index + 1 < course.count ? () => select(course.lectures[index + 1]) : null}/>}
   </>;
 }
 
 function CourseContent({ courseId }) {
-  const { api } = useAuth();
+  const { api, user } = useAuth();
   const [data, setData] = useState(null), [error, setError] = useState('');
   const [retry, setRetry] = useState(0);
   useEffect(() => {
     let active = true;
-    api(courseId ? '/courses/' + encodeURIComponent(courseId) : '/courses')
+    const base = user ? '/courses' : '/catalog';
+    api(courseId ? base + '/' + encodeURIComponent(courseId) : base)
       .then(d => { if (active) setData(d); }).catch(e => { if (active) setError(e.message); });
     return () => { active = false; };
-  }, [api, courseId, retry]);
+  }, [api, courseId, retry, user]);
   if (error) return <div className="cp-empty" role="alert"><h2>Unable to open courses</h2><p>{error}</p><div className="cp-buttons">
     <button className="cp-btn" onClick={() => { setError(''); setRetry(r => r + 1); }}>Retry</button>
     <Link className="cp-back" to="/courses">Course library</Link></div></div>;
   if (!data) return <p role="status">Loading courses…</p>;
-  return courseId ? <Classroom initial={data}/> : <Library courses={data}/>;
+  return courseId ? <Classroom initial={data}/> : <Library courses={data} user={user}/>;
 }
 
 export default function Courses() {
   const { courseId } = useParams();
-  return <AppShell><div className="cp"><CourseContent key={courseId || 'library'} courseId={courseId}/></div></AppShell>;
+  const { user, ready } = useAuth();
+  if (!ready) return <p role="status">Loading courses…</p>;
+  const content = <div className="cp"><CourseContent key={(user?.id || 'guest') + (courseId || 'library')} courseId={courseId}/></div>;
+  if (user) return <AppShell>{content}</AppShell>;
+  return <main className="cp-public"><nav className="cp-public-nav"><a href="/"><img src="/assets/logo-mark.png" alt=""/>Margdarshak</a>
+    <a href={'/?auth=login&next=' + encodeURIComponent('/courses' + (courseId ? '/' + courseId : ''))}>Sign in</a></nav>{content}</main>;
 }
