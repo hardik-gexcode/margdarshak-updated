@@ -7,7 +7,7 @@ const crypto = require('crypto');
 
 const app = express();
 app.use(cors());
-app.use(express.json({ limit: '15mb' }));
+
 
 // ─── Upload directory ──────────────────────────────────────────────────────────
 const UPLOAD = path.join(__dirname, 'uploads');
@@ -58,6 +58,12 @@ db = new Database(DB_PATH);
   console.warn('⚠️  SQLite not available, using in-memory store. Run: npm install better-sqlite3');
   db = null;
 }
+
+const billing = require('./courses/payments').payments(db, auth);
+app.post('/api/payments/webhook', express.raw({type:'application/json',limit:'512kb'}), billing.webhook);
+app.use(express.json({ limit: '15mb' }));
+app.use('/api/payments', billing.router);
+app.use('/api/admin', require('./admin').adminRoutes(db, dbAllUsers));
 
 // ─── Password hashing (using built-in crypto — no external dep needed) ────────
 function hashPassword(password) {
@@ -150,7 +156,7 @@ async function callGemini(prompt, system, maxT, history) {
 
 // ─── Fallbacks ────────────────────────────────────────────────────────────────
 function fallbackAnalysis() { return { matchScore: 72, marketInsight: 'Strong potential — Python and SQL will be the highest-impact skills to add first.', salaryRange: '₹6-12 LPA in 12 months', readinessScore: 68, topRoles: [{ title: 'Data Analyst', match: 82, avgSalary: '₹6-14 LPA', demand: 'High', openings: '85,000+' }, { title: 'Business Analyst', match: 76, avgSalary: '₹5-12 LPA', demand: 'High', openings: '60,000+' }, { title: 'Product Analyst', match: 70, avgSalary: '₹7-16 LPA', demand: 'Medium', openings: '28,000+' }], top3Skills: [{ skill: 'Python', reason: 'Most in-demand skill in India — 180,000+ job listings require it.', resources: ['Margdarshak', 'Swayam', 'YouTube'] }, { skill: 'Data Analysis (SQL + Excel)', reason: 'Required in 95% of analyst roles.', resources: ['Margdarshak', 'Coursera (free audit)'] }, { skill: 'Communication & Storytelling', reason: 'The hidden skill that gets you hired. Earn 25% more.', resources: ['Swayam', 'LinkedIn Learning'] }], skillGaps: [{ skill: 'Python Programming', priority: 'High', timeToLearn: '6 weeks', whyItMatters: 'Required in 80% of data-related job listings.' }, { skill: 'SQL & Databases', priority: 'High', timeToLearn: '4 weeks', whyItMatters: 'Every analyst role needs this.' }, { skill: 'Data Visualization', priority: 'Medium', timeToLearn: '3 weeks', whyItMatters: 'Makes your portfolio stand out.' }] }; }
-function fallbackRoadmap(goal) { return { finalOutcome: 'Ready to apply confidently for ' + (goal || 'your target role') + ' with a real portfolio', expectedSalary: '₹6-12 LPA', jobsToApply: ['Data Analyst', 'Business Analyst', 'Junior Data Scientist', 'SQL Developer'], projects: [{ title: 'Indian Market Insights Dashboard', difficulty: 'Beginner', duration: '7 days', outcome: 'A shareable dashboard that demonstrates data cleaning, analysis and storytelling.', skills: ['Excel', 'SQL', 'Data visualisation'] }, { title: 'Career Match Recommendation Tool', difficulty: 'Intermediate', duration: '14 days', outcome: 'A portfolio app that recommends roles from a learner profile.', skills: ['Python', 'Pandas', 'Streamlit'] }, { title: 'City Salary Explorer', difficulty: 'Intermediate', duration: '10 days', outcome: 'A polished analysis of salary ranges by role and city.', skills: ['Python', 'SQL', 'Charts'] }], phases: [{ phase: 'Phase 1 — Foundation', weeks: 'Week 1-4', focus: 'Python + SQL Fundamentals', milestone: 'Complete 2 Margdarshak modules', tasks: ['Complete Python for Data Science', 'Learn SQL basics on Swayam', 'Build a simple data cleaning project'], resources: [{ name: 'Python for Data Science', platform: 'Margdarshak', free: true }] }, { phase: 'Phase 2 — Build', weeks: 'Week 5-8', focus: 'Data Analysis + Portfolio', milestone: '2 real-world analysis projects on GitHub', tasks: ['Analyse a real Indian dataset', 'Build Excel + Python dashboards', 'Update LinkedIn with projects'], resources: [{ name: 'Python for Data Science', platform: 'Margdarshak', free: true }] }, { phase: 'Phase 3 — Apply', weeks: 'Week 9-12', focus: 'Job Applications + Interview Prep', milestone: 'Apply to 30 companies, get 5 interviews', tasks: ['Apply on Naukri, LinkedIn, AngelList daily', 'Practice SQL on LeetCode', 'Mock interviews with MARGDARSHAK AI Mentor'], resources: [{ name: 'Interview Prep', platform: 'LinkedIn', free: true }] }] }; }
+function fallbackRoadmap(goal) { return { finalOutcome: 'Ready to apply confidently for ' + (goal || 'your target role') + ' with a real portfolio', expectedSalary: '₹6-12 LPA', jobsToApply: ['Data Analyst', 'Business Analyst', 'Junior Data Scientist', 'SQL Developer'], projects: [{ title: 'Indian Market Insights Dashboard', difficulty: 'Beginner', duration: '7 days', outcome: 'A shareable dashboard that demonstrates data cleaning, analysis and storytelling.', skills: ['Excel', 'SQL', 'Data visualisation'] }, { title: 'Career Match Recommendation Tool', difficulty: 'Intermediate', duration: '14 days', outcome: 'A portfolio app that recommends roles from a learner profile.', skills: ['Python', 'Pandas', 'Streamlit'] }, { title: 'City Salary Explorer', difficulty: 'Intermediate', duration: '10 days', outcome: 'A polished analysis of salary ranges by role and city.', skills: ['Python', 'SQL', 'Charts'] }], phases: [{ phase: 'Phase 1 — Foundation', weeks: 'Week 1-4', focus: 'Python + SQL Fundamentals', milestone: 'Complete 2 Margdarshak modules', tasks: ['Complete Python for Data Science', 'Learn SQL basics on Swayam', 'Build a simple data cleaning project'], resources: [{ name: 'Python for Data Science', platform: 'Margdarshak', free: false }] }, { phase: 'Phase 2 — Build', weeks: 'Week 5-8', focus: 'Data Analysis + Portfolio', milestone: '2 real-world analysis projects on GitHub', tasks: ['Analyse a real Indian dataset', 'Build Excel + Python dashboards', 'Update LinkedIn with projects'], resources: [{ name: 'Python for Data Science', platform: 'Margdarshak', free: false }] }, { phase: 'Phase 3 — Apply', weeks: 'Week 9-12', focus: 'Job Applications + Interview Prep', milestone: 'Apply to 30 companies, get 5 interviews', tasks: ['Apply on Naukri, LinkedIn, AngelList daily', 'Practice SQL on LeetCode', 'Mock interviews with MARGDARSHAK AI Mentor'], resources: [{ name: 'Interview Prep', platform: 'LinkedIn', free: true }] }] }; }
 function fallbackChat(msg, name, goal, city) { const m = msg.toLowerCase(); if (m.includes('salary') || m.includes('lpa')) return 'Here\'s the honest salary picture in India for ' + (city || 'your city') + ':\n\n**Entry level (0-1 yr):** ₹3-6 LPA\n**Mid level (1-3 yrs):** ₹6-14 LPA\n**Senior (3+ yrs):** ₹14-30+ LPA\n\nFastest way to jump salary tiers? A strong portfolio with projects you can explain.'; if (m.includes('python') || m.includes('learn')) return 'Python is the right call — open Explore Courses and choose "Programming, Data Structures And Algorithms Using Python" with lectures from Chennai Mathematical Institute.\n\n**Week 1-2:** Basics\n**Week 3-4:** Pandas\n**Week 5-6:** Analysis & visualisation\n**Week 7-8:** Real project with Indian data'; return 'Great question, ' + (name ? name.split(' ')[0] : 'there') + '!\n\nFor ' + (goal ? 'your goal of becoming a ' + goal : 'your career journey') + ':\n\n**Priority 1:** Build marketable skills — Python, SQL, Communication.\n\n**Priority 2:** Create a real portfolio on GitHub with Indian datasets.\n\n**Priority 3:** Get active on LinkedIn. India\'s hiring is referral-driven.'; }
 
 // ─── XP & Badges ──────────────────────────────────────────────────────────────
@@ -204,7 +210,7 @@ function auth(req, res, next) {
 }
 
 // ─── User Routes ──────────────────────────────────────────────────────────────
-app.use('/api', require('./courses/routes').courseRoutes(db, auth));
+app.use('/api', require('./courses/routes').courseRoutes(db, auth, Date.now, undefined, billing));
 
 app.get('/api/me', auth, (req, res) => res.json(safe(req.user)));
 
@@ -284,14 +290,6 @@ app.post('/api/chat', auth, async (req, res) => {
   res.json({ reply, xp: u.xp, prototypeMode: false });
 });
 
-// Aggregated information only: no learner names, emails, or individual records.
-app.get('/api/district/overview', auth, (req, res) => {
-  const users = dbAllUsers();
-  const goals = {};
-  users.forEach(u => { const key = (u.goal || 'Goal not set').trim(); goals[key] = (goals[key] || 0) + 1; });
-  res.json({ totalLearners: users.length, scansCompleted: users.filter(u => u.skill_analysis || u.skillAnalysis).length, roadmapsCreated: users.filter(u => u.roadmap).length, activeCities: new Set(users.map(u => u.city).filter(Boolean)).size, topGoals: Object.entries(goals).sort((a,b) => b[1]-a[1]).slice(0,5).map(([goal,learners]) => ({ goal, learners })) });
-});
-
 // ─── Static Routes ────────────────────────────────────────────────────────────
 app.get('/api/market', auth, (req, res) => res.json({ industries: [{ name: 'Information Technology', growth: '+22%', openings: '2.5M+', salary: '₹8-20 LPA', color: '#2B9E96' }, { name: 'Data & AI', growth: '+38%', openings: '450K+', salary: '₹12-35 LPA', color: '#7B6CF6' }, { name: 'Financial Services', growth: '+15%', openings: '1.2M+', salary: '₹6-18 LPA', color: '#E8601A' }, { name: 'E-commerce', growth: '+25%', openings: '800K+', salary: '₹4-12 LPA', color: '#F472B6' }, { name: 'Healthcare Tech', growth: '+18%', openings: '300K+', salary: '₹5-15 LPA', color: '#4A9E3A' }, { name: 'EdTech', growth: '+20%', openings: '180K+', salary: '₹4-10 LPA', color: '#F5C842' }], topSkills: [{ skill: 'Python', demand: 98, salary: '₹8-25 LPA', jobs: '180K+' }, { skill: 'Data Analysis', demand: 95, salary: '₹6-20 LPA', jobs: '220K+' }, { skill: 'Machine Learning', demand: 92, salary: '₹12-35 LPA', jobs: '85K+' }, { skill: 'Cloud (AWS/Azure)', demand: 90, salary: '₹10-28 LPA', jobs: '150K+' }, { skill: 'React / Node.js', demand: 88, salary: '₹7-22 LPA', jobs: '200K+' }, { skill: 'Digital Marketing', demand: 85, salary: '₹4-12 LPA', jobs: '300K+' }, { skill: 'SQL & Databases', demand: 87, salary: '₹6-18 LPA', jobs: '175K+' }, { skill: 'Communication', demand: 80, salary: '₹5-15 LPA', jobs: '500K+' }], topCompanies: [{ name: 'TCS', openings: '45K+', type: 'IT Services', location: 'Pan India' }, { name: 'Infosys', openings: '38K+', type: 'IT Services', location: 'Pan India' }, { name: 'Flipkart', openings: '8K+', type: 'E-commerce', location: 'Bengaluru' }, { name: 'Razorpay', openings: '2K+', type: 'FinTech', location: 'Bengaluru' }, { name: 'Zomato', openings: '3K+', type: 'FoodTech', location: 'Gurugram' }, { name: 'Amazon India', openings: '12K+', type: 'E-commerce/Cloud', location: 'Hyderabad' }, { name: 'Paytm', openings: '4K+', type: 'FinTech', location: 'Noida' }, { name: 'Swiggy', openings: '5K+', type: 'FoodTech', location: 'Bengaluru' }], salaryTrends: [{ month: 'Jul', avg: 7.2 }, { month: 'Aug', avg: 7.5 }, { month: 'Sep', avg: 7.8 }, { month: 'Oct', avg: 8.1 }, { month: 'Nov', avg: 8.4 }, { month: 'Dec', avg: 8.6 }, { month: 'Jan', avg: 9.0 }, { month: 'Feb', avg: 9.2 }, { month: 'Mar', avg: 9.5 }] }));
 
@@ -320,7 +318,7 @@ app.get('/', (req, res) => {
 app.use(express.static(BUILD));
 
 // React app routes — these serve React's index.html (NOT the landing page)
-['/auth', '/dashboard', '/analyze', '/roadmap', '/market', '/chat', '/badges', '/profile', '/courses', '/courses/:course', '/verify/:id'].forEach(r =>
+['/admin', '/district', '/auth', '/dashboard', '/analyze', '/roadmap', '/market', '/chat', '/badges', '/profile', '/courses', '/courses/:course', '/verify/:id'].forEach(r =>
   app.get(r, (req, res) => res.sendFile(path.join(BUILD, 'index.html')))
 );
 

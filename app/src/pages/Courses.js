@@ -3,6 +3,7 @@ import { Link, Navigate, useLocation, useParams, useSearchParams } from 'react-r
 import { ArrowLeft, ArrowRight, Award, BookOpen, Clock3, Code2, Database, TrendingUp, Braces, ExternalLink, ListVideo } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import AppShell from '../components/AppShell';
+import CoursePass from '../components/CoursePass';
 import CoursePlayer from '../components/CoursePlayer';
 import CourseCheckpoint from '../components/CourseCheckpoint';
 import './courses.css';
@@ -32,6 +33,8 @@ function Library({ courses, user }) {
       <div className="cp-library-stats"><strong>{published.length} full courses</strong><span>{published.reduce((s,c) => s + c.count, 0)} lectures</span>
         <span>{timeLabel(published.reduce((s,c) => s + c.total, 0))} of video</span></div>
     </header>
+    {user ? <CoursePass/> : <div className="cp-enroll"><div><strong>All nine courses · ₹599 one time</strong><p>Includes quizzes and a certificate for each course you complete.</p></div>
+      <a className="cp-btn" href="/?auth=login&next=%2Fcourses">Sign in for course access</a></div>}
     <div className="cp-filters" aria-label="Filter courses">
       {user && <><button aria-pressed={!mine} onClick={() => setMine(false)}>All courses <b>{published.length}</b></button>
         <button aria-pressed={mine} onClick={() => setMine(true)}>My courses <b>{enrolled.length}</b></button></>}
@@ -105,9 +108,9 @@ function Classroom({ initial }) {
       <a className="cp-source" href={course.source} target="_blank" rel="noreferrer">Lecture source and credits <ExternalLink size={12}/></a>
       <small className="cp-attribution">Recordings by the National Programme on Technology Enhanced Learning · CC BY-NC-SA</small></details>
     </header>
-    {!course.enrolled && <div className="cp-enroll"><div><strong>{course.count} lectures · {timeLabel(course.total)}</strong>
-      <p>Two questions follow each lecture. Enroll to start watching and save your progress.</p></div>
-      {user ? <button className="cp-btn" onClick={enroll} disabled={busy}>{busy ? 'Enrolling…' : 'Enroll in course'}<ArrowRight size={15}/></button> : <a className="cp-btn" href={'/?auth=login&next='+encodeURIComponent('/courses/'+course.id+(params.get('pace')==='6'?'?pace=6':''))}>Sign in to enroll <ArrowRight size={15}/></a>}</div>}
+    {!course.enrolled && (user ? <CoursePass onAccess={enroll} enrolling={busy}/> : <div className="cp-enroll">
+      <div><strong>All nine courses · ₹599 one time</strong><p>This course has {course.count} lectures and {timeLabel(course.total)} of video.</p></div>
+      <a className="cp-btn" href={'/?auth=login&next='+encodeURIComponent('/courses/'+course.id+(params.get('pace')==='6'?'?pace=6':''))}>Sign in to enroll <ArrowRight size={15}/></a></div>)}
     {error && <p className="cp-alert" role="alert">{error}</p>}
     <div className={'cp-classroom' + (course.enrolled ? '' : ' preview')}>
       {course.enrolled && <section className="cp-lesson"><div className="cp-lesson-head"><span className="cp-label">Lecture {index + 1} of {course.count}</span><h2>{lesson.title}</h2>

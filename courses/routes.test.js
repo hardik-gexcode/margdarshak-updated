@@ -15,7 +15,7 @@ async function fixture(t, course = catalog[0], published = catalog) {
     if (!id) return res.sendStatus(401);
     req.user = { id, name: 'Example Learner' };
     next();
-  }, () => now, published));
+  }, () => now, published, {hasPass: () => true}));
   const server = app.listen(0, '127.0.0.1');
   await new Promise(resolve => server.once('listening', resolve));
   t.after(async () => {

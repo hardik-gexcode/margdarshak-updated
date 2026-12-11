@@ -1,16 +1,44 @@
-import {useEffect,useState} from 'react';
-import {useNavigate} from 'react-router-dom';
-import {useAuth} from '../context/AuthContext';
-import AppShell from '../components/AppShell';
-import {ArrowRight,BarChart3,ClipboardCheck,MapPinned,UsersRound} from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { BarChart3, ClipboardCheck, MapPinned, UsersRound } from 'lucide-react';
+import './courses.css';
 
-export default function District(){
-  const {api}=useAuth(); const nav=useNavigate(); const [data,setData]=useState(null); const [error,setError]=useState('');
-  useEffect(()=>{api('/district/overview').then(setData).catch(e=>setError(e.message));},[api]);
-  const stats=data?[['Learners reached',data.totalLearners,UsersRound],['Skill scans completed',data.scansCompleted,ClipboardCheck],['Roadmaps created',data.roadmapsCreated,BarChart3],['Districts represented',data.activeCities,MapPinned]]:[];
-  return <AppShell><div className="officer-dashboard">
-    <section className="officer-hero"><span className="mini-label">District officer workspace</span><h1>Career progress, at a glance.</h1><p>A privacy-first overview of learner adoption and career interests across your district. Individual learner data is never shown here.</p><button className="apple-primary" onClick={()=>nav('/dashboard')}>Open learner workspace <ArrowRight size={16}/></button></section>
-    {error&&<div className="officer-error">Could not load the district overview: {error}</div>}
-    {!data&&!error?<div className="officer-loading">Loading district insights…</div>:<><div className="officer-grid">{stats.map(([label,value,Icon])=><article key={label} className="officer-stat"><span><Icon size={18}/></span><strong>{value}</strong><p>{label}</p></article>)}</div><section className="goals-panel"><div><span className="mini-label">Demand signals</span><h2>What learners are working toward</h2></div><div className="goal-list">{data.topGoals.length?data.topGoals.map((item,index)=><div className="goal-row" key={item.goal}><span className="goal-rank">0{index+1}</span><b>{item.goal}</b><em>{item.learners} learner{item.learners===1?'':'s'}</em></div>):<p className="empty-goals">Career goals will appear here once learners complete their profiles.</p>}</div></section></>}
-  </div></AppShell>;
+async function adminApi(path, body) {
+  const response = await fetch('/api/admin/' + path, {
+    method: body ? 'POST' : 'GET', credentials: 'same-origin',
+    ...(body && { headers: {'Content-Type':'application/json'}, body:JSON.stringify(body) }),
+  });
+  const data = await response.json();
+  if (!response.ok) throw Object.assign(new Error(data.error), {status:response.status});
+  return data;
+}
+export default function District() {
+  const [data,setData] = useState(null), [busy,setBusy] = useState(true), [error,setError] = useState('');
+  const [login,setLogin] = useState(''), [password,setPassword] = useState('');
+  useEffect(() => {
+    let active = true;
+    adminApi('overview').then(d=>{if(active)setData(d);}).catch(e=>{if(active && e.status!==401)setError(e.message);})
+      .finally(()=>{if(active)setBusy(false);});
+    return ()=>{active=false;};
+  },[]);
+  async function submit(e) {
+    e.preventDefault(); setBusy(true); setError('');
+    try { await adminApi('login',{login,password}); setPassword(''); setData(await adminApi('overview')); }
+    catch(e){setError(e.message);} finally {setBusy(false);}
+  }
+  async function logout() {
+    try {await adminApi('logout',{}); setData(null); setError('');} catch(e){setError(e.message);}
+  }
+  return <main className="cp-public"><nav className="cp-public-nav"><a href="/">Margdarshak</a>
+    {data && <button className="cp-text-btn" onClick={logout}>Sign out</button>}</nav>
+    <div className="cp"><h1>{data ? 'Learner overview' : 'Admin sign-in'}</h1>
+    {error && <p role="alert" className="cp-alert">{error}</p>}
+    {data ? <><div className="officer-grid">{[
+      ['Learners',data.totalLearners,UsersRound], ['Skill scans',data.scansCompleted,ClipboardCheck],
+      ['Roadmaps',data.roadmapsCreated,BarChart3], ['Cities',data.activeCities,MapPinned],
+    ].map(([name,value,Icon])=><article className="officer-stat" key={name}><Icon size={18}/><strong>{value}</strong><p>{name}</p></article>)}</div>
+      <section className="goals-panel"><h2>Top learner goals</h2>{data.topGoals.length ? <ul>{data.topGoals.map(g=><li key={g.goal}>{g.goal} · {g.learners}</li>)}</ul> : <p>No goals recorded yet.</p>}</section></>
+    : <form className="cp-admin-form" onSubmit={submit}><label>Admin login ID<input required autoComplete="username" value={login} onChange={e=>setLogin(e.target.value)}/></label>
+      <label>Password<input required type="password" autoComplete="current-password" value={password} onChange={e=>setPassword(e.target.value)}/></label>
+      <button disabled={busy} className="cp-btn">Sign in</button><Link to="/courses">Explore courses</Link></form>}</div></main>;
 }

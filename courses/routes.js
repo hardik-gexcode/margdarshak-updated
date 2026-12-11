@@ -48,7 +48,7 @@ function describe(course, state, certificateId, detail = false) {
   };
 }
 
-function courseRoutes(db, auth, now = Date.now, published = catalog) {
+function courseRoutes(db, auth, now = Date.now, published = catalog, billing = require('./payments').payments(db, auth)) {
   const router = express.Router();
   // Guests can always inspect the published syllabus, including when learner storage is offline.
   router.get('/catalog', (req, res) => res.json(published.map(c => describe(c, null, null))));
@@ -81,8 +81,13 @@ function courseRoutes(db, auth, now = Date.now, published = catalog) {
       UNIQUE(learner, course)
     );
   `);
-  const enrollment = db.prepare('SELECT progress FROM course_enrollments WHERE learner = ? AND course = ?');
-  const enroll = db.prepare('INSERT OR IGNORE INTO course_enrollments (learner, course) VALUES (?, ?)');
+  db.transaction(() => {
+    if (!db.pragma('table_info(course_enrollments)').some(c => c.name === 'access_type')) {
+      db.exec("ALTER TABLE course_enrollments ADD COLUMN access_type TEXT NOT NULL DEFAULT 'prior'");
+    }
+  }).immediate();
+  const enrollment = db.prepare('SELECT progress, access_type FROM course_enrollments WHERE learner = ? AND course = ?');
+  const enroll = db.prepare('INSERT OR IGNORE INTO course_enrollments (learner, course, access_type) VALUES (?, ?, ?)');
   const persist = db.prepare('UPDATE course_enrollments SET progress = ? WHERE learner = ? AND course = ?');
   const issued = db.prepare('SELECT id FROM course_certificates WHERE learner = ? AND course = ?');
   const insertCertificate = db.prepare(`INSERT OR IGNORE INTO course_certificates
@@ -96,7 +101,7 @@ function courseRoutes(db, auth, now = Date.now, published = catalog) {
 
   function stateFor(user, course) {
     const record = enrollment.get(user.id, course.id);
-    return record ? JSON.parse(record.progress) : null;
+    return record && (record.access_type === 'prior' || billing.hasPass(user.id)) ? JSON.parse(record.progress) : null;
   }
   function view(user, course, detail) {
     return describe(course, stateFor(user, course), issued.get(user.id, course.id)?.id, detail);
@@ -124,13 +129,16 @@ function courseRoutes(db, auth, now = Date.now, published = catalog) {
   });
   router.get('/courses/:course', (req, res) => res.json(view(req.user, req.course, true)));
   router.post('/courses/:course/enroll', (req, res) => {
-    enroll.run(req.user.id, req.course.id);
+    if (stateFor(req.user, req.course) === null && !billing.hasPass(req.user.id)) {
+      return res.status(402).json({error:'An all-course pass is required to enroll.'});
+    }
+    enroll.run(req.user.id, req.course.id, 'pass');
     res.json(view(req.user, req.course, true));
   });
   router.param('lecture', (req, res, next, id) => {
     req.lecture = req.course.lectures.find(lecture => lecture.id === id);
     if (!req.lecture) return res.status(404).json({ error: 'Lecture not found.' });
-    if (!enrollment.get(req.user.id, req.course.id)) return res.status(403).json({ error: 'Enroll to start this lecture.' });
+    if (stateFor(req.user, req.course) === null) return res.status(403).json({ error: 'Enroll to start this lecture.' });
     next();
   });
   const base = '/courses/:course/lectures/:lecture';

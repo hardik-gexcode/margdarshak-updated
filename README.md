@@ -52,7 +52,20 @@ The server issues one **Margdarshak certificate of completion** after all lectur
 
 On deployment, use a persistent disk for `DB_PATH` and set `PUBLIC_BASE_URL` to the site's public HTTPS origin before printing certificates. The QR links to `/verify/:id`, where anyone can view the issued record without signing in. The certificate can be printed or saved as PDF. Issuance and verification run on the Margdarshak server.
 
-Run the portal integration tests from the repository root with `node --test courses/routes.test.js`.
+Run the course and payment integration tests from the repository root with `node --test courses/routes.test.js courses/payments.test.js`.
+
+### Course access and checkout
+
+The all-course pass costs ₹599 once. Catalog browsing is public. A captured payment unlocks enrollment across the catalog for the signed-in learner. Existing enrollments from before paid access keep their original access. Course completion issues the certificate independently of payment.
+
+Configure `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET` and `RAZORPAY_WEBHOOK_SECRET` in the hosting environment. Enable automatic capture in the merchant dashboard. Register the public HTTPS endpoint `/api/payments/webhook` for `payment.captured`, `order.paid` and `refund.processed` with the same webhook secret. Also set `PUBLIC_BASE_URL` for printed QR links and use a persistent SQLite database. Test keys and live keys require separate database files and webhook subscriptions. Verify a test checkout in your merchant account before switching to live keys. [Razorpay integration guide](https://razorpay.com/docs/payments/payment-gateway/web-integration/standard/integration-steps/)
+
+`COURSE_COUPONS_JSON={}` launches with no active codes. To activate a discount, set uppercase code names with either a whole percentage or a fixed amount in paise, for example `{"EXAMPLE":{"percent":10},"SECOND":{"paiseOff":5000}}`. These examples take effect only if added to the hosting environment. Restart the server after changing configuration.
+
+### Admin sign-in
+
+Staff sign in at `/admin` with a separate ID and password. Public learner registration only creates learner accounts. The default `ADMIN_ACCOUNTS_JSON={}` enables no admin IDs. To provision staff, generate a password hash with `node scripts/admin-password.js` from a terminal, then set the hosting secret to a JSON object mapping each lowercase admin ID to its generated hash. Removing an ID or changing its hash invalidates its current sessions after restarting. Use HTTPS for the production site and set `NODE_ENV=production` for secure admin cookies.
+
 
 ## 🔑 Getting Your Free Gemini API Key (30 seconds)
 

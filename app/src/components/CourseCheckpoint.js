@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { X, CheckCircle2 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
@@ -7,6 +8,7 @@ export default function CourseCheckpoint({ courseId, lecture, onProgress, onClos
   const dialog = useRef(null);
   const [answers, setAnswers] = useState({});
   const [result, setResult] = useState(null);
+  const [certificate,setCertificate] = useState(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   useEffect(() => {
@@ -22,6 +24,7 @@ export default function CourseCheckpoint({ courseId, lecture, onProgress, onClos
         method: 'POST', body: { answers: lecture.questions.map((_, i) => answers[i]) },
       });
       onProgress(data.course);
+      setCertificate(data.course.certificateId);
       setResult(data.score);
     } catch (e) { setError(e.message); }
     finally { setBusy(false); }
@@ -40,7 +43,7 @@ export default function CourseCheckpoint({ courseId, lecture, onProgress, onClos
       <button className="cp-btn" disabled={busy}>{busy ? 'Saving…' : 'Submit answers'}</button>
     </form> : <div className="cp-result" role="status"><CheckCircle2 size={34}/><h3>{result} of {lecture.questionCount} correct</h3>
       <p>Your best attempt counts toward your course score.</p>
-      <div className="cp-buttons"><button className="cp-btn" onClick={onNext || onClose}>{onNext ? 'Next lecture' : 'Back to course'}</button>
+      <div className="cp-buttons">{certificate && <Link className="cp-btn" to={'/verify/'+certificate}>View your certificate</Link>}<button className={certificate ? 'cp-btn secondary' : 'cp-btn'} onClick={onNext || onClose}>{onNext ? 'Next lecture' : 'Back to course'}</button>
       {result < lecture.questionCount && <button className="cp-btn secondary" onClick={() => { setResult(null); setAnswers({}); }}>Try again</button>}</div>
     </div>}
   </dialog>;
