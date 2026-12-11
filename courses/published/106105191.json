@@ -20,7 +20,8 @@
           "concepts": [
             "jvm",
             "class"
-          ]
+          ],
+          "recording": "mod01lec01.mp4"
         },
         {
           "id": "VksxhzfD8kQ",
@@ -29,7 +30,8 @@
           "concepts": [
             "javac",
             "byte"
-          ]
+          ],
+          "recording": "mod01lec02.mp4"
         },
         {
           "id": "1B5ppTif5ZY",
@@ -38,7 +40,8 @@
           "concepts": [
             "javac",
             "jvm"
-          ]
+          ],
+          "recording": "mod01lec03.mp4"
         },
         {
           "id": "2duE6dWb6dY",
@@ -47,7 +50,8 @@
           "concepts": [
             "main",
             "class"
-          ]
+          ],
+          "recording": "mod01lec04.mp4"
         },
         {
           "id": "0pzR2FGTEhk",
@@ -56,7 +60,8 @@
           "concepts": [
             "applet",
             "life"
-          ]
+          ],
+          "recording": "mod01lec05.mp4"
         }
       ]
     },
@@ -71,7 +76,9 @@
           "concepts": [
             "object",
             "construct"
-          ]
+          ],
+          "recording": "mod02lec06.mp4",
+          "clipEnd": true
         },
         {
           "id": "K9gQwLeNXyw",
@@ -80,7 +87,8 @@
           "concepts": [
             "enc",
             "private"
-          ]
+          ],
+          "recording": "mod02lec07.mp4"
         },
         {
           "id": "4wZ_3oLoYiY",
@@ -89,7 +97,8 @@
           "concepts": [
             "construct",
             "object"
-          ]
+          ],
+          "recording": "mod02lec08.mp4"
         },
         {
           "id": "Ep1UB12YkzI",
@@ -98,7 +107,8 @@
           "concepts": [
             "class",
             "main"
-          ]
+          ],
+          "recording": "mod02lec09.mp4"
         },
         {
           "id": "o_2f3rujJUo",
@@ -107,7 +117,8 @@
           "concepts": [
             "enc",
             "construct"
-          ]
+          ],
+          "recording": "mod02lec10.mp4"
         }
       ]
     },
@@ -122,7 +133,8 @@
           "concepts": [
             "static",
             "scope"
-          ]
+          ],
+          "recording": "mod03lec11.mp4"
         },
         {
           "id": "eKckLidjtP8",
@@ -131,7 +143,8 @@
           "concepts": [
             "static",
             "object"
-          ]
+          ],
+          "recording": "mod03lec12.mp4"
         },
         {
           "id": "rxsl1TzcEgg",
@@ -140,7 +153,8 @@
           "concepts": [
             "inherit",
             "override"
-          ]
+          ],
+          "recording": "mod03lec13.mp4"
         },
         {
           "id": "Xpw11pR41ps",
@@ -149,7 +163,8 @@
           "concepts": [
             "override",
             "poly"
-          ]
+          ],
+          "recording": "mod03lec14.mp4"
         },
         {
           "id": "t4GPGkLh4Vg",
@@ -158,7 +173,8 @@
           "concepts": [
             "private",
             "enc"
-          ]
+          ],
+          "recording": "mod03lec15.mp4"
         }
       ]
     },
@@ -173,7 +189,8 @@
           "concepts": [
             "inherit",
             "private"
-          ]
+          ],
+          "recording": "mod04lec16.mp4"
         },
         {
           "id": "TwU3cv1FFis",
@@ -182,7 +199,8 @@
           "concepts": [
             "pkg",
             "class"
-          ]
+          ],
+          "recording": "mod04lec17.mp4"
         },
         {
           "id": "cXtUhpZJYz8",
@@ -191,7 +209,8 @@
           "concepts": [
             "import",
             "pkg"
-          ]
+          ],
+          "recording": "mod04lec18.mp4"
         },
         {
           "id": "ujwFdWjw8uY",
@@ -200,7 +219,8 @@
           "concepts": [
             "pkg",
             "import"
-          ]
+          ],
+          "recording": "mod04lec19.mp4"
         },
         {
           "id": "qgBv1_Plldo",
@@ -209,7 +229,8 @@
           "concepts": [
             "interface",
             "poly"
-          ]
+          ],
+          "recording": "mod04lec20.mp4"
         }
       ]
     },
@@ -224,7 +245,8 @@
           "concepts": [
             "interface",
             "class"
-          ]
+          ],
+          "recording": "mod05lec21.mp4"
         },
         {
           "id": "NfC_WDL5ugo",
@@ -233,7 +255,8 @@
           "concepts": [
             "poly",
             "override"
-          ]
+          ],
+          "recording": "mod05lec22.mp4"
         },
         {
           "id": "vUov8EkjZjU",
@@ -242,7 +265,8 @@
           "concepts": [
             "exception",
             "throw"
-          ]
+          ],
+          "recording": "mod05lec23.mp4"
         },
         {
           "id": "QFbxzynUij4",
@@ -251,7 +275,8 @@
           "concepts": [
             "throw",
             "finally"
-          ]
+          ],
+          "recording": "mod05lec24.mp4"
         },
         {
           "id": "W4Zve_x0o30",
@@ -260,7 +285,8 @@
           "concepts": [
             "finally",
             "exception"
-          ]
+          ],
+          "recording": "mod05lec25.mp4"
         }
       ]
     },
@@ -275,7 +301,8 @@
           "concepts": [
             "throw",
             "exception"
-          ]
+          ],
+          "recording": "mod06lec26.mp4"
         },
         {
           "id": "6rYOyIGfy3w",
@@ -284,7 +311,8 @@
           "concepts": [
             "thread",
             "race"
-          ]
+          ],
+          "recording": "mod06lec27.mp4"
         },
         {
           "id": "Kni0HMvq1Ig",
@@ -293,7 +321,8 @@
           "concepts": [
             "lock",
             "thread"
-          ]
+          ],
+          "recording": "mod06lec28.mp4"
         },
         {
           "id": "gTUa53wRwA8",
@@ -302,7 +331,8 @@
           "concepts": [
             "race",
             "lock"
-          ]
+          ],
+          "recording": "mod06lec29.mp4"
         },
         {
           "id": "lYuj9nn0PBU",
@@ -311,7 +341,8 @@
           "concepts": [
             "bytes",
             "reader"
-          ]
+          ],
+          "recording": "mod06lec30.mp4"
         }
       ]
     },
@@ -326,7 +357,8 @@
           "concepts": [
             "reader",
             "bytes"
-          ]
+          ],
+          "recording": "mod07lec31.mp4"
         },
         {
           "id": "yaMB5waxHK4",
@@ -335,7 +367,8 @@
           "concepts": [
             "buffer",
             "reader"
-          ]
+          ],
+          "recording": "mod07lec32.mp4"
         },
         {
           "id": "nAmHYh-1_eI",
@@ -344,7 +377,8 @@
           "concepts": [
             "file",
             "buffer"
-          ]
+          ],
+          "recording": "mod07lec33.mp4"
         },
         {
           "id": "cC_Ij7WmP_k",
@@ -353,7 +387,8 @@
           "concepts": [
             "applet",
             "life"
-          ]
+          ],
+          "recording": "mod07lec34.mp4"
         },
         {
           "id": "WA4FDPTZsQk",
@@ -362,7 +397,8 @@
           "concepts": [
             "life",
             "paint"
-          ]
+          ],
+          "recording": "mod07lec35.mp4"
         }
       ]
     },
@@ -377,7 +413,8 @@
           "concepts": [
             "paint",
             "event"
-          ]
+          ],
+          "recording": "mod08lec36.mp4"
         },
         {
           "id": "8bpt6loanHM",
@@ -386,7 +423,8 @@
           "concepts": [
             "applet",
             "event"
-          ]
+          ],
+          "recording": "mod08lec37.mp4"
         },
         {
           "id": "2LuqZ9t0ciE",
@@ -395,7 +433,8 @@
           "concepts": [
             "paint",
             "life"
-          ]
+          ],
+          "recording": "mod08lec38.mp4"
         },
         {
           "id": "Vtc-eipVgL0",
@@ -404,7 +443,8 @@
           "concepts": [
             "awt",
             "layout"
-          ]
+          ],
+          "recording": "mod08lec39.mp4"
         },
         {
           "id": "QWg4D2Yvrak",
@@ -413,7 +453,8 @@
           "concepts": [
             "event",
             "awt"
-          ]
+          ],
+          "recording": "mod08lec40.mp4"
         }
       ]
     },
@@ -428,7 +469,8 @@
           "concepts": [
             "event",
             "layout"
-          ]
+          ],
+          "recording": "mod09lec41.mp4"
         },
         {
           "id": "4La3ChRGCtY",
@@ -437,7 +479,8 @@
           "concepts": [
             "layout",
             "awt"
-          ]
+          ],
+          "recording": "mod09lec42.mp4"
         },
         {
           "id": "mQj34vUhpts",
@@ -446,7 +489,8 @@
           "concepts": [
             "swing",
             "edt"
-          ]
+          ],
+          "recording": "mod09lec43.mp4"
         },
         {
           "id": "FY3g4gGPhio",
@@ -455,7 +499,8 @@
           "concepts": [
             "swing",
             "event"
-          ]
+          ],
+          "recording": "mod09lec44.mp4"
         },
         {
           "id": "r8068SmxFXo",
@@ -464,7 +509,8 @@
           "concepts": [
             "edt",
             "layout"
-          ]
+          ],
+          "recording": "mod09lec45.mp4"
         }
       ]
     },
@@ -479,7 +525,8 @@
           "concepts": [
             "swing",
             "layout"
-          ]
+          ],
+          "recording": "mod10lec46.mp4"
         },
         {
           "id": "0Gnmx3mQeFA",
@@ -488,7 +535,8 @@
           "concepts": [
             "event",
             "edt"
-          ]
+          ],
+          "recording": "mod10lec47.mp4"
         },
         {
           "id": "A-nBeR_2s7I",
@@ -497,7 +545,8 @@
           "concepts": [
             "socket",
             "tcp"
-          ]
+          ],
+          "recording": "mod10lec48.mp4"
         },
         {
           "id": "iJUQHvsU68c",
@@ -506,7 +555,8 @@
           "concepts": [
             "tcp",
             "bytes"
-          ]
+          ],
+          "recording": "mod10lec49.mp4"
         },
         {
           "id": "ajhWv31oN1k",
@@ -515,7 +565,8 @@
           "concepts": [
             "jdbc",
             "resultset"
-          ]
+          ],
+          "recording": "mod10lec50.mp4"
         }
       ]
     },
@@ -530,7 +581,8 @@
           "concepts": [
             "prepared",
             "jdbc"
-          ]
+          ],
+          "recording": "mod11lec51.mp4"
         },
         {
           "id": "eEqPrlu28Sc",
@@ -539,7 +591,8 @@
           "concepts": [
             "resultset",
             "prepared"
-          ]
+          ],
+          "recording": "mod11lec52.mp4"
         },
         {
           "id": "0PYh9Y-igz4",
@@ -548,7 +601,8 @@
           "concepts": [
             "jdbc",
             "tx"
-          ]
+          ],
+          "recording": "mod11lec53.mp4"
         },
         {
           "id": "j7fpQ6U4jvI",
@@ -557,7 +611,8 @@
           "concepts": [
             "tx",
             "prepared"
-          ]
+          ],
+          "recording": "mod11lec54.mp4"
         },
         {
           "id": "khXT_gUNlRc",
@@ -566,7 +621,8 @@
           "concepts": [
             "resultset",
             "jdbc"
-          ]
+          ],
+          "recording": "mod11lec55.mp4"
         }
       ]
     },
@@ -581,7 +637,8 @@
           "concepts": [
             "model",
             "enc"
-          ]
+          ],
+          "recording": "mod12lec56.mp4"
         },
         {
           "id": "1JH31fFyGjY",
@@ -590,7 +647,8 @@
           "concepts": [
             "model",
             "interface"
-          ]
+          ],
+          "recording": "mod12lec57.mp4"
         },
         {
           "id": "1PgVAM5kkNs",
@@ -599,7 +657,8 @@
           "concepts": [
             "event",
             "object"
-          ]
+          ],
+          "recording": "mod12lec58.mp4"
         },
         {
           "id": "sRJPJVN1dJQ",
@@ -608,7 +667,8 @@
           "concepts": [
             "jdbc",
             "model"
-          ]
+          ],
+          "recording": "mod12lec59.mp4"
         },
         {
           "id": "Nwwtio_Qd2I",
@@ -617,7 +677,8 @@
           "concepts": [
             "enc",
             "poly"
-          ]
+          ],
+          "recording": "mod12lec60.mp4"
         }
       ]
     }

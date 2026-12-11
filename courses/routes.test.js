@@ -161,24 +161,29 @@ test('the public catalog exposes every published syllabus without a learner sess
   assert.equal(catalogResponse.data.length, 9);
   let videos = 0, seconds = 0;
   for (const summary of catalogResponse.data) {
+    assert.match(summary.id, /^\d{9}$/);
     const detail = await api('/catalog/' + summary.id, undefined, '');
     assert.equal(detail.status, 200);
     const { lectures, syllabus } = detail.data;
     assert.equal(lectures.length, summary.count);
     assert.equal(new Set(lectures.map(l => l.id)).size, lectures.length);
-    assert.ok(lectures.every(l => /^[\w-]{11}$/.test(l.id) && l.duration > 0 && l.questionCount === 2 && !('questions' in l)));
+    assert.ok(lectures.every(l => /^[\w-]{11}$/.test(l.id) && l.duration > 0 && !('mediaUrl' in l) && l.questionCount === 2 && !('questions' in l)));
     assert.ok(lectures.every(l => syllabus[l.section]?.name && syllabus[l.section].topic));
     assert.equal(lectures.reduce((sum,l) => sum + l.duration, 0), summary.total);
     videos += summary.count; seconds += summary.total;
   }
-  assert.equal(videos, 408); assert.equal(seconds, 725501);
+  assert.equal(videos, 406); assert.equal(seconds, 719459);
   assert.ok(catalogResponse.data.some(c => c.subject === 'Finance' && c.weeks === 12));
   assert.ok(catalogResponse.data.some(c => c.subject === 'Programming'));
   assert.ok(catalogResponse.data.some(c => c.weeks === 4));
   assert.ok(catalogResponse.data.some(c => c.studyWeeks === 6));
   const path = '/courses/' + published[0].id;
   assert.equal((await api(path + '/enroll', {}, '')).status, 401);
-  assert.equal((await api(path + '/enroll', {})).data.enrolled, true);
+  const enrolled = (await api(path + '/enroll', {})).data;
+  assert.equal(enrolled.enrolled, true);
+  assert.equal((await api('/courses/' + enrolled.id)).data.enrolled, true);
+  assert.ok(published.every(c => c.lectures.every(l => /^https:\/\/media\.dev\.nptel\.ac\.in\/content\/mp4\/.+\.mp4$/.test(l.mediaUrl))));
+  assert.equal(enrolled.lectures[0].mediaUrl, published[0].lectures[0].mediaUrl);
   assert.equal((await api('/catalog/' + published[0].id, undefined, '')).data.enrolled, false);
   assert.equal((await api('/catalog/unknown', undefined, '')).status, 404);
   for (const c of published) for (const l of c.lectures) for (const q of l.questions) {

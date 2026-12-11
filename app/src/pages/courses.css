@@ -51,7 +51,8 @@
 .cp-lesson h2,.cp-outline h2,.cp-progress h2,.cp-empty h2 {font-size:20px; letter-spacing:-.03em}
 .cp-lesson h2 {margin-top:4px}
 .cp-player, .cp-paused {aspect-ratio:16/9; min-height:200px; width:100%; background:#102521}
-.cp-player iframe {display:block; width:100%; height:100%; border:0}
+.cp-native-video {display:block; object-fit:contain; background:#101714}
+.cp-attribution {display:block; margin-top:.45rem; color:#526761; font-size:.78rem}
 .cp-paused {display:grid; align-content:center; justify-items:center; gap:8px; color:#dbefe6}
 .cp-lesson-footer {padding:14px 18px; justify-content:space-between; font-size:12px; color:var(--cp-muted)}
 .cp-lesson-footer small {font-size:12px}
@@ -128,7 +129,11 @@
 .cp-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
 .cp-photo {height:146px; position:relative; overflow:hidden; background:#173e3b}
 .cp-photo.cp-finance {background:#3a354d}
-.cp-photo img {width:100%; height:100%; object-fit:cover; object-position:center}
+.cp-photo {background-image:linear-gradient(115deg,transparent 15%,#ffffff16 100%); color:#a2ddd0}
+.cp-photo.cp-finance {background:linear-gradient(115deg,#2f2943,#564666); color:#dec6ea}
+.cp-photo.cp-databases {background:linear-gradient(115deg,#233b50,#335978); color:#b4deef}
+.cp-photo.cp-data-science {background:linear-gradient(115deg,#413221,#715032); color:#f7dcab}
+.cp-cover-icon {position:absolute; width:94px; height:94px; right:22px; top:19px; opacity:.85}
 .cp-photo span {position:absolute; left:12px; bottom:10px; padding:5px 10px; border-radius:20px; color:white; background:#12312eef; font-size:12px; font-weight:700}
 .cp-classroom:not(.preview) {grid-template-columns:minmax(0,1.6fr) minmax(285px,1fr)}
 .cp-outline-head {padding:18px 20px; display:grid; justify-items:start; gap:12px}
@@ -145,3 +150,8 @@
 @media(max-width:1000px){.cp-grid {grid-template-columns:repeat(2,minmax(0,1fr))}.cp-classroom:not(.preview){grid-template-columns:1fr}.cp-classroom:not(.preview) .cp-outline{max-height:none}}
 @media(max-width:620px){.cp-grid{grid-template-columns:1fr}.cp-public>.cp{padding:10px 16px 32px}.cp-public-nav{padding:12px 16px}.cp-filters label{flex-wrap:wrap}.cp-heading h1{font-size:37px}}
 :root[data-theme="dark"] .cp-public {background:#132020}
+
+.cp-credits {margin-top:.65rem; color:#46645c; font-size:.85rem}
+.cp-credits summary {cursor:pointer; width:fit-content}
+.cp-credits[open] summary {margin-bottom:.4rem}
+.cp-archive ul {font-size:.88rem; color:#46645c}

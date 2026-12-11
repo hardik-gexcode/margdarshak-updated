@@ -20,7 +20,8 @@
           "concepts": [
             "schema",
             "row"
-          ]
+          ],
+          "recording": "mod01lec01.mp4"
         },
         {
           "id": "OWX4RvijwLw",
@@ -29,7 +30,8 @@
           "concepts": [
             "schema",
             "unit"
-          ]
+          ],
+          "recording": "mod01lec02.mp4"
         },
         {
           "id": "rrG7azSlyWI",
@@ -38,7 +40,8 @@
           "concepts": [
             "row",
             "attr"
-          ]
+          ],
+          "recording": "mod01lec03.mp4"
         },
         {
           "id": "DRSog3SA4-Y",
@@ -47,7 +50,8 @@
           "concepts": [
             "row",
             "attr"
-          ]
+          ],
+          "recording": "mod01lec04.mp4"
         },
         {
           "id": "UodHyVywy5c",
@@ -56,7 +60,8 @@
           "concepts": [
             "key",
             "fk"
-          ]
+          ],
+          "recording": "mod01lec05.mp4"
         }
       ]
     },
@@ -71,7 +76,8 @@
           "concepts": [
             "schema",
             "proj"
-          ]
+          ],
+          "recording": "mod02lec06.mp4"
         },
         {
           "id": "ywUn5qNmxNo",
@@ -80,7 +86,8 @@
           "concepts": [
             "where",
             "proj"
-          ]
+          ],
+          "recording": "mod02lec07.mp4"
         },
         {
           "id": "fsDBUDKC_iM",
@@ -89,7 +96,8 @@
           "concepts": [
             "group",
             "having"
-          ]
+          ],
+          "recording": "mod02lec08.mp4"
         },
         {
           "id": "A0h9DFU0xEc",
@@ -98,7 +106,8 @@
           "concepts": [
             "join",
             "null"
-          ]
+          ],
+          "recording": "mod02lec09.mp4"
         },
         {
           "id": "xACa5cEeUBg",
@@ -107,7 +116,8 @@
           "concepts": [
             "view",
             "fk"
-          ]
+          ],
+          "recording": "mod02lec10.mp4"
         }
       ]
     },
@@ -122,7 +132,8 @@
           "concepts": [
             "view",
             "bind"
-          ]
+          ],
+          "recording": "mod03lec11.mp4"
         },
         {
           "id": "iHrvzgQxybY",
@@ -131,7 +142,8 @@
           "concepts": [
             "proj",
             "join"
-          ]
+          ],
+          "recording": "mod03lec12.mp4"
         },
         {
           "id": "cx7rBTS2dBM",
@@ -140,7 +152,8 @@
           "concepts": [
             "entity",
             "attr"
-          ]
+          ],
+          "recording": "mod03lec13.mp4"
         },
         {
           "id": "pm_Tr3eZAac",
@@ -149,7 +162,8 @@
           "concepts": [
             "card",
             "entity"
-          ]
+          ],
+          "recording": "mod03lec14.mp4"
         },
         {
           "id": "LMAELfNAGF4",
@@ -158,7 +172,8 @@
           "concepts": [
             "weak",
             "key"
-          ]
+          ],
+          "recording": "mod03lec15.mp4"
         }
       ]
     },
@@ -173,7 +188,8 @@
           "concepts": [
             "fd",
             "key"
-          ]
+          ],
+          "recording": "mod04lec16.mp4"
         },
         {
           "id": "9-uqoJK6KPc",
@@ -182,7 +198,8 @@
           "concepts": [
             "normal",
             "fd"
-          ]
+          ],
+          "recording": "mod04lec17.mp4"
         },
         {
           "id": "vdd-fDCypTc",
@@ -191,7 +208,8 @@
           "concepts": [
             "decomp",
             "fd"
-          ]
+          ],
+          "recording": "mod04lec18.mp4"
         },
         {
           "id": "EnTIVJi4bW4",
@@ -200,7 +218,8 @@
           "concepts": [
             "bcnf",
             "key"
-          ]
+          ],
+          "recording": "mod04lec19.mp4"
         },
         {
           "id": "qz0bimEpdQo",
@@ -209,7 +228,8 @@
           "concepts": [
             "preserve",
             "decomp"
-          ]
+          ],
+          "recording": "mod04lec20.mp4"
         }
       ]
     },
@@ -224,7 +244,8 @@
           "concepts": [
             "tier",
             "bind"
-          ]
+          ],
+          "recording": "mod05lec21.mp4"
         },
         {
           "id": "opewcCTXgcw",
@@ -233,7 +254,8 @@
           "concepts": [
             "bind",
             "unit"
-          ]
+          ],
+          "recording": "mod05lec22.mp4"
         },
         {
           "id": "tg9pOGbAYZE",
@@ -242,7 +264,8 @@
           "concepts": [
             "tier",
             "view"
-          ]
+          ],
+          "recording": "mod05lec23.mp4"
         },
         {
           "id": "1IWtpmIniHQ",
@@ -251,7 +274,9 @@
           "concepts": [
             "block",
             "buffer"
-          ]
+          ],
+          "recording": "mod05lec24.mp4",
+          "clipEnd": true
         },
         {
           "id": "QX2AfS5TDB4",
@@ -260,7 +285,8 @@
           "concepts": [
             "heapfile",
             "block"
-          ]
+          ],
+          "recording": "mod05lec25.mp4"
         }
       ]
     },
@@ -275,7 +301,8 @@
           "concepts": [
             "dense",
             "bplus"
-          ]
+          ],
+          "recording": "mod06lec26.mp4"
         },
         {
           "id": "zbklACER8pU",
@@ -284,7 +311,8 @@
           "concepts": [
             "sparse",
             "dense"
-          ]
+          ],
+          "recording": "mod06lec27.mp4"
         },
         {
           "id": "xWXfAFr2k3U",
@@ -293,7 +321,8 @@
           "concepts": [
             "bplus",
             "selectivity"
-          ]
+          ],
+          "recording": "mod06lec28.mp4"
         },
         {
           "id": "Wo6_yxO9kPk",
@@ -302,7 +331,8 @@
           "concepts": [
             "hash",
             "selectivity"
-          ]
+          ],
+          "recording": "mod06lec29.mp4"
         },
         {
           "id": "9TCj_f0TVQM",
@@ -311,7 +341,8 @@
           "concepts": [
             "selectivity",
             "bplus"
-          ]
+          ],
+          "recording": "mod06lec30.mp4"
         }
       ]
     },
@@ -322,11 +353,12 @@
         {
           "id": "IwkLWVBkC74",
           "title": "Lecture 31: Transactions/1 : Serializability",
-          "duration": 1753,
+          "duration": 1756,
           "concepts": [
             "serial",
             "graph"
-          ]
+          ],
+          "recording": "mod07lec31.mp4"
         },
         {
           "id": "h3LekjFg2uY",
@@ -335,7 +367,8 @@
           "concepts": [
             "graph",
             "serial"
-          ]
+          ],
+          "recording": "mod07lec32.mp4"
         },
         {
           "id": "1d4BFaIQDIA",
@@ -344,7 +377,8 @@
           "concepts": [
             "recover",
             "unit"
-          ]
+          ],
+          "recording": "mod07lec33.mp4"
         },
         {
           "id": "L0m4k1ApZtA",
@@ -353,7 +387,8 @@
           "concepts": [
             "twophase",
             "serial"
-          ]
+          ],
+          "recording": "mod07lec34.mp4"
         },
         {
           "id": "TVPSuTgfaSk",
@@ -362,7 +397,8 @@
           "concepts": [
             "deadlock",
             "twophase"
-          ]
+          ],
+          "recording": "mod07lec35.mp4"
         }
       ]
     },
@@ -377,7 +413,8 @@
           "concepts": [
             "wal",
             "recover"
-          ]
+          ],
+          "recording": "mod08lec36.mp4"
         },
         {
           "id": "AouTGmRqa3E",
@@ -386,7 +423,8 @@
           "concepts": [
             "checkpoint",
             "wal"
-          ]
+          ],
+          "recording": "mod08lec37.mp4"
         },
         {
           "id": "Sn_Wkf9KNEg",
@@ -395,7 +433,8 @@
           "concepts": [
             "plan",
             "join"
-          ]
+          ],
+          "recording": "mod08lec38.mp4"
         },
         {
           "id": "uGMnOgOSmmI",
@@ -404,7 +443,8 @@
           "concepts": [
             "cost",
             "selectivity"
-          ]
+          ],
+          "recording": "mod08lec39.mp4"
         },
         {
           "id": "ZI4bwd1njjI",
@@ -413,7 +453,8 @@
           "concepts": [
             "unit",
             "normal"
-          ]
+          ],
+          "recording": "mod08lec40.mp4"
         }
       ]
     }

@@ -20,7 +20,8 @@
           "concepts": [
             "alg",
             "pseudo"
-          ]
+          ],
+          "recording": "mod01lec01.mp4"
         },
         {
           "id": "5AHRXOtn9bY",
@@ -29,7 +30,8 @@
           "concepts": [
             "alg",
             "base"
-          ]
+          ],
+          "recording": "mod01lec02.mp4"
         },
         {
           "id": "O8vPR3zh5go",
@@ -38,7 +40,8 @@
           "concepts": [
             "flow",
             "pseudo"
-          ]
+          ],
+          "recording": "mod01lec03.mp4"
         },
         {
           "id": "IdXrCPzNnkU",
@@ -47,7 +50,8 @@
           "concepts": [
             "compiler",
             "interp"
-          ]
+          ],
+          "recording": "mod01lec04.mp4"
         },
         {
           "id": "PwWuOFYH92U",
@@ -56,7 +60,8 @@
           "concepts": [
             "var",
             "type"
-          ]
+          ],
+          "recording": "mod01lec05.mp4"
         }
       ]
     },
@@ -71,7 +76,8 @@
           "concepts": [
             "compiler",
             "include"
-          ]
+          ],
+          "recording": "mod02lec06.mp4"
         },
         {
           "id": "IoT0zP4YlMk",
@@ -80,7 +86,8 @@
           "concepts": [
             "type",
             "compiler"
-          ]
+          ],
+          "recording": "mod02lec07.mp4"
         },
         {
           "id": "TZ_FrgbHqGk",
@@ -89,7 +96,8 @@
           "concepts": [
             "var",
             "type"
-          ]
+          ],
+          "recording": "mod02lec08.mp4"
         },
         {
           "id": "r0TLaa3KIvI",
@@ -98,7 +106,8 @@
           "concepts": [
             "func",
             "param"
-          ]
+          ],
+          "recording": "mod02lec09.mp4"
         },
         {
           "id": "icRUk3s4RWY",
@@ -107,7 +116,8 @@
           "concepts": [
             "addr",
             "deref"
-          ]
+          ],
+          "recording": "mod02lec10.mp4"
         }
       ]
     },
@@ -122,7 +132,8 @@
           "concepts": [
             "assign",
             "mod"
-          ]
+          ],
+          "recording": "mod03lec11.mp4"
         },
         {
           "id": "s4EiG4RXwyU",
@@ -131,7 +142,8 @@
           "concepts": [
             "cmp",
             "type"
-          ]
+          ],
+          "recording": "mod03lec12.mp4"
         },
         {
           "id": "EdSNJzpViYU",
@@ -140,7 +152,8 @@
           "concepts": [
             "short",
             "bool"
-          ]
+          ],
+          "recording": "mod03lec13.mp4"
         },
         {
           "id": "K538VFFmFGc",
@@ -149,7 +162,8 @@
           "concepts": [
             "branch",
             "short"
-          ]
+          ],
+          "recording": "mod03lec14.mp4"
         },
         {
           "id": "HyDpW7Al6_E",
@@ -158,7 +172,8 @@
           "concepts": [
             "else",
             "branch"
-          ]
+          ],
+          "recording": "mod03lec15.mp4"
         }
       ]
     },
@@ -173,7 +188,8 @@
           "concepts": [
             "branch",
             "else"
-          ]
+          ],
+          "recording": "mod04lec16.mp4"
         },
         {
           "id": "0g82dDC-mtc",
@@ -182,7 +198,8 @@
           "concepts": [
             "switch",
             "break"
-          ]
+          ],
+          "recording": "mod04lec17.mp4"
         },
         {
           "id": "pU2Nvsa_9zc",
@@ -191,7 +208,8 @@
           "concepts": [
             "switch",
             "loop"
-          ]
+          ],
+          "recording": "mod04lec18.mp4"
         },
         {
           "id": "d1EHD8RoLDQ",
@@ -200,7 +218,8 @@
           "concepts": [
             "loop",
             "counter"
-          ]
+          ],
+          "recording": "mod04lec19.mp4"
         },
         {
           "id": "bvyoggXub2Y",
@@ -209,7 +228,8 @@
           "concepts": [
             "counter",
             "invariant"
-          ]
+          ],
+          "recording": "mod04lec20.mp4"
         }
       ]
     },
@@ -224,7 +244,8 @@
           "concepts": [
             "loop",
             "counter"
-          ]
+          ],
+          "recording": "mod05lec21.mp4"
         },
         {
           "id": "AhW0HMY-VsI",
@@ -233,7 +254,8 @@
           "concepts": [
             "cmp",
             "branch"
-          ]
+          ],
+          "recording": "mod05lec22.mp4"
         },
         {
           "id": "dC-b_yT0kRE",
@@ -242,16 +264,18 @@
           "concepts": [
             "accum",
             "counter"
-          ]
+          ],
+          "recording": "mod05lec23.mp4"
         },
         {
           "id": "CBZQcJstwkM",
           "title": "Lecture 24 : Example of Loops (Contd.)",
-          "duration": 1418,
+          "duration": 1913,
           "concepts": [
             "loop",
             "invariant"
-          ]
+          ],
+          "recording": "mod05lec24.mp4"
         },
         {
           "id": "VwkGHFYU6Y0",
@@ -260,7 +284,8 @@
           "concepts": [
             "counter",
             "accum"
-          ]
+          ],
+          "recording": "mod05lec25.mp4"
         }
       ]
     },
@@ -275,7 +300,8 @@
           "concepts": [
             "array",
             "index"
-          ]
+          ],
+          "recording": "mod06lec26.mp4"
         },
         {
           "id": "K92Nl2WT_AU",
@@ -284,7 +310,8 @@
           "concepts": [
             "index",
             "bound"
-          ]
+          ],
+          "recording": "mod06lec27.mp4"
         },
         {
           "id": "TV88Pkjt8yo",
@@ -293,7 +320,8 @@
           "concepts": [
             "bound",
             "array"
-          ]
+          ],
+          "recording": "mod06lec28.mp4"
         },
         {
           "id": "50kKQUQc1Qs",
@@ -302,7 +330,8 @@
           "concepts": [
             "traverse",
             "counter"
-          ]
+          ],
+          "recording": "mod06lec29.mp4"
         },
         {
           "id": "kFGoxwThL4k",
@@ -311,7 +340,8 @@
           "concepts": [
             "array",
             "accum"
-          ]
+          ],
+          "recording": "mod06lec30.mp4"
         }
       ]
     },
@@ -326,7 +356,8 @@
           "concepts": [
             "linear",
             "traverse"
-          ]
+          ],
+          "recording": "mod07lec31.mp4"
         },
         {
           "id": "V7AZuMuJmXY",
@@ -335,7 +366,8 @@
           "concepts": [
             "stringC",
             "array"
-          ]
+          ],
+          "recording": "mod07lec32.mp4"
         },
         {
           "id": "rcGeNl95Gv4",
@@ -344,7 +376,8 @@
           "concepts": [
             "stringC",
             "bound"
-          ]
+          ],
+          "recording": "mod07lec33.mp4"
         },
         {
           "id": "TXcz8FTulzY",
@@ -353,7 +386,8 @@
           "concepts": [
             "matrix",
             "index"
-          ]
+          ],
+          "recording": "mod07lec34.mp4"
         },
         {
           "id": "JenkXelhImM",
@@ -362,7 +396,8 @@
           "concepts": [
             "func",
             "param"
-          ]
+          ],
+          "recording": "mod07lec35.mp4"
         }
       ]
     },
@@ -377,7 +412,8 @@
           "concepts": [
             "func",
             "proto"
-          ]
+          ],
+          "recording": "mod08lec36.mp4"
         },
         {
           "id": "AJvCmpt1UU8",
@@ -386,7 +422,8 @@
           "concepts": [
             "param",
             "value"
-          ]
+          ],
+          "recording": "mod08lec37.mp4"
         },
         {
           "id": "KA9_qTv-_mU",
@@ -395,7 +432,8 @@
           "concepts": [
             "format",
             "proto"
-          ]
+          ],
+          "recording": "mod08lec38.mp4"
         },
         {
           "id": "1iwmwEJhcMw",
@@ -404,7 +442,8 @@
           "concepts": [
             "value",
             "pointer"
-          ]
+          ],
+          "recording": "mod08lec39.mp4"
         },
         {
           "id": "Zh6bljd5IZU",
@@ -413,7 +452,8 @@
           "concepts": [
             "deref",
             "addr"
-          ]
+          ],
+          "recording": "mod08lec40.mp4"
         }
       ]
     },
@@ -428,7 +468,8 @@
           "concepts": [
             "macro",
             "include"
-          ]
+          ],
+          "recording": "mod09lec41.mp4"
         },
         {
           "id": "Gb7p_ztmfac",
@@ -437,7 +478,8 @@
           "concepts": [
             "linear",
             "func"
-          ]
+          ],
+          "recording": "mod08lec42.mp4"
         },
         {
           "id": "FTYgwvFpfP8",
@@ -446,16 +488,23 @@
           "concepts": [
             "binary",
             "bound"
-          ]
+          ],
+          "recording": "mod08lec43.mp4"
         },
         {
           "id": "SSYiEDSUTGM",
           "title": "Lecture 44: Binary Search (Contd.)",
-          "duration": 1737,
+          "duration": 1975,
           "concepts": [
             "binary",
             "invariant"
-          ]
+          ],
+          "recordingCredit": {
+            "title": "Linear and Binary Search Analysis",
+            "by": "IIT Madras · Programming, Data Structures and Algorithms using C",
+            "source": "https://nptel.ac.in/courses/106106127/lesson/35133"
+          },
+          "recording": "106106127/mod01lec30.mp4"
         },
         {
           "id": "K4qXMLItABI",
@@ -464,7 +513,8 @@
           "concepts": [
             "stable",
             "selectsort"
-          ]
+          ],
+          "recording": "mod08lec45.mp4"
         }
       ]
     },
@@ -479,7 +529,8 @@
           "concepts": [
             "bubble",
             "stable"
-          ]
+          ],
+          "recording": "mod10lec46.mp4"
         },
         {
           "id": "R0dYN6dhceo",
@@ -488,7 +539,8 @@
           "concepts": [
             "pointer",
             "deref"
-          ]
+          ],
+          "recording": "mod10lec47.mp4"
         },
         {
           "id": "B4FssFvhTxk",
@@ -497,7 +549,8 @@
           "concepts": [
             "stringC",
             "index"
-          ]
+          ],
+          "recording": "mod10lec48.mp4"
         },
         {
           "id": "u76TKIMeMg0",
@@ -506,7 +559,8 @@
           "concepts": [
             "bit",
             "type"
-          ]
+          ],
+          "recording": "mod10lec49.mp4"
         },
         {
           "id": "vEJW98rD-Ok",
@@ -515,7 +569,8 @@
           "concepts": [
             "bisect",
             "invariant"
-          ]
+          ],
+          "recording": "mod10lec50.mp4"
         }
       ]
     },
@@ -530,7 +585,8 @@
           "concepts": [
             "interpol",
             "bisect"
-          ]
+          ],
+          "recording": "mod11lec51.mp4"
         },
         {
           "id": "AthLVbMeRLI",
@@ -539,7 +595,8 @@
           "concepts": [
             "trap",
             "rk"
-          ]
+          ],
+          "recording": "mod11lec52.mp4"
         },
         {
           "id": "LoIe_9cTtPE",
@@ -548,7 +605,8 @@
           "concepts": [
             "recur",
             "base"
-          ]
+          ],
+          "recording": "mod11lec53.mp4"
         },
         {
           "id": "6ZAitmMODIE",
@@ -557,7 +615,8 @@
           "concepts": [
             "base",
             "stack"
-          ]
+          ],
+          "recording": "mod11lec54.mp4"
         },
         {
           "id": "kDDd7AmXq1w",
@@ -566,7 +625,8 @@
           "concepts": [
             "struct",
             "type"
-          ]
+          ],
+          "recording": "mod11lec55.mp4"
         }
       ]
     },
@@ -581,7 +641,8 @@
           "concepts": [
             "struct",
             "array"
-          ]
+          ],
+          "recording": "mod12lec56.mp4"
         },
         {
           "id": "nC_egkQnbJE",
@@ -590,7 +651,8 @@
           "concepts": [
             "typedef",
             "struct"
-          ]
+          ],
+          "recording": "mod12lec57.mp4"
         },
         {
           "id": "Z_0xXmOgYtY",
@@ -599,7 +661,8 @@
           "concepts": [
             "pointer",
             "addr"
-          ]
+          ],
+          "recording": "mod12lec58.mp4"
         },
         {
           "id": "nAGjoysNM4s",
@@ -608,7 +671,8 @@
           "concepts": [
             "deref",
             "pointer"
-          ]
+          ],
+          "recording": "mod12lec59.mp4"
         },
         {
           "id": "j5oy2Lwo9Ug",
@@ -617,7 +681,8 @@
           "concepts": [
             "struct",
             "pointer"
-          ]
+          ],
+          "recording": "mod12lec60.mp4"
         },
         {
           "id": "u60YRSB2isQ",
@@ -626,7 +691,8 @@
           "concepts": [
             "malloc",
             "file"
-          ]
+          ],
+          "recording": "mod12lec61.mp4"
         }
       ]
     }

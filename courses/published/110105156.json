@@ -20,7 +20,8 @@
           "concepts": [
             "allocation",
             "wc"
-          ]
+          ],
+          "recording": "mod01lec01.mp4"
         },
         {
           "id": "BIRZ5SEsoiA",
@@ -29,7 +30,8 @@
           "concepts": [
             "agency",
             "board"
-          ]
+          ],
+          "recording": "mod01lec02.mp4"
         },
         {
           "id": "kDukuzwxx_I",
@@ -38,7 +40,8 @@
           "concepts": [
             "debt",
             "equity"
-          ]
+          ],
+          "recording": "mod01lec03.mp4"
         },
         {
           "id": "mTzrVZip5iY",
@@ -47,7 +50,8 @@
           "concepts": [
             "hpr",
             "risk"
-          ]
+          ],
+          "recording": "mod01lec04.mp4"
         },
         {
           "id": "yrLuCiFHHy0",
@@ -56,7 +60,8 @@
           "concepts": [
             "diversify",
             "system"
-          ]
+          ],
+          "recording": "mod01lec05.mp4"
         }
       ]
     },
@@ -71,7 +76,8 @@
           "concepts": [
             "pv",
             "fv"
-          ]
+          ],
+          "recording": "mod02lec06.mp4"
         },
         {
           "id": "DN7BTXPpibI",
@@ -80,7 +86,8 @@
           "concepts": [
             "pv",
             "annuity"
-          ]
+          ],
+          "recording": "mod02lec07.mp4"
         },
         {
           "id": "14hWTlQiMSM",
@@ -89,7 +96,8 @@
           "concepts": [
             "fv",
             "pv"
-          ]
+          ],
+          "recording": "mod02lec08.mp4"
         },
         {
           "id": "Ab1tOpe89nc",
@@ -98,7 +106,8 @@
           "concepts": [
             "coupon",
             "ytm"
-          ]
+          ],
+          "recording": "mod02lec09.mp4"
         },
         {
           "id": "B8TZU9IitFY",
@@ -107,7 +116,8 @@
           "concepts": [
             "ddm",
             "equity"
-          ]
+          ],
+          "recording": "mod02lec10.mp4"
         }
       ]
     },
@@ -122,7 +132,8 @@
           "concepts": [
             "npv",
             "increment"
-          ]
+          ],
+          "recording": "mod03lec11.mp4"
         },
         {
           "id": "Jr7BzRAMIRw",
@@ -131,7 +142,8 @@
           "concepts": [
             "sunk",
             "increment"
-          ]
+          ],
+          "recording": "mod03lec12.mp4"
         },
         {
           "id": "AVWMd-FCp1E",
@@ -140,7 +152,8 @@
           "concepts": [
             "payback",
             "npv"
-          ]
+          ],
+          "recording": "mod03lec13.mp4"
         },
         {
           "id": "RE-UhSX_laU",
@@ -149,7 +162,8 @@
           "concepts": [
             "irr",
             "npv"
-          ]
+          ],
+          "recording": "mod03lec14.mp4"
         },
         {
           "id": "kTeI6txhNzk",
@@ -158,7 +172,8 @@
           "concepts": [
             "irr",
             "payback"
-          ]
+          ],
+          "recording": "mod03lec15.mp4"
         }
       ]
     },
@@ -173,7 +188,8 @@
           "concepts": [
             "wacc",
             "costeq"
-          ]
+          ],
+          "recording": "mod04lec16.mp4"
         },
         {
           "id": "IF4Q502E4C4",
@@ -182,7 +198,8 @@
           "concepts": [
             "costeq",
             "beta"
-          ]
+          ],
+          "recording": "mod04lec17.mp4"
         },
         {
           "id": "fxZ76AJjyhg",
@@ -191,7 +208,8 @@
           "concepts": [
             "taxshield",
             "wacc"
-          ]
+          ],
+          "recording": "mod04lec18.mp4"
         },
         {
           "id": "sTCUZCtlUlA",
@@ -200,7 +218,8 @@
           "concepts": [
             "costeq",
             "capm"
-          ]
+          ],
+          "recording": "mod04lec19.mp4"
         },
         {
           "id": "TjrI9Gc4YsE",
@@ -209,7 +228,8 @@
           "concepts": [
             "wacc",
             "npv"
-          ]
+          ],
+          "recording": "mod04lec20.mp4"
         }
       ]
     },
@@ -224,7 +244,8 @@
           "concepts": [
             "opLev",
             "finLev"
-          ]
+          ],
+          "recording": "mod05lec21.mp4"
         },
         {
           "id": "vsKmKNtoviw",
@@ -233,7 +254,8 @@
           "concepts": [
             "finLev",
             "opLev"
-          ]
+          ],
+          "recording": "mod05lec22.mp4"
         },
         {
           "id": "EvxU1UCUdCg",
@@ -242,7 +264,8 @@
           "concepts": [
             "tradeoff",
             "taxshield"
-          ]
+          ],
+          "recording": "mod05lec23.mp4"
         },
         {
           "id": "17GdwYf-nS4",
@@ -251,7 +274,8 @@
           "concepts": [
             "peck",
             "tradeoff"
-          ]
+          ],
+          "recording": "mod05lec24.mp4"
         },
         {
           "id": "UCNFra0MuTE",
@@ -260,7 +284,8 @@
           "concepts": [
             "debt",
             "agency"
-          ]
+          ],
+          "recording": "mod05lec25.mp4"
         }
       ]
     },
@@ -275,7 +300,8 @@
           "concepts": [
             "wc",
             "cycle"
-          ]
+          ],
+          "recording": "mod06lec26.mp4"
         },
         {
           "id": "HeBn3aEuZ2I",
@@ -284,7 +310,8 @@
           "concepts": [
             "cycle",
             "receiv"
-          ]
+          ],
+          "recording": "mod06lec27.mp4"
         },
         {
           "id": "2hjlZ7qy37Q",
@@ -293,7 +320,8 @@
           "concepts": [
             "current",
             "quick"
-          ]
+          ],
+          "recording": "mod06lec28.mp4"
         },
         {
           "id": "63tZ7IM-FD0",
@@ -302,7 +330,8 @@
           "concepts": [
             "quick",
             "wc"
-          ]
+          ],
+          "recording": "mod06lec29.mp4"
         },
         {
           "id": "CSzyJ7-iI-M",
@@ -311,7 +340,8 @@
           "concepts": [
             "eoq",
             "reorder"
-          ]
+          ],
+          "recording": "mod06lec30.mp4"
         }
       ]
     },
@@ -326,7 +356,8 @@
           "concepts": [
             "reorder",
             "eoq"
-          ]
+          ],
+          "recording": "mod07lec31.mp4"
         },
         {
           "id": "ObJaabqWR3I",
@@ -335,7 +366,8 @@
           "concepts": [
             "eoq",
             "cycle"
-          ]
+          ],
+          "recording": "mod07lec32.mp4"
         },
         {
           "id": "4IsUciMpCMo",
@@ -344,7 +376,8 @@
           "concepts": [
             "terms",
             "receiv"
-          ]
+          ],
+          "recording": "mod07lec33.mp4"
         },
         {
           "id": "LlUTtBQ576U",
@@ -353,7 +386,8 @@
           "concepts": [
             "bad",
             "receiv"
-          ]
+          ],
+          "recording": "mod07lec34.mp4"
         },
         {
           "id": "q8F04HUtoZ4",
@@ -362,7 +396,8 @@
           "concepts": [
             "bad",
             "terms"
-          ]
+          ],
+          "recording": "mod07lec35.mp4"
         }
       ]
     },
@@ -377,7 +412,8 @@
           "concepts": [
             "payout",
             "retain"
-          ]
+          ],
+          "recording": "mod08lec36.mp4"
         },
         {
           "id": "guz9houDUlQ",
@@ -386,7 +422,8 @@
           "concepts": [
             "retain",
             "residual"
-          ]
+          ],
+          "recording": "mod08lec37.mp4"
         },
         {
           "id": "D8cq9yEZZI0",
@@ -395,7 +432,8 @@
           "concepts": [
             "residual",
             "payout"
-          ]
+          ],
+          "recording": "mod08lec38.mp4"
         },
         {
           "id": "cJ0wda04YbM",
@@ -404,7 +442,8 @@
           "concepts": [
             "ddm",
             "payout"
-          ]
+          ],
+          "recording": "mod08lec39.mp4"
         },
         {
           "id": "zRDiZ7YAfl8",
@@ -413,7 +452,8 @@
           "concepts": [
             "buyback",
             "agency"
-          ]
+          ],
+          "recording": "mod08lec40.mp4"
         }
       ]
     }

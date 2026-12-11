@@ -20,7 +20,8 @@
           "concepts": [
             "intermed",
             "allocation"
-          ]
+          ],
+          "recording": "mod01lec01.mp4"
         },
         {
           "id": "oEfjWGQFvLk",
@@ -29,7 +30,8 @@
           "concepts": [
             "clearing",
             "liquid"
-          ]
+          ],
+          "recording": "mod01lec02.mp4"
         },
         {
           "id": "Yr31G7f0UmA",
@@ -38,7 +40,8 @@
           "concepts": [
             "efficiency",
             "weak"
-          ]
+          ],
+          "recording": "mod01lec03.mp4"
         },
         {
           "id": "oUMMPARe6dU",
@@ -47,7 +50,8 @@
           "concepts": [
             "depth",
             "intermed"
-          ]
+          ],
+          "recording": "mod01lec04.mp4"
         },
         {
           "id": "epg4R7J-3Fg",
@@ -56,7 +60,8 @@
           "concepts": [
             "allocation",
             "depth"
-          ]
+          ],
+          "recording": "mod01lec05.mp4"
         }
       ]
     },
@@ -71,7 +76,8 @@
           "concepts": [
             "system",
             "contagion"
-          ]
+          ],
+          "recording": "mod02lec06.mp4"
         },
         {
           "id": "gXuS9Frn1WM",
@@ -80,7 +86,8 @@
           "concepts": [
             "specific",
             "diversify"
-          ]
+          ],
+          "recording": "mod02lec07.mp4"
         },
         {
           "id": "Kc4kaAKzyr4",
@@ -89,7 +96,8 @@
           "concepts": [
             "hpr",
             "real"
-          ]
+          ],
+          "recording": "mod02lec08.mp4"
         },
         {
           "id": "gns8IAmum0w",
@@ -98,7 +106,8 @@
           "concepts": [
             "fundamental",
             "pe"
-          ]
+          ],
+          "recording": "mod02lec09.mp4"
         },
         {
           "id": "Mw4Jkhd5_so",
@@ -107,7 +116,8 @@
           "concepts": [
             "technical",
             "index"
-          ]
+          ],
+          "recording": "mod02lec10.mp4"
         }
       ]
     },
@@ -122,7 +132,8 @@
           "concepts": [
             "loanable",
             "interest"
-          ]
+          ],
+          "recording": "mod03lec11.mp4"
         },
         {
           "id": "WH9FE8W_XKk",
@@ -131,7 +142,8 @@
           "concepts": [
             "liqpref",
             "interest"
-          ]
+          ],
+          "recording": "mod03lec12.mp4"
         },
         {
           "id": "kSAkTTcUYTI",
@@ -140,7 +152,8 @@
           "concepts": [
             "curve",
             "term"
-          ]
+          ],
+          "recording": "mod03lec13.mp4"
         },
         {
           "id": "Ik6noFdu9dg",
@@ -149,7 +162,8 @@
           "concepts": [
             "forwardrate",
             "curve"
-          ]
+          ],
+          "recording": "mod03lec14.mp4"
         },
         {
           "id": "1iF8Jb9OfQI",
@@ -158,7 +172,8 @@
           "concepts": [
             "segment",
             "term"
-          ]
+          ],
+          "recording": "mod03lec15.mp4"
         }
       ]
     },
@@ -173,7 +188,8 @@
           "concepts": [
             "sebi",
             "rbi"
-          ]
+          ],
+          "recording": "mod04lec16.mp4"
         },
         {
           "id": "GJdj_6B7sBk",
@@ -182,7 +198,8 @@
           "concepts": [
             "rbi",
             "reserve"
-          ]
+          ],
+          "recording": "mod04lec17.mp4"
         },
         {
           "id": "Z9_4KTSl380",
@@ -191,7 +208,8 @@
           "concepts": [
             "omop",
             "policy"
-          ]
+          ],
+          "recording": "mod04lec18.mp4"
         },
         {
           "id": "1wmtrgEJCYg",
@@ -200,7 +218,8 @@
           "concepts": [
             "autonomy",
             "policy"
-          ]
+          ],
+          "recording": "mod04lec19.mp4"
         },
         {
           "id": "Ac9j4NGuf2w",
@@ -209,7 +228,8 @@
           "concepts": [
             "sebi",
             "pension"
-          ]
+          ],
+          "recording": "mod04lec20.mp4"
         }
       ]
     },
@@ -224,7 +244,8 @@
           "concepts": [
             "bank",
             "intermed"
-          ]
+          ],
+          "recording": "mod05lec21.mp4"
         },
         {
           "id": "KEd_JeEH4_4",
@@ -233,7 +254,8 @@
           "concepts": [
             "bs",
             "nim"
-          ]
+          ],
+          "recording": "mod05lec22.mp4"
         },
         {
           "id": "jqCfhCb5fZI",
@@ -242,7 +264,8 @@
           "concepts": [
             "nim",
             "npl"
-          ]
+          ],
+          "recording": "mod05lec23.mp4"
         },
         {
           "id": "tDv4Z7eaXa0",
@@ -251,7 +274,8 @@
           "concepts": [
             "capital",
             "issuerisk"
-          ]
+          ],
+          "recording": "mod05lec24.mp4"
         },
         {
           "id": "aHoIwjCMWgQ",
@@ -260,7 +284,8 @@
           "concepts": [
             "npl",
             "issuerisk"
-          ]
+          ],
+          "recording": "mod05lec25.mp4"
         }
       ]
     },
@@ -275,7 +300,8 @@
           "concepts": [
             "pension",
             "horizon"
-          ]
+          ],
+          "recording": "mod06lec26.mp4"
         },
         {
           "id": "tVm1mnqSQrU",
@@ -284,7 +310,8 @@
           "concepts": [
             "insurance",
             "risk"
-          ]
+          ],
+          "recording": "mod06lec27.mp4"
         },
         {
           "id": "aoGXKUr5RT8",
@@ -293,7 +320,8 @@
           "concepts": [
             "fund",
             "nav"
-          ]
+          ],
+          "recording": "mod06lec28.mp4"
         },
         {
           "id": "Q1TRM1YOdmE",
@@ -302,7 +330,8 @@
           "concepts": [
             "expense",
             "nav"
-          ]
+          ],
+          "recording": "mod06lec29.mp4"
         },
         {
           "id": "9lbB-vCV8lU",
@@ -311,7 +340,8 @@
           "concepts": [
             "nbfc",
             "intermed"
-          ]
+          ],
+          "recording": "mod06lec30.mp4"
         }
       ]
     },
@@ -326,7 +356,8 @@
           "concepts": [
             "nbfc",
             "issuerisk"
-          ]
+          ],
+          "recording": "mod07lec31.mp4"
         },
         {
           "id": "5hWkJAcc6LQ",
@@ -335,7 +366,8 @@
           "concepts": [
             "venture",
             "equity"
-          ]
+          ],
+          "recording": "mod07lec32.mp4"
         },
         {
           "id": "Ht81MWEzu5E",
@@ -344,7 +376,8 @@
           "concepts": [
             "underwrite",
             "primary"
-          ]
+          ],
+          "recording": "mod07lec33.mp4"
         },
         {
           "id": "rJJzC9DTsGY",
@@ -353,7 +386,8 @@
           "concepts": [
             "rating",
             "issuerisk"
-          ]
+          ],
+          "recording": "mod07lec34.mp4"
         },
         {
           "id": "ItEGCYtJyf4",
@@ -362,7 +396,8 @@
           "concepts": [
             "intermed",
             "debt"
-          ]
+          ],
+          "recording": "mod07lec35.mp4"
         }
       ]
     },
@@ -377,7 +412,8 @@
           "concepts": [
             "call",
             "repo"
-          ]
+          ],
+          "recording": "mod08lec36.mp4"
         },
         {
           "id": "--6plJnLuTs",
@@ -386,7 +422,8 @@
           "concepts": [
             "call",
             "liquid"
-          ]
+          ],
+          "recording": "mod08lec37.mp4"
         },
         {
           "id": "6Xw5llFLnH0",
@@ -395,7 +432,8 @@
           "concepts": [
             "bill",
             "ytm"
-          ]
+          ],
+          "recording": "mod08lec38.mp4"
         },
         {
           "id": "txLgd_qUWVk",
@@ -404,7 +442,8 @@
           "concepts": [
             "cp",
             "bill"
-          ]
+          ],
+          "recording": "mod08lec39.mp4"
         },
         {
           "id": "oZga-EwQ0bg",
@@ -413,7 +452,8 @@
           "concepts": [
             "cd",
             "cp"
-          ]
+          ],
+          "recording": "mod08lec40.mp4"
         }
       ]
     },
@@ -428,7 +468,8 @@
           "concepts": [
             "coupon",
             "pv"
-          ]
+          ],
+          "recording": "mod09lec41.mp4"
         },
         {
           "id": "9Whbi40US7I",
@@ -437,7 +478,8 @@
           "concepts": [
             "ytm",
             "coupon"
-          ]
+          ],
+          "recording": "mod09lec42.mp4"
         },
         {
           "id": "A5IR1MXWyGk",
@@ -446,7 +488,8 @@
           "concepts": [
             "duration",
             "moddur"
-          ]
+          ],
+          "recording": "mod09lec43.mp4"
         },
         {
           "id": "aESODj5mvU0",
@@ -455,7 +498,8 @@
           "concepts": [
             "convex",
             "moddur"
-          ]
+          ],
+          "recording": "mod09lec44.mp4"
         },
         {
           "id": "v4IChOw2XB8",
@@ -464,7 +508,8 @@
           "concepts": [
             "bill",
             "primary"
-          ]
+          ],
+          "recording": "mod09lec45.mp4"
         }
       ]
     },
@@ -479,7 +524,8 @@
           "concepts": [
             "equity",
             "primary"
-          ]
+          ],
+          "recording": "mod10lec46.mp4"
         },
         {
           "id": "Y--ncHK8cP8",
@@ -488,7 +534,8 @@
           "concepts": [
             "secondary",
             "primary"
-          ]
+          ],
+          "recording": "mod10lec47.mp4"
         },
         {
           "id": "HeX_dlmN1Bo",
@@ -497,7 +544,8 @@
           "concepts": [
             "index",
             "spread"
-          ]
+          ],
+          "recording": "mod10lec48.mp4"
         },
         {
           "id": "gYh1ZxVN-iE",
@@ -506,7 +554,8 @@
           "concepts": [
             "limit",
             "liquid"
-          ]
+          ],
+          "recording": "mod10lec49.mp4"
         },
         {
           "id": "7ZLcUgmqoRw",
@@ -515,7 +564,8 @@
           "concepts": [
             "spread",
             "secondary"
-          ]
+          ],
+          "recording": "mod10lec50.mp4"
         }
       ]
     },
@@ -530,7 +580,8 @@
           "concepts": [
             "forward",
             "futures"
-          ]
+          ],
+          "recording": "mod11lec51.mp4"
         },
         {
           "id": "AVt_IDlvApI",
@@ -539,7 +590,8 @@
           "concepts": [
             "futures",
             "hedge"
-          ]
+          ],
+          "recording": "mod11lec52.mp4"
         },
         {
           "id": "eeZC9CioMJI",
@@ -548,7 +600,8 @@
           "concepts": [
             "put",
             "callopt"
-          ]
+          ],
+          "recording": "mod11lec53.mp4"
         },
         {
           "id": "hKKAerhl2ms",
@@ -557,7 +610,8 @@
           "concepts": [
             "swap",
             "forward"
-          ]
+          ],
+          "recording": "mod11lec54.mp4"
         },
         {
           "id": "hxR_tXIgmm8",
@@ -566,7 +620,8 @@
           "concepts": [
             "hedge",
             "put"
-          ]
+          ],
+          "recording": "mod11lec55.mp4"
         }
       ]
     },
@@ -581,7 +636,8 @@
           "concepts": [
             "fx",
             "fxrisk"
-          ]
+          ],
+          "recording": "mod12lec56.mp4"
         },
         {
           "id": "g-1GhlxgJCU",
@@ -590,7 +646,8 @@
           "concepts": [
             "fxf",
             "fx"
-          ]
+          ],
+          "recording": "mod12lec57.mp4"
         },
         {
           "id": "Czymq3b_skU",
@@ -599,7 +656,8 @@
           "concepts": [
             "fxrisk",
             "hedge"
-          ]
+          ],
+          "recording": "mod12lec58.mp4"
         },
         {
           "id": "vgGJ7IfeIPk",
@@ -608,7 +666,8 @@
           "concepts": [
             "ppp",
             "fx"
-          ]
+          ],
+          "recording": "mod12lec59.mp4"
         },
         {
           "id": "9Vl98TXwCgs",
@@ -617,33 +676,14 @@
           "concepts": [
             "irp",
             "fxf"
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Live Session",
-      "topic": "Recorded course discussions",
-      "lectures": [
-        {
-          "id": "oSb1UjgwRgQ",
-          "title": "Live Session 30-03-2021",
-          "duration": 2850,
-          "concepts": [
-            "intermed",
-            "liquid"
-          ]
-        },
-        {
-          "id": "xD2LEkJMMfg",
-          "title": "Live Session 11-03-2020",
-          "duration": 3048,
-          "concepts": [
-            "system",
-            "diversify"
-          ]
+          ],
+          "recording": "mod12lec60.mp4"
         }
       ]
     }
+  ],
+  "archivedSessions": [
+    "Live Session 30-03-2021",
+    "Live Session 11-03-2020"
   ]
 }

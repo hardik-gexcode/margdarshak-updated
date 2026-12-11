@@ -4,6 +4,10 @@ const QRCode = require('qrcode');
 const catalog = require('./catalog');
 const legacy = require('./legacy-catalog');
 
+const nativeByLecture = new Map(catalog.flatMap(c => c.lectures.map(l => [l.id, l.mediaUrl])));
+const publicId = id => id.replace(/^nptel-(?=\d{9}$)/, '');
+const matchesId = (course, id) => course.id === id || publicId(course.id) === id;
+
 function mergeRange(ranges, start, end) {
   const merged = [];
   for (const [a, b] of [...ranges, [start, end]].sort((left, right) => left[0] - right[0])) {
@@ -19,7 +23,7 @@ function describe(course, state, certificateId, detail = false) {
   let watched = 0, total = 0, correct = 0, questions = 0, submitted = 0, ended = 0;
   const lessons = lectures.map(lecture => {
     const progress = state?.[lecture.id] || {};
-    const seconds = (progress.ranges || []).reduce((sum, [a, b]) => sum + b - a, 0);
+    const seconds = (progress.ranges || []).reduce((sum, [a, b]) => sum + Math.max(0, Math.min(b, lecture.duration) - a), 0);
     watched += seconds;
     total += lecture.duration;
     questions += lecture.questions.length;
@@ -28,14 +32,17 @@ function describe(course, state, certificateId, detail = false) {
     if (progress.ended) ended++;
     const lesson = {
       id: lecture.id, title: lecture.title, duration: lecture.duration, section: lecture.section ?? 0,
-      watched: Math.floor(seconds), resume: progress.resume || 0, ended: !!progress.ended,
+      watched: Math.floor(seconds), resume: Math.min(progress.resume || 0, lecture.duration), ended: !!progress.ended,
       best: progress.best ?? null, questionCount: lecture.questions.length,
     };
+    if (detail && lecture.recordingCredit) lesson.recordingCredit = lecture.recordingCredit;
+    if (detail && state != null && lecture.clipEnd) lesson.clipEnd = true;
+    if (detail && state != null) lesson.mediaUrl = lecture.mediaUrl || nativeByLecture.get(lecture.id) || null;
     if (detail && progress.ended) lesson.questions = lecture.questions.map(({ prompt, options }) => ({ prompt, options }));
     return lesson;
   });
   return {
-    ...info, previewVideo: lectures[0].id, count: lectures.length, enrolled: state != null, certificateId: certificateId || null,
+    ...info, id: publicId(course.id), count: lectures.length, enrolled: state != null, certificateId: certificateId || null,
     watched: Math.round(watched * 1000) / 1000, total, correct, questions, submitted, ended,
     ...(detail && { lectures: lessons, syllabus: syllabus || [{ name: course.unit, topic: course.description }] }),
   };
@@ -46,7 +53,7 @@ function courseRoutes(db, auth, now = Date.now, published = catalog) {
   // Guests can always inspect the published syllabus, including when learner storage is offline.
   router.get('/catalog', (req, res) => res.json(published.map(c => describe(c, null, null))));
   router.get('/catalog/:id', (req, res) => {
-    const course = published.find(c => c.id === req.params.id);
+    const course = published.find(c => matchesId(c, req.params.id));
     if (!course) return res.status(404).json({ error: 'Course not found.' });
     res.json(describe(course, null, null, true));
   });
@@ -110,7 +117,7 @@ function courseRoutes(db, auth, now = Date.now, published = catalog) {
     res.json([...published, ...earlier].map(c => view(req.user, c, false)));
   });
   router.param('course', (req, res, next, id) => {
-    req.course = published.find(course => course.id === id);
+    req.course = published.find(course => matchesId(course, id));
     if (!req.course && enrollment.get(req.user.id, id)) req.course = legacy.find(course => course.id === id);
     if (!req.course) return res.status(404).json({ error: 'Course not found.' });
     next();

@@ -20,7 +20,8 @@
           "concepts": [
             "script",
             "frame"
-          ]
+          ],
+          "recording": "mod01lec01.mp4"
         },
         {
           "id": "cj-tmt_U6j8",
@@ -29,7 +30,8 @@
           "concepts": [
             "console",
             "dtype"
-          ]
+          ],
+          "recording": "mod01lec02.mp4"
         },
         {
           "id": "MuYlV9C1BHg",
@@ -38,7 +40,8 @@
           "concepts": [
             "spyder",
             "console"
-          ]
+          ],
+          "recording": "mod01lec03.mp4"
         },
         {
           "id": "LtvkYFRGqME",
@@ -47,16 +50,18 @@
           "concepts": [
             "cwd",
             "script"
-          ]
+          ],
+          "recording": "mod01lec04.mp4"
         },
         {
           "id": "9uh9LU5ZZbs",
           "title": "Variables and Datatypes",
-          "duration": 693,
+          "duration": 744,
           "concepts": [
             "name",
             "dtype"
-          ]
+          ],
+          "recording": "mod01lec05.mp4"
         },
         {
           "id": "N8RADjBmIws",
@@ -65,7 +70,8 @@
           "concepts": [
             "mod",
             "dtype"
-          ]
+          ],
+          "recording": "mod01lec06.mp4"
         }
       ]
     },
@@ -80,7 +86,8 @@
           "concepts": [
             "notebook",
             "kernel"
-          ]
+          ],
+          "recording": "mod02lec07.mp4"
         },
         {
           "id": "yLf-soNRNII",
@@ -89,7 +96,8 @@
           "concepts": [
             "list",
             "slice"
-          ]
+          ],
+          "recording": "mod02lec08.mp4"
         },
         {
           "id": "ApMSoHn1cM4",
@@ -98,7 +106,8 @@
           "concepts": [
             "tuple",
             "list"
-          ]
+          ],
+          "recording": "mod02lec09.mp4"
         },
         {
           "id": "eaXiOpnRYDE",
@@ -107,7 +116,8 @@
           "concepts": [
             "dict",
             "slice"
-          ]
+          ],
+          "recording": "mod02lec10.mp4"
         },
         {
           "id": "RziNWUlBPPM",
@@ -116,7 +126,8 @@
           "concepts": [
             "list",
             "dict"
-          ]
+          ],
+          "recording": "mod02lec11.mp4"
         },
         {
           "id": "rjY59WLMK2o",
@@ -125,7 +136,8 @@
           "concepts": [
             "array",
             "broadcast"
-          ]
+          ],
+          "recording": "mod02lec12.mp4"
         }
       ]
     },
@@ -140,7 +152,8 @@
           "concepts": [
             "csv",
             "cwd"
-          ]
+          ],
+          "recording": "mod03lec13.mp4"
         },
         {
           "id": "6DTFIKF8QIg",
@@ -149,7 +162,8 @@
           "concepts": [
             "frame",
             "series"
-          ]
+          ],
+          "recording": "mod03lec14.mp4"
         },
         {
           "id": "9RfDQgae_cs",
@@ -158,7 +172,8 @@
           "concepts": [
             "loc",
             "iloc"
-          ]
+          ],
+          "recording": "mod03lec15.mp4"
         },
         {
           "id": "Oku_RUmWGj4",
@@ -167,7 +182,8 @@
           "concepts": [
             "group",
             "frame"
-          ]
+          ],
+          "recording": "mod03lec16.mp4"
         },
         {
           "id": "1AErcVrLpyQ",
@@ -176,7 +192,8 @@
           "concepts": [
             "func",
             "if"
-          ]
+          ],
+          "recording": "mod03lec17.mp4"
         },
         {
           "id": "q4pyaVZjqk0",
@@ -185,7 +202,8 @@
           "concepts": [
             "median",
             "iqr"
-          ]
+          ],
+          "recording": "mod03lec18.mp4"
         },
         {
           "id": "eFByJkA3ti4",
@@ -194,7 +212,8 @@
           "concepts": [
             "hist",
             "scatter"
-          ]
+          ],
+          "recording": "mod03lec19.mp4"
         },
         {
           "id": "JhK2qVi5dC4",
@@ -203,7 +222,8 @@
           "concepts": [
             "box",
             "hist"
-          ]
+          ],
+          "recording": "mod03lec20.mp4"
         },
         {
           "id": "wHuIuO__7wk",
@@ -212,7 +232,8 @@
           "concepts": [
             "impute",
             "missing"
-          ]
+          ],
+          "recording": "mod03lec21.mp4"
         }
       ]
     },
@@ -227,7 +248,8 @@
           "concepts": [
             "class",
             "reg"
-          ]
+          ],
+          "recording": "mod04lec22.mp4"
         },
         {
           "id": "V3iMVyNSK7c",
@@ -236,7 +258,8 @@
           "concepts": [
             "train",
             "class"
-          ]
+          ],
+          "recording": "mod04lec23.mp4"
         },
         {
           "id": "DoZ5OMhVVE0",
@@ -245,7 +268,8 @@
           "concepts": [
             "conf",
             "recall"
-          ]
+          ],
+          "recording": "mod04lec24.mp4"
         },
         {
           "id": "_S16sSmjV6w",
@@ -254,7 +278,8 @@
           "concepts": [
             "reg",
             "slope"
-          ]
+          ],
+          "recording": "mod04lec25.mp4"
         },
         {
           "id": "g4NKNvUUPiE",
@@ -263,7 +288,8 @@
           "concepts": [
             "resid",
             "reg"
-          ]
+          ],
+          "recording": "mod04lec26.mp4"
         },
         {
           "id": "cUy_MmCcQr8",
@@ -272,7 +298,8 @@
           "concepts": [
             "mse",
             "reg"
-          ]
+          ],
+          "recording": "mod04lec27.mp4"
         },
         {
           "id": "Bsm2zKgAZvI",
@@ -281,16 +308,18 @@
           "concepts": [
             "train",
             "held"
-          ]
+          ],
+          "recording": "mod04lec28.mp4"
         },
         {
           "id": "_KNDrnLILFI",
           "title": "Module : Predictive Modelling",
-          "duration": 1423,
+          "duration": 1425,
           "concepts": [
             "train",
             "held"
-          ]
+          ],
+          "recording": "106106179/mod06lec31.mp4"
         },
         {
           "id": "sg_qvRl9gAI",
@@ -299,7 +328,8 @@
           "concepts": [
             "slope",
             "reg"
-          ]
+          ],
+          "recording": "106106179/mod06lec32.mp4"
         },
         {
           "id": "KvhEifwVxrE",
@@ -308,7 +338,8 @@
           "concepts": [
             "mse",
             "resid"
-          ]
+          ],
+          "recording": "106106179/mod06lec33.mp4"
         },
         {
           "id": "5fJjWU7ovac",
@@ -317,7 +348,8 @@
           "concepts": [
             "resid",
             "scatter"
-          ]
+          ],
+          "recording": "106106179/mod06lec34.mp4"
         },
         {
           "id": "jtZfCpo0858",
@@ -326,7 +358,8 @@
           "concepts": [
             "cv",
             "held"
-          ]
+          ],
+          "recording": "106106179/mod07lec39.mp4"
         },
         {
           "id": "32M5v9jJtJ0",
@@ -335,7 +368,8 @@
           "concepts": [
             "class",
             "conf"
-          ]
+          ],
+          "recording": "106106179/mod07lec41.mp4"
         },
         {
           "id": "H4986KDZkeI",
@@ -344,7 +378,8 @@
           "concepts": [
             "logit",
             "class"
-          ]
+          ],
+          "recording": "106106179/mod07lec42.mp4"
         },
         {
           "id": "2ATqoglcHus",
@@ -353,7 +388,8 @@
           "concepts": [
             "knn",
             "scale"
-          ]
+          ],
+          "recording": "106106179/mod08lec46.mp4"
         },
         {
           "id": "ZTP6b3LaVGg",
@@ -362,7 +398,8 @@
           "concepts": [
             "km",
             "scale"
-          ]
+          ],
+          "recording": "106106179/mod08lec48.mp4"
         },
         {
           "id": "lIHDgiluhQ8",
@@ -371,16 +408,23 @@
           "concepts": [
             "logit",
             "precision"
-          ]
+          ],
+          "recording": "106106179/mod07lec43.mp4"
         },
         {
           "id": "UE4UQjn6SOM",
           "title": "Decision Trees",
-          "duration": 2850,
+          "duration": 1917,
           "concepts": [
             "tree",
             "class"
-          ]
+          ],
+          "recordingCredit": {
+            "title": "Lecture 8 : Decision Tree - I",
+            "by": "Prof. Pabitra Mitra · IIT Kharagpur",
+            "source": "https://nptel.ac.in/courses/106105174/lesson/32723"
+          },
+          "recording": "106105174/mod02lec08.mp4"
         },
         {
           "id": "I6AVFwkAMJc",
@@ -389,7 +433,8 @@
           "concepts": [
             "multi",
             "slope"
-          ]
+          ],
+          "recording": "106106179/mod06lec38.mp4"
         }
       ]
     }

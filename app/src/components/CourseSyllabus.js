@@ -48,9 +48,9 @@ export default function CourseSyllabus({ course, active, select }) {
   }));
   return <section className="cp-outline">
     <div className="cp-outline-head"><h2>Full syllabus and lectures</h2>
-      {course.weeks && <div className="cp-mode"><button type="button" aria-pressed={!six} onClick={() => setPace('official')}>NPTEL syllabus</button>
+      {course.weeks && <div className="cp-mode"><button type="button" aria-pressed={!six} onClick={() => setPace('official')}>Original syllabus</button>
         <button type="button" aria-pressed={six} onClick={() => setPace('6')}>6-week study plan</button></div>}
-      {six && <p>Margdarshak groups the complete {course.weeks}-week NPTEL syllabus into six study weeks in the original lecture order.</p>}
+      {six && <p>Margdarshak groups the complete {course.weeks}-week syllabus into six study weeks in the original lecture order.</p>}
       <button type="button" className="cp-text-btn" onClick={() => setExpand(v => !v)}>{expand ? 'Collapse sections' : 'Expand all sections'}</button>
     </div>
     <div key={pace + '-' + expand}>{groups.map((g, i) => {
@@ -63,9 +63,12 @@ export default function CourseSyllabus({ course, active, select }) {
           <button type="button" disabled={!course.enrolled} className={course.enrolled && active === l.id ? 'selected' : ''}
             aria-current={course.enrolled && active === l.id ? 'step' : undefined} onClick={() => select(l)}>
             {l.best !== null ? <CheckCircle2 size={18}/> : <PlayCircle size={18}/>}
-            <span><strong>{l.title}</strong><small>Video {l.number} · {videoTime(l.duration)} · {l.best === null ? l.questionCount + ' questions' : l.best + '/' + l.questionCount + ' correct'}</small></span>
+            <span><strong>{l.title}</strong>{l.recordingCredit && <small>Companion lecture · {l.recordingCredit.title} · {l.recordingCredit.by}</small>}<small>Video {l.number} · {videoTime(l.duration)} · {l.best === null ? l.questionCount + ' questions' : l.best + '/' + l.questionCount + ' correct'}</small></span>
           </button></li>)}</ol>
       </details>;
     })}</div>
+    {course.archivedSessions?.length > 0 && <details className="cp-unit cp-archive"><summary><strong>Archived live discussions</strong></summary>
+      <p className="cp-week-topic">These past Q&amp;A sessions have no in-app recording and are outside the certificate requirements.</p>
+      <ul>{course.archivedSessions.map(name => <li key={name}>{name}</li>)}</ul></details>}
   </section>;
 }

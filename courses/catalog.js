@@ -43,6 +43,12 @@ function makeCheckpoint(lecture, terms, vocabulary) {
     return { prompt, options, answer };
   });
 }
+// The archive uses the subject and institute prefixes as directory names.
+function mediaUrl(source, recording) {
+  const [code, file] = recording.includes('/') ? recording.split('/') : [source.split('/').pop(), recording];
+  return 'https://media.dev.nptel.ac.in/content/mp4/' + code.slice(0, 3) + '/' + code.slice(3, 6) + '/' + code + '/MP4/' + file;
+}
+
 module.exports = sources.map(({ bank, units, ...course }) => {
   const vocabulary = [...new Set(units.flatMap(unit => unit.lectures.flatMap(lecture => lecture.concepts)))];
   return {
@@ -50,6 +56,9 @@ module.exports = sources.map(({ bank, units, ...course }) => {
     syllabus: units.map(({ name, topic }) => ({ name, topic })),
     lectures: units.flatMap((unit, section) => unit.lectures.map(lecture => ({
       id: lecture.id, title: lecture.title, duration: lecture.duration, section,
+      mediaUrl: mediaUrl(course.source, lecture.recording),
+      ...(lecture.clipEnd && { clipEnd: true }),
+      ...(lecture.recordingCredit && { recordingCredit: lecture.recordingCredit }),
       questions: makeCheckpoint(lecture, banks[bank], vocabulary),
     }))),
   };

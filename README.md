@@ -30,21 +30,23 @@ That's it. Landing page + React app + API all on **one port (3001)**.
 
 Open **Explore Courses** from the home screen or learner dashboard. Anyone can browse the catalog, weekly syllabus, complete video list, and measured runtimes. Learners sign in when they choose to enroll and return to the selected course.
 
-| Full NPTEL course | NPTEL weeks | Videos | Video time |
+| Margdarshak course | Syllabus weeks | Lectures | Video time |
 | --- | ---: | ---: | ---: |
-| [Problem Solving through Programming in C](https://nptel.ac.in/courses/106105171) | 12 | 61 | 30h 39m |
+| [Problem Solving through Programming in C](https://nptel.ac.in/courses/106105171) | 12 | 61 | 30h 51m |
 | [Data Base Management System](https://nptel.ac.in/courses/106105175) | 8 | 40 | 21h 31m |
 | [Programming In Java](https://nptel.ac.in/courses/106105191) | 12 | 60 | 32h 27m |
 | [Programming, Data Structures And Algorithms Using Python](https://nptel.ac.in/courses/106106145) | 8 | 45 | 13h 26m |
-| [Python for Data Science](https://nptel.ac.in/courses/106106212) | 4 | 40 | 16h 12m |
-| [Financial Institutions and Markets](https://nptel.ac.in/courses/110105121) | 12 | 62 | 32h 58m |
+| [Python for Data Science](https://nptel.ac.in/courses/106106212) | 4 | 40 | 15h 58m |
+| [Financial Institutions and Markets](https://nptel.ac.in/courses/110105121) | 12 | 60 | 31h 19m |
 | [Corporate Finance](https://nptel.ac.in/courses/110105156) | 8 | 40 | 22h 31m |
 | [Investment Management](https://nptel.ac.in/courses/110105166) | 8 | 40 | 20h 18m |
 | [Probability and Stochastics for finance](https://nptel.ac.in/courses/111104089) | 4 | 20 | 11h 26m |
 
-The optional six-week Margdarshak schedule covers every lecture in order and balances weeks by video runtime. The official NPTEL schedule remains available for comparison. Earlier short-course enrollments and certificates retain their original requirements.
+The optional six-week Margdarshak schedule covers every lecture in order and balances weeks by video runtime. Learners can also follow the original syllabus.
 
-Each course uses the official videos listed in its NPTEL syllabus. Each lecture ends with two original Margdarshak questions. Learners can retry checkpoints. Their best complete attempt per lecture counts toward the overall score.
+The in-app HTML video player streams publisher-hosted MP4 recordings. The library contains 406 playable lectures. The C binary-search continuation and Python decision-trees topics use individually credited companion recordings. Two past finance discussions are listed in the archive and carry no required watch time or checkpoint. Recording credits and source links are available on each course page.
+
+Each lecture ends with two original Margdarshak questions. Learners can retry checkpoints. Their best complete attempt per lecture counts toward the overall score.
 
 The server issues one **Margdarshak certificate of completion** after all lectures end, every checkpoint is submitted, the overall score reaches 80%, and unique watched video time reaches 80% of the total runtime. Playback samples are bounded by elapsed time and overlapping segments count once. Enrollment, progress, and issued records persist in the application's SQLite database.
 
