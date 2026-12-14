@@ -1,37 +1,117 @@
-import{useState,useRef,useEffect}from'react';import{useAuth}from'../context/AuthContext';import AppShell from'../components/AppShell';import toast from'react-hot-toast';import{Send,MessageSquare,AlertCircle}from'lucide-react';
-const STARTERS=['What skills get me ₹10 LPA fastest?','How do I switch from non-tech to tech?','Best free certifications for Indian jobs?','How to negotiate salary at a startup?','How to build a portfolio with no experience?','MBA or AI upskilling — which is better?'];
-function parseBold(text){return text.split(/(\*\*[^*]+\*\*)/g).map((p,i)=>p.startsWith('**')&&p.endsWith('**')?<strong key={i} style={{fontWeight:900}}>{p.slice(2,-2)}</strong>:p);}
-function Bubble({msg}){const u=msg.role==='user';const lines=msg.content.split('\n');return<div style={{display:'flex',flexDirection:u?'row-reverse':'row',alignItems:'flex-end',gap:9,marginBottom:16}}>{!u&&<div style={{width:30,height:30,borderRadius:'50%',background:'linear-gradient(135deg,var(--teal),var(--orange))',display:'flex',alignItems:'center',justifyContent:'center',fontWeight:900,fontSize:12,color:'white',flexShrink:0}}>M</div>}<div className={'bubble '+(u?'user':'ai')} style={{lineHeight:1.65}}>{lines.map((line,i)=><span key={i}>{parseBold(line)}{i<lines.length-1&&<br/>}</span>)}</div></div>;}
-export default function Chat(){
-  const{user,api,updateUser}=useAuth();
-  const[msgs,setMsgs]=useState([{role:'assistant',content:'Hey '+(user?.name?.split(' ')[0]||'there')+'! 👋 I\'m your MARGDARSHAK AI Mentor.\n\nAsk me anything — which skills to build, how to crack interviews, salary negotiation, career switches. I give honest, India-specific advice.\n\nWhat\'s on your mind?'}]);
-  const[input,setInput]=useState('');const[loading,setLoading]=useState(false);const[proto,setProto]=useState(false);const endRef=useRef(null);
-  useEffect(()=>{endRef.current?.scrollIntoView({behavior:'smooth'});},[msgs]);
-  const send=async(text)=>{
-    const msg=text||input.trim();if(!msg||loading)return;setInput('');
-    setMsgs(prev=>[...prev,{role:'user',content:msg}]);setLoading(true);
-    try{
-      const history=msgs.map(m=>({role:m.role==='assistant'?'assistant':'user',content:m.content}));
-      const data=await api('/chat',{method:'POST',body:{message:msg,history}});
-      setMsgs(prev=>[...prev,{role:'assistant',content:data.reply}]);setProto(!!data.prototypeMode);updateUser({...user,xp:data.xp});
-    }catch(err){toast.error('Could not reach AI mentor. Check server is running.');setMsgs(prev=>prev.slice(0,-1));}
-    finally{setLoading(false);}
-  };
-  return<AppShell><div style={{maxWidth:740,display:'flex',flexDirection:'column',height:'calc(100vh - 130px)'}}>
-    <div className="fu" style={{marginBottom:16,flexShrink:0}}><div className="eye"><MessageSquare size={11}/>AI Mentor · +5 XP per message</div><h2 style={{fontSize:22,fontWeight:900,letterSpacing:'-.03em',marginBottom:2}}>Your 24/7 career advisor.</h2><p style={{color:'var(--muted)',fontSize:13}}>India-specific, always honest, always available.</p></div>
-    {proto&&<div style={{display:'flex',alignItems:'center',gap:8,padding:'8px 12px',background:'rgba(245,200,66,0.1)',borderRadius:10,border:'1px solid rgba(245,200,66,0.25)',fontSize:12,color:'#7A6000',marginBottom:12,flexShrink:0}}><AlertCircle size={13}/>Smart responses active · <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noreferrer" style={{fontWeight:800,color:'var(--orange)',textDecoration:'underline'}}>Add Gemini key</a> for live AI</div>}
-    {msgs.length<=1&&<div className="fu1" style={{display:'flex',gap:7,flexWrap:'wrap',marginBottom:16,flexShrink:0}}>{STARTERS.map(s=><button key={s} onClick={()=>send(s)} className="chip" style={{cursor:'pointer',transition:'all .18s',padding:'6px 14px',fontSize:12}} onMouseEnter={e=>{e.currentTarget.style.borderColor='var(--teal)';e.currentTarget.style.color='var(--teal)';e.currentTarget.style.background='rgba(43,158,150,0.08)'}} onMouseLeave={e=>{e.currentTarget.style.borderColor='';e.currentTarget.style.color='';e.currentTarget.style.background=''}}>{s}</button>)}</div>}
-    <div style={{flex:1,overflowY:'auto',padding:'4px 0',marginBottom:14}}>
-      {msgs.map((m,i)=><Bubble key={i} msg={m}/>)}
-      {loading&&<div style={{display:'flex',alignItems:'flex-end',gap:9,marginBottom:14}}><div style={{width:30,height:30,borderRadius:'50%',background:'linear-gradient(135deg,var(--teal),var(--orange))',display:'flex',alignItems:'center',justifyContent:'center',fontWeight:900,fontSize:12,color:'white',flexShrink:0}}>M</div><div className="bubble ai" style={{display:'flex',alignItems:'center',gap:6,padding:'14px 18px'}}>{[0,1,2].map(i=><div key={i} style={{width:6,height:6,borderRadius:'50%',background:'var(--teal)',animation:'pulse 1.2s ease-in-out infinite',animationDelay:i*.2+'s'}}/>)}<span style={{fontSize:12,color:'var(--muted)',marginLeft:4}}>Thinking...</span></div></div>}
-      <div ref={endRef}/>
+import {createContext, useCallback, useContext, useEffect, useRef, useState} from 'react';
+import {Link, useLocation} from 'react-router-dom';
+import {ArrowRight, ArrowUp, BookOpen, BarChart3, CreditCard, GraduationCap, Maximize2, MessageCircle, Minimize2, Sparkles, X} from 'lucide-react';
+import {useAuth} from '../context/AuthContext';
+import AppShell from '../components/AppShell';
+import './chat.css';
+
+const Conversation = createContext(null);
+const starters = [
+  ['Recommend a course for me', BookOpen], ['My progress', BarChart3],
+  ['Course fees', CreditCard], ['How do I get a certificate?', GraduationCap],
+];
+
+export function ChatProvider({children}) {
+  const {user} = useAuth();
+  return <Session key={user?.id || 'guest'}>{children}</Session>;
+}
+
+function Session({children}) {
+  const {api,user,token,updateUser} = useAuth();
+  const {pathname,state} = useLocation();
+  const [messages,setMessages] = useState([]);
+  const [draft,setDraft] = useState('');
+  const [busy,setBusy] = useState(false);
+  const [open,setOpen] = useState(false);
+  const button = useRef(null);
+  const courseId = pathname.match(/^\/courses\/(\d+)$/)?.[1];
+  const show = user && /^\/(dashboard|courses|analyze|roadmap|market|profile|badges)(\/|$)/.test(pathname);
+
+  useEffect(()=>{
+    setOpen(!!state?.showHelp);
+    if (pathname==='/chat' && state?.question) setDraft(state.question.slice(0,320));
+  },[pathname,state]);
+
+  const close=useCallback(()=>{
+    setOpen(false);
+    button.current?.focus();
+  },[]);
+  async function ask(text) {
+    const message = text.trim();
+    if (busy || !message) return;
+    setDraft('');
+    setBusy(true);
+    setMessages(prev=>[...prev.slice(-38),{question:message}]);
+    try {
+      const data = await api('/chat',{method:'POST',body:{message,courseId}});
+      setMessages(prev=>[...prev,data]);
+      if (localStorage.getItem('mg_tok')===token && !user.badges?.includes('first_chat')) {
+        const latest=JSON.parse(localStorage.getItem('mg_usr') || 'null');
+        if (latest?.id===user.id && data.xp>=latest.xp) updateUser({...latest,xp:data.xp,badges:data.badges});
+      }
+    } catch (e) {
+      setMessages(prev=>[...prev,{reply:e.message || 'Could not reach Margdarshak. Please try again.',suggestions:[message]}]);
+    } finally {setBusy(false);}
+  }
+  return <Conversation.Provider value={{ask,busy,draft,setDraft,messages,courseId,close}}>
+    {children}
+    {show && <div className="mg-widget">
+      {open && <Panel compact/>}
+      <button className="mg-launch" aria-label="Margdarshak AI" ref={button} aria-expanded={open}
+        aria-controls={open?'mg-assistant':undefined} onClick={()=>open ? close():setOpen(true)}>
+        {open?<X size={20}/>:<MessageCircle size={20}/>}<span>Margdarshak AI</span>
+      </button>
+    </div>}
+  </Conversation.Provider>;
+}
+
+function Panel({compact=false}) {
+  const {ask,busy,draft,setDraft,messages,courseId,close}=useContext(Conversation);
+  const field=useRef(null),log=useRef(null);
+  const prompts=courseId ? [['What is this course about?',BookOpen],...starters.slice(1)] : starters;
+  const last=messages[messages.length-1];
+  useEffect(()=>{
+    log.current.scrollTop=log.current.scrollHeight;
+  },[messages,busy]);
+  useEffect(()=>{
+    if (compact || window.innerWidth>680) field.current?.focus({preventScroll:true});
+    if (!compact) return;
+    const escape=e=>{if(e.key==='Escape') close();};
+    window.addEventListener('keydown',escape);
+    return ()=>window.removeEventListener('keydown',escape);
+  },[compact,close]);
+
+  return <section className={'mg-chat'+(compact?' compact':'')} id="mg-assistant"
+    aria-label="Margdarshak AI assistant" role={compact?'dialog':'region'}>
+    <header>
+      <span className="mg-mark"><Sparkles size={20}/></span>
+      <div><h1>Margdarshak AI</h1><p>Course and account help</p></div>
+      {compact ? <>
+        <Link to="/chat" aria-label="Open full chat"><Maximize2 size={17}/></Link>
+        <button onClick={close} aria-label="Close chat"><X size={20}/></button>
+      </> : <Link to="/dashboard" state={{showHelp:true}} aria-label="Minimize chat" title="Minimize chat"><Minimize2 size={18}/></Link>}
+    </header>
+    <div ref={log} className="mg-scroll" role="log" aria-label="Conversation" aria-live="polite">
+      {!messages.length && <div className="mg-welcome">
+        <h2>What can I help you with?</h2>
+        <p>Ask about a course, your progress, the all-course pass or a learning plan.</p>
+        <div>{prompts.map(([text,Icon])=><button key={text} onClick={()=>ask(text)}><Icon size={18}/>{text}<ArrowRight size={15}/></button>)}</div>
+      </div>}
+      {messages.map((m,i)=><div key={i} className={m.question?'mg-question':'mg-answer'}>
+        {m.question || m.reply}
+        {m.links?.map(a=><Link key={a.to} to={a.to} onClick={close}>{a.label}<ArrowRight size={14}/></Link>)}
+      </div>)}
+      {busy && <div role="status" className="mg-thinking">Checking…</div>}
+      {!busy && last?.suggestions && <div className="mg-follow">{last.suggestions.map(q=><button key={q} onClick={()=>ask(q)}>{q}</button>)}</div>}
     </div>
-    <div className="fu" style={{flexShrink:0}}>
-      <div style={{display:'flex',gap:10,background:'var(--white)',border:'1.5px solid var(--border)',borderRadius:16,padding:'8px 8px 8px 16px',boxShadow:'0 4px 16px rgba(0,0,0,0.06)',transition:'border-color .2s'}} onFocusCapture={e=>e.currentTarget.style.borderColor='var(--teal)'} onBlurCapture={e=>e.currentTarget.style.borderColor='var(--border)'}>
-        <input value={input} onChange={e=>setInput(e.target.value)} onKeyDown={e=>e.key==='Enter'&&!e.shiftKey&&(e.preventDefault(),send())} placeholder="Ask anything about your career..." style={{flex:1,background:'none',border:'none',outline:'none',color:'var(--ink)',fontFamily:'Cabinet Grotesk,system-ui',fontSize:14,fontWeight:500}}/>
-        <button onClick={()=>send()} disabled={!input.trim()||loading} style={{width:40,height:40,borderRadius:12,background:input.trim()?'var(--orange)':'var(--cream2)',border:'none',cursor:input.trim()?'pointer':'default',display:'flex',alignItems:'center',justifyContent:'center',transition:'all .2s',flexShrink:0}}><Send size={16} color={input.trim()?'white':'var(--muted2)'}/></button>
-      </div>
-      <div style={{fontSize:11,color:'var(--muted2)',marginTop:7,textAlign:'center'}}>Press Enter to send · +5 XP per conversation</div>
-    </div>
-  </div></AppShell>;
+    <form onSubmit={e=>{e.preventDefault();ask(draft);}}>
+      <input aria-label="Question for your mentor" value={draft} onChange={e=>setDraft(e.target.value)} maxLength={320}
+        placeholder="Ask about Margdarshak…" autoComplete="off" ref={field}/>
+      <button disabled={busy || !draft.trim()} type="submit" aria-label="Send question"><ArrowUp size={21}/></button>
+    </form>
+  </section>;
+}
+
+export default function Chat() {
+  return <AppShell><Panel/></AppShell>;
 }

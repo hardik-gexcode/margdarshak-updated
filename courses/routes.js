@@ -63,6 +63,7 @@ function courseRoutes(db, auth, now = Date.now, published = catalog, billing = r
     if (!db) return res.status(503).json({ error: 'Course storage is unavailable. Please try again once SQLite is online.' });
     next();
   });
+  router.forLearner = () => published.map(c => describe(c,null,null));
   if (!db) return router;
 
   db.exec(`
@@ -117,6 +118,7 @@ function courseRoutes(db, auth, now = Date.now, published = catalog, billing = r
     }
     return result;
   }
+  router.forLearner = user => published.map(c => view(user,c,false));
   router.get('/courses', (req, res) => {
     const earlier = legacy.filter(c => !published.some(p => p.id === c.id) && enrollment.get(req.user.id, c.id));
     res.json([...published, ...earlier].map(c => view(req.user, c, false)));

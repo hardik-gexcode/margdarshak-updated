@@ -7,7 +7,7 @@ export default function Auth(){
   useEffect(()=>{
     const mode=p.get('s')==='1'?'signup':'login';
     const next=p.get('next')||'';
-    window.location.replace('/?auth='+mode+(/^\/courses(?:\/[a-z0-9-]+)?$/.test(next)?'&next='+encodeURIComponent(next):''));
+    window.location.replace('/?auth='+mode+(/^\/courses(?:\/[a-z0-9-]+)?$/.test(next)||['/chat','/analyze','/roadmap','/market'].includes(next)?'&next='+encodeURIComponent(next):''));
   },[p]);
   return<div style={{minHeight:'100vh',display:'flex',alignItems:'center',justifyContent:'center',background:'var(--cream)',color:'var(--muted)',fontSize:14}}>Redirecting…</div>;
 }

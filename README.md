@@ -10,9 +10,8 @@
 # 1. Install server dependencies
 npm install
 
-# 2. Copy .env and add your Gemini API key
-cp .env.example .env
-# Edit .env → GEMINI_API_KEY=your_key_here
+# 2. Optionally connect the AI and payment providers
+npm run connect:live
 
 # 3. Build the React frontend
 cd app && npm install && npm run build && cd ..
@@ -67,17 +66,23 @@ Configure `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET` and `RAZORPAY_WEBHOOK_SECRET`
 Staff sign in at `/admin` with a separate ID and password. Public learner registration only creates learner accounts. The default `ADMIN_ACCOUNTS_JSON={}` enables no admin IDs. To provision staff, generate a password hash with `node scripts/admin-password.js` from a terminal, then set the hosting secret to a JSON object mapping each lowercase admin ID to its generated hash. Removing an ID or changing its hash invalidates its current sessions after restarting. Use HTTPS for the production site and set `NODE_ENV=production` for secure admin cookies.
 
 
-## 🔑 Getting Your Free Gemini API Key (30 seconds)
+## Connecting live services
 
-1. Go to → https://aistudio.google.com/app/apikey
-2. Click "Create API Key"
-3. Copy it into `.env`:
-   ```
-   GEMINI_API_KEY=AIza...your_key_here
-   ```
-4. Restart: `npm start`
+Obtain the API key for your project in [Google AI Studio](https://aistudio.google.com/apikey) and the keys for the correct mode of your [Razorpay account](https://dashboard.razorpay.com/). Enter credentials only on the server. Keep production learner records and credentials out of the repository. Set `DB_PATH` to a private, persistent SQLite file outside the checkout, separate from the repository’s existing development database.
 
-Without a key, the app runs in **prototype mode** with smart fallback responses — all features still work.
+For local setup run `npm run connect:live` in a terminal. It accepts hidden input, preserves other settings in the ignored `.env`, and checks both services. In a hosted deployment use the host’s secret manager and restart the service. `npm run check:live` sends a small Gemini request, authenticates against the Razorpay Orders API without creating an order or a charge, and checks webhook settings. Configure and verify webhook delivery in the merchant dashboard.
+
+On Windows you can also open **Connect live services.cmd** from the project root. Test checkout can use a Razorpay test key pair without a webhook secret. The live all-course pass needs the live key pair and webhook secret. An interrupted checkout is checked against Razorpay when the signed-in learner returns. Checkout never grants access for an unconfirmed payment.
+
+### Margdarshak AI and cost controls
+
+The bottom-right assistant and the full chat page share one session. The server answers platform questions from the catalog, the signed-in learner’s course progress, saved results and pass status. It does not send the chat transcript to a model. The first conversation earns 5 XP. A request to recommend a course for a saved goal can ask Gemini to select a single catalog entry. It uses at most 128 output tokens. Other chat messages do not call the model. Without a key, local course matching remains available and the scan and roadmap forms show a syllabus-based guide.
+
+Gemini skill scans and plans use bounded profile fields and at most 3,072 output tokens per call. The default model is `gemini-3.1-flash-lite`. Change it with `GEMINI_MODEL`. The authenticated tools share a daily budget of `AI_DAILY_PER_LEARNER=3` and `AI_DAILY_TOTAL=100` across all learners. Both reset at midnight IST. Set either cap to zero to disable model calls in the app. The setup check runs separately. A failed request still uses a slot. Identical successful requests reuse the same learner’s result for the day without extra model calls or XP. SQLite holds the usage counters and cached results. Previous days are cleared when new requests arrive.
+
+Live openings checks public employer job boards and caches successful samples for ten minutes. The other market tabs use illustrative reference data.
+
+Run `npm test` for simulated checkout, enrollment, certificate, assistant and credit limit tests.
 
 ---
 

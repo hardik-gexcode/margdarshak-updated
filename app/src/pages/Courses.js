@@ -132,14 +132,15 @@ function Classroom({ initial }) {
 function CourseContent({ courseId }) {
   const { api, user } = useAuth();
   const [data, setData] = useState(null), [error, setError] = useState('');
+  const signedIn=!!user;
   const [retry, setRetry] = useState(0);
   useEffect(() => {
     let active = true;
-    const base = user ? '/courses' : '/catalog';
+    const base = signedIn ? '/courses' : '/catalog';
     api(courseId ? base + '/' + encodeURIComponent(courseId) : base)
       .then(d => { if (active) setData(d); }).catch(e => { if (active) setError(e.message); });
     return () => { active = false; };
-  }, [api, courseId, retry, user]);
+  }, [api, courseId, retry, signedIn]);
   if (error) return <div className="cp-empty" role="alert"><h2>Unable to open courses</h2><p>{error}</p><div className="cp-buttons">
     <button className="cp-btn" onClick={() => { setError(''); setRetry(r => r + 1); }}>Retry</button>
     <Link className="cp-back" to="/courses">Course library</Link></div></div>;

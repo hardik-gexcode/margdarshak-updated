@@ -20,16 +20,50 @@ export default function CoursePass({onAccess, enrolling}) {
   const {api, user} = useAuth();
   const [status,setStatus] = useState(null), [coupon,setCoupon] = useState(''), [quote,setQuote] = useState(null);
   const [error,setError] = useState(''), [message,setMessage] = useState(''), [busy,setBusy] = useState(false);
+  const [confirming,setConfirming] = useState(false);
   useEffect(() => {
     let mounted = true;
-    api('/payments/status').then(s=>{if(mounted){setStatus(s);if(s.pendingQuote){setQuote(s.pendingQuote);setCoupon(s.pendingQuote.coupon);}}}).catch(e=>{if(mounted)setError(e.message);});
+    async function restore() {
+      try {
+        let s = await api('/payments/status');
+        if (!mounted) return;
+        if (s.pendingQuote && s.ready && !s.hasPass) {
+          // A browser can close between the bank's confirmation and Checkout's callback.
+          try {s = await api('/payments/reconcile',{method:'POST'});}
+          catch (e) {if (mounted) setError(e.message);}
+        }
+        if (mounted) {
+          setStatus(s);
+          setQuote(s.pendingQuote);
+          setCoupon(s.pendingQuote?.coupon || '');
+        }
+      } catch(e) {if(mounted)setError(e.message);}
+    }
+    restore();
     return ()=>{mounted=false;};
   },[api]);
+  useEffect(()=>{
+    if (!confirming) return;
+    let active=true, timer, attempts=0;
+    async function poll() {
+      try {
+        const s=await api('/payments/reconcile',{method:'POST'});
+        if(!active) return;
+        setStatus(s);
+        if(s.hasPass) {setConfirming(false);return;}
+      } catch { /* A brief network failure can resolve before the next attempt. */ }
+      if(!active) return;
+      if(++attempts<3) timer=setTimeout(poll,4000);
+      else {setConfirming(false);setMessage('Payment pending. Check payment status before trying again.');}
+    }
+    timer=setTimeout(poll,2500);
+    return ()=>{active=false;clearTimeout(timer);};
+  },[confirming,api]);
   async function checkStatus() {
     setBusy(true); setError('');
     try {
       const s = await api('/payments/reconcile',{method:'POST',body:{}});
-      setStatus(s); setMessage(s.hasPass ? 'Your pass is active.' : 'No completed payment has been confirmed yet.');
+      setStatus(s); setQuote(s.pendingQuote); setCoupon(s.pendingQuote?.coupon || ''); setMessage(s.hasPass ? 'Your pass is active.' : 'No completed payment has been confirmed yet.');
     } catch(e){setError(e.message);} finally {setBusy(false);}
   }
   async function applyCoupon(e) {
@@ -50,10 +84,11 @@ export default function CoursePass({onAccess, enrolling}) {
         name:'Margdarshak',description:'All-course pass',prefill:{name:user.name,email:user.email},theme:{color:'#22685a'},
         modal:{ondismiss:()=>{setBusy(false);setMessage('Checkout closed. If you paid, check your payment status below.');}},
         handler:async result=>{
+          setMessage('Confirming your payment…');
           try {
             const verified=await api('/payments/verify',{method:'POST',body:result});
-            setStatus(verified);setMessage(verified.hasPass ? 'Payment confirmed. Your pass is active.' : 'Payment is awaiting confirmation. Check its status before paying again.');
-          } catch(e){setError(e.message);} finally {setBusy(false);}
+            setStatus(verified);setConfirming(!verified.hasPass);
+          } catch(e){setConfirming(true);} finally {setBusy(false);}
         }});
       checkout.open();
     } catch(e){setBusy(false);setError(e.message);}
@@ -67,12 +102,12 @@ export default function CoursePass({onAccess, enrolling}) {
     <div className="cp-pass-actions">{status?.pendingQuote ? <p>Continue your existing checkout at {rupees(status.pendingQuote.amount)}.</p> : <form onSubmit={applyCoupon}>
       <label htmlFor="pass-coupon">Coupon code <small>(optional)</small></label>
       <div className="cp-coupon-row"><input id="pass-coupon" value={coupon} maxLength={64} autoComplete="off" onChange={e=>{setCoupon(e.target.value);setQuote(null);setError('');setMessage('');}}/>
-        <button type="submit" disabled={busy || !coupon.trim()} className="cp-text-btn">Apply</button></div></form>}
+        <button type="submit" disabled={!status || busy || !coupon.trim()} className="cp-text-btn">Apply</button></div></form>}
       {quote?.coupon && <p role="status">{quote.coupon} applied · You save {rupees(quote.price-quote.amount)}</p>}
       {status?.ready && status.mode==='test' && <p>Test checkout · simulated payments</p>}
-      {status?.ready ? <button className="cp-btn" disabled={busy || unapplied} onClick={buy}>{busy ? 'Please wait…' : 'Pay '+rupees(quote?.amount ?? status.price)}</button>
-       : <p role="status">{status ? 'Checkout is not open yet. You can still explore every syllabus.' : 'Checking checkout availability…'}</p>}
-      {(status?.ready || error) && <button className="cp-text-btn" disabled={busy} onClick={checkStatus}>Check payment status</button>}
+      <button className="cp-btn" disabled={!status?.ready || busy || confirming || unapplied} onClick={buy}>{busy || confirming ? 'Please wait…' : 'Pay '+rupees(quote?.amount ?? status?.price ?? 59900)}</button>
+      {!status?.ready && <p role="status">{status ? 'Razorpay checkout is temporarily unavailable. You can still explore all nine syllabi.' : 'Checking payment status…'}</p>}
+      {(status?.ready || error) && <button className="cp-text-btn" disabled={busy || confirming} onClick={checkStatus}>Check payment status</button>}
       {message && <p role="status">{message}</p>}{error && <p role="alert" className="cp-alert">{error}</p>}</div>
   </section>;
 }

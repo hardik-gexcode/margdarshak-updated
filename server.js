@@ -61,6 +61,7 @@ db = new Database(DB_PATH);
 
 const billing = require('./courses/payments').payments(db, auth);
 app.post('/api/payments/webhook', express.raw({type:'application/json',limit:'512kb'}), billing.webhook);
+app.use(['/api/chat','/api/analyze','/api/roadmap'],express.json({limit:'10kb'}));
 app.use(express.json({ limit: '15mb' }));
 app.use('/api/payments', billing.router);
 app.use('/api/admin', require('./admin').adminRoutes(db, dbAllUsers));
@@ -132,32 +133,9 @@ const safe = u => {
   return { ...s, skillAnalysis: u.skillAnalysis, roadmap: u.roadmap };
 };
 
-// ─── AI (Gemini) ──────────────────────────────────────────────────────────────
-const KEY = process.env.GEMINI_API_KEY || '';
-// Keep the provider key on the server only. The browser calls our authenticated
-// endpoints, so it never receives the Gemini credential.
-const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
-const GEMINI = 'https://generativelanguage.googleapis.com/v1beta/models/' + GEMINI_MODEL + ':generateContent?key=' + KEY;
-const HAS_KEY = KEY.length > 10;
-const cleanJ = r => r.replace(/```json\n?/g, '').replace(/```\n?/g, '').trim();
-
-async function callGemini(prompt, system, maxT, history) {
-  if (!HAS_KEY) throw new Error('NO_KEY');
-  const contents = [...(history || []).slice(-8).map(m => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.content }] })), { role: 'user', parts: [{ text: prompt }] }];
-  const body = { contents, generationConfig: { temperature: 0.65, maxOutputTokens: maxT || 1500 } };
-  if (system) body.systemInstruction = { parts: [{ text: system }] };
-  const res = await fetch(GEMINI, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-  const data = await res.json();
-  if (!res.ok || data.error) throw new Error(data.error?.message || 'Gemini could not complete this request.');
-  const text = data.candidates?.[0]?.content?.parts?.map(part => part.text || '').join('')?.trim();
-  if (!text) throw new Error('Gemini returned an empty response.');
-  return text;
-}
-
-// ─── Fallbacks ────────────────────────────────────────────────────────────────
-function fallbackAnalysis() { return { matchScore: 72, marketInsight: 'Strong potential — Python and SQL will be the highest-impact skills to add first.', salaryRange: '₹6-12 LPA in 12 months', readinessScore: 68, topRoles: [{ title: 'Data Analyst', match: 82, avgSalary: '₹6-14 LPA', demand: 'High', openings: '85,000+' }, { title: 'Business Analyst', match: 76, avgSalary: '₹5-12 LPA', demand: 'High', openings: '60,000+' }, { title: 'Product Analyst', match: 70, avgSalary: '₹7-16 LPA', demand: 'Medium', openings: '28,000+' }], top3Skills: [{ skill: 'Python', reason: 'Most in-demand skill in India — 180,000+ job listings require it.', resources: ['Margdarshak', 'Swayam', 'YouTube'] }, { skill: 'Data Analysis (SQL + Excel)', reason: 'Required in 95% of analyst roles.', resources: ['Margdarshak', 'Coursera (free audit)'] }, { skill: 'Communication & Storytelling', reason: 'The hidden skill that gets you hired. Earn 25% more.', resources: ['Swayam', 'LinkedIn Learning'] }], skillGaps: [{ skill: 'Python Programming', priority: 'High', timeToLearn: '6 weeks', whyItMatters: 'Required in 80% of data-related job listings.' }, { skill: 'SQL & Databases', priority: 'High', timeToLearn: '4 weeks', whyItMatters: 'Every analyst role needs this.' }, { skill: 'Data Visualization', priority: 'Medium', timeToLearn: '3 weeks', whyItMatters: 'Makes your portfolio stand out.' }] }; }
-function fallbackRoadmap(goal) { return { finalOutcome: 'Ready to apply confidently for ' + (goal || 'your target role') + ' with a real portfolio', expectedSalary: '₹6-12 LPA', jobsToApply: ['Data Analyst', 'Business Analyst', 'Junior Data Scientist', 'SQL Developer'], projects: [{ title: 'Indian Market Insights Dashboard', difficulty: 'Beginner', duration: '7 days', outcome: 'A shareable dashboard that demonstrates data cleaning, analysis and storytelling.', skills: ['Excel', 'SQL', 'Data visualisation'] }, { title: 'Career Match Recommendation Tool', difficulty: 'Intermediate', duration: '14 days', outcome: 'A portfolio app that recommends roles from a learner profile.', skills: ['Python', 'Pandas', 'Streamlit'] }, { title: 'City Salary Explorer', difficulty: 'Intermediate', duration: '10 days', outcome: 'A polished analysis of salary ranges by role and city.', skills: ['Python', 'SQL', 'Charts'] }], phases: [{ phase: 'Phase 1 — Foundation', weeks: 'Week 1-4', focus: 'Python + SQL Fundamentals', milestone: 'Complete 2 Margdarshak modules', tasks: ['Complete Python for Data Science', 'Learn SQL basics on Swayam', 'Build a simple data cleaning project'], resources: [{ name: 'Python for Data Science', platform: 'Margdarshak', free: false }] }, { phase: 'Phase 2 — Build', weeks: 'Week 5-8', focus: 'Data Analysis + Portfolio', milestone: '2 real-world analysis projects on GitHub', tasks: ['Analyse a real Indian dataset', 'Build Excel + Python dashboards', 'Update LinkedIn with projects'], resources: [{ name: 'Python for Data Science', platform: 'Margdarshak', free: false }] }, { phase: 'Phase 3 — Apply', weeks: 'Week 9-12', focus: 'Job Applications + Interview Prep', milestone: 'Apply to 30 companies, get 5 interviews', tasks: ['Apply on Naukri, LinkedIn, AngelList daily', 'Practice SQL on LeetCode', 'Mock interviews with MARGDARSHAK AI Mentor'], resources: [{ name: 'Interview Prep', platform: 'LinkedIn', free: true }] }] }; }
-function fallbackChat(msg, name, goal, city) { const m = msg.toLowerCase(); if (m.includes('salary') || m.includes('lpa')) return 'Here\'s the honest salary picture in India for ' + (city || 'your city') + ':\n\n**Entry level (0-1 yr):** ₹3-6 LPA\n**Mid level (1-3 yrs):** ₹6-14 LPA\n**Senior (3+ yrs):** ₹14-30+ LPA\n\nFastest way to jump salary tiers? A strong portfolio with projects you can explain.'; if (m.includes('python') || m.includes('learn')) return 'Python is the right call — open Explore Courses and choose "Programming, Data Structures And Algorithms Using Python" with lectures from Chennai Mathematical Institute.\n\n**Week 1-2:** Basics\n**Week 3-4:** Pandas\n**Week 5-6:** Analysis & visualisation\n**Week 7-8:** Real project with Indian data'; return 'Great question, ' + (name ? name.split(' ')[0] : 'there') + '!\n\nFor ' + (goal ? 'your goal of becoming a ' + goal : 'your career journey') + ':\n\n**Priority 1:** Build marketable skills — Python, SQL, Communication.\n\n**Priority 2:** Create a real portfolio on GitHub with Indian datasets.\n\n**Priority 3:** Get active on LinkedIn. India\'s hiring is referral-driven.'; }
+const {gemini,guidanceRoutes} = require('./guidance');
+const ai = gemini();
+const getOpenings = require('./openings').jobFeed();
 
 // ─── XP & Badges ──────────────────────────────────────────────────────────────
 function addXP(u, amt, bid) {
@@ -210,7 +188,8 @@ function auth(req, res, next) {
 }
 
 // ─── User Routes ──────────────────────────────────────────────────────────────
-app.use('/api', require('./courses/routes').courseRoutes(db, auth, Date.now, undefined, billing));
+const courses = require('./courses/routes').courseRoutes(db, auth, Date.now, undefined, billing);
+app.use('/api', courses);
 
 app.get('/api/me', auth, (req, res) => res.json(safe(req.user)));
 
@@ -247,47 +226,10 @@ app.post('/api/avatar', auth, (req, res) => {
 });
 
 // ─── AI Routes ────────────────────────────────────────────────────────────────
-app.post('/api/analyze', auth, async (req, res) => {
-  const { background, goal, city, currentSkills } = req.body;
-  const u = req.user;
-  if (background) u.background = background;
-  if (goal) u.goal = goal;
-  if (city) u.city = city;
-  let analysis;
-  if (!HAS_KEY) return res.status(503).json({ error: 'Gemini is not configured. Add GEMINI_API_KEY to the server .env and restart the server.' });
-  const sys = 'You are MARGDARSHAK, an Indian career intelligence engine. Respond ONLY with valid raw JSON, no markdown. Personalise every recommendation to the exact stated profession, education, skills, and location. Never default to Data Analyst, Python, SQL, or generic tech roles unless the learner profile explicitly supports them.';
-  const prompt = `Create an individual career scan for this learner.\nName: ${u.name}\nEducation/background: ${u.background}\nTarget profession or goal: ${u.goal}\nCity: ${u.city || 'India'}\nCurrent skills: ${currentSkills || 'Not supplied'}\n\nUse the target profession as the anchor. For example, a teacher should get education roles and pedagogy skills; a designer should get design roles and design skills; a government-exam candidate should get relevant pathways. Do not give a technology template just because skills are missing. Return exactly 3 roles, 3 next skills and 3 gaps as JSON:\n{"matchScore":<0-100>,"marketInsight":"<specific sentence naming the goal>","salaryRange":"₹X-Y LPA or appropriate career outcome","readinessScore":<0-100>,"topRoles":[{"title":"","match":<0-100>,"avgSalary":"","demand":"High/Medium/Low","openings":""}],"top3Skills":[{"skill":"","reason":"<specific to stated goal>","resources":[""]}],"skillGaps":[{"skill":"","priority":"High/Medium/Low","timeToLearn":"","whyItMatters":""}]}`;
-  try { analysis = JSON.parse(cleanJ(await callGemini(prompt, sys, 1400))); } catch (e) { console.error('Analyze:', e.message); return res.status(502).json({ error: 'Gemini could not generate this scan: ' + e.message }); }
-  u.skillAnalysis = analysis;
-  addXP(u, 50, 'first_analysis');
-  res.json({ analysis, xp: u.xp, badges: u.badges, prototypeMode: false });
-});
-
-app.post('/api/roadmap', auth, async (req, res) => {
-  const { goal, city, analysis } = req.body;
-  const u = req.user;
-  let roadmap;
-  if (!HAS_KEY) return res.status(503).json({ error: 'Gemini is not configured. Add GEMINI_API_KEY to the server .env and restart the server.' });
-  {
-    const sys = 'You are MARGDARSHAK roadmap engine for India. Respond ONLY with valid raw JSON.';
-    const prompt = `Create a truly personalised 90-day roadmap for this Indian learner.\nName:${u.name}\nBackground:${u.background || 'Not provided'}\nGoal:${goal || u.goal}\nCity:${city || u.city}\nSkills:${analysis?.top3Skills?.map(s => s.skill).join(',') || 'Python, SQL'}\nSkill gaps:${analysis?.skillGaps?.map(s => s.skill).join(',') || 'Not assessed'}\n\nRecommend projects that match this exact goal, background, and current skills; they must be concrete portfolio pieces, not generic ideas. Return ONLY JSON:\n{"finalOutcome":"","expectedSalary":"₹X-Y LPA","jobsToApply":[""],"projects":[{"title":"","difficulty":"Beginner/Intermediate/Advanced","duration":"X days","outcome":"","skills":[""]}],"phases":[{"phase":"Phase 1 — Foundation","weeks":"Week 1-4","focus":"","milestone":"","tasks":[""],"resources":[{"name":"","platform":"Margdarshak","free":true}]},{"phase":"Phase 2 — Build","weeks":"Week 5-8","focus":"","milestone":"","tasks":[""],"resources":[{"name":"","platform":"Swayam","free":true}]},{"phase":"Phase 3 — Apply","weeks":"Week 9-12","focus":"","milestone":"","tasks":[""],"resources":[{"name":"","platform":"LinkedIn","free":true}]}]}`;
-    try { roadmap = JSON.parse(cleanJ(await callGemini(prompt, sys, 1800))); } catch (e) { console.error('Roadmap:', e.message); return res.status(502).json({ error: 'Gemini could not generate this roadmap: ' + e.message }); }
-  }
-  u.roadmap = roadmap;
-  addXP(u, 30, 'roadmap_created');
-  res.json({ roadmap, xp: u.xp, badges: u.badges, prototypeMode: false });
-});
-
-app.post('/api/chat', auth, async (req, res) => {
-  const { message, history } = req.body;
-  const u = req.user;
-  if (!message?.trim()) return res.status(400).json({ error: 'Message required.' });
-  let reply;
-  if (!HAS_KEY) return res.status(503).json({ error: 'Gemini is not configured. Add GEMINI_API_KEY to the server .env and restart the server.' });
-  const sys = `You are MARGDARSHAK AI. Answer the learner's actual question first, including questions outside careers. Be accurate, useful and conversational. For career questions, tailor the response to their real profile: Name=${u.name}, Background=${u.background || 'not supplied'}, Goal=${u.goal || 'not supplied'}, City=${u.city || 'India'}. Do not force career advice, Python, SQL, Margdarshak, Swayam, Naukri or LinkedIn into unrelated questions. Use India-specific details only when relevant. Keep replies concise but complete; use **bold** sparingly.`;
-  try { reply = await callGemini(message, sys, 900, history || []); } catch (e) { console.error('Chat:', e.message); return res.status(502).json({ error: 'Gemini could not answer right now: ' + e.message }); }
-  addXP(u, 5, 'first_chat');
-  res.json({ reply, xp: u.xp, prototypeMode: false });
+app.use('/api',guidanceRoutes(auth,{db,ai,getUser:dbGetUser,addXP,getOpenings,forLearner:courses.forLearner,passStatus:billing.status}));
+app.get('/api/market/openings',auth,async(req,res)=>{
+  try {res.json(await getOpenings());}
+  catch {res.status(503).json({error:'Employer job boards could not be reached. Please retry.'});}
 });
 
 // ─── Static Routes ────────────────────────────────────────────────────────────
@@ -302,7 +244,7 @@ app.get('/api/leaderboard', auth, (req, res) => {
   res.json(dbAllUsers().map(u => ({ name: u.name, xp: u.xp || 0, level: u.level || 1, badges: (u.badges || []).length, city: u.city || 'India', avatar: u.avatar || null })).sort((a, b) => b.xp - a.xp).slice(0, 10));
 });
 
-app.get('/api/status', (req, res) => res.json({ ok: true, aiMode: HAS_KEY ? 'gemini-live' : 'prototype-fallback', db: db ? 'sqlite' : 'in-memory' }));
+app.get('/api/status', (req, res) => res.json({ ok: true, aiMode: ai.configured ? 'gemini-configured' : 'unconfigured', db: db ? 'sqlite' : 'in-memory' }));
 
 // ─── Serve React build ────────────────────────────────────────────────────────
 const BUILD = path.join(__dirname, 'app', 'build');
@@ -326,8 +268,8 @@ const PORT = process.env.PORT || 3001;
 app.listen(PORT, process.env.HOST, () => {
   console.log('\n✅  MARGDARSHAK → http://localhost:' + PORT);
   console.log('🗃️  Database: ' + (db ? 'SQLite (margdarshak.db) — data persists across restarts' : 'In-memory (install better-sqlite3 for persistence)'));
-  console.log('🤖  AI: ' + (HAS_KEY ? 'Gemini Live ✨' : 'Prototype mode (smart fallbacks) 🔧'));
-  if (!HAS_KEY) console.log('\n💡  Get free Gemini key: https://aistudio.google.com/app/apikey\n    Add to .env: GEMINI_API_KEY=your_key\n');
+  console.log('🤖  AI: ' + (ai.configured ? 'Gemini configured (' + ai.model + ')' : 'Awaiting a provider key'));
+  if (!ai.configured) console.log('\n💡  Get free Gemini key: https://aistudio.google.com/app/apikey\n    Add to .env: GEMINI_API_KEY=your_key\n');
   console.log('🏠  Landing: http://localhost:' + PORT + '/');
   console.log('📱  App:     http://localhost:' + PORT + '/auth\n');
 });

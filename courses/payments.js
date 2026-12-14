@@ -9,10 +9,10 @@ function signatureMatches(secret, bytes, signature) {
   return timingSafeEqual(createHmac('sha256',secret).update(bytes).digest(), Buffer.from(signature,'hex'));
 }
 
-function payments(db, auth, env = process.env, request = fetch) {
+function payments(db, auth, env = process.env, request = require('../provider-http').providerJson) {
   const key = env.RAZORPAY_KEY_ID || '', secret = env.RAZORPAY_KEY_SECRET || '';
   const mode = key.startsWith('rzp_test_') ? 'test' : 'live';
-  const ready = !!(db && /^rzp_(test|live)_[a-z0-9]+$/i.test(key) && secret && env.RAZORPAY_WEBHOOK_SECRET);
+  const ready = !!(db && /^rzp_(test|live)_[a-z0-9]+$/i.test(key) && secret && (mode === 'test' || env.RAZORPAY_WEBHOOK_SECRET));
   const router = express.Router();
   let coupons = {};
   try { coupons = JSON.parse(env.COURSE_COUPONS_JSON || '{}') || {}; }
@@ -90,7 +90,7 @@ function payments(db, auth, env = process.env, request = fetch) {
   });
   router.use(auth,(req,res,next)=>{res.set('Cache-Control','no-store'); if(!db)return res.status(503).json({error:'Learner storage is unavailable.'}); next();});
   const status = learner => {
-    const current = pending(learner);
+    const current = db && pending(learner);
     return {hasPass:hasPass(learner), ready, mode, price:PRICE, currency:CURRENCY,
       pendingQuote:current ? {coupon:current.coupon,amount:current.amount,price:PRICE} : null};
   };
@@ -141,6 +141,6 @@ function payments(db, auth, env = process.env, request = fetch) {
     }
     res.json(status(req.user.id));
   }));
-  return {router,webhook,hasPass,mode};
+  return {router,webhook,hasPass,status,mode};
 }
 module.exports={payments};

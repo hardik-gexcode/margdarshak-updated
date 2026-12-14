@@ -1,0 +1,84 @@
+.mg-widget {
+  position:fixed; z-index:240; right:24px; bottom:max(20px,env(safe-area-inset-bottom));
+  display:flex; flex-direction:column; align-items:flex-end; gap:12px; pointer-events:none;
+}
+.mg-widget > * {pointer-events:auto}
+.mg-launch,.mg-chat button,.mg-chat a {
+  display:inline-flex; align-items:center; justify-content:center; gap:9px; background:transparent;
+  font:inherit; font-weight:650; border:0; color:inherit; cursor:pointer; text-decoration:none;
+}
+.mg-launch {
+  background:#116254; color:#fff; border:1px solid #ffffff3d; font-size:14px;
+  padding:13px 18px; border-radius:40px; box-shadow:0 5px 20px #082e2a35;
+}
+.mg-launch:hover,.mg-chat form button:enabled:hover {background:#084d44}
+.mg-chat {
+  --bot-green:#106254; --bot-bg:#ecf6f3; --bot-sub:#536260; --bot-line:#d9e4e1;
+  display:flex; flex-direction:column; font-size:14px; color:var(--ink); background:var(--white);
+  border:1px solid var(--bot-line); box-shadow:0 8px 36px #17423c0e; border-radius:24px;
+  max-width:880px; height:calc(100dvh - 148px); min-height:448px; margin:0 auto; overflow:hidden;
+}
+.mg-chat.compact {
+  width:min(390px,calc(100vw - 32px)); height:min(560px,calc(100dvh - 108px));
+  min-height:0; border-radius:20px; box-shadow:0 14px 56px #071d2a38;
+}
+.mg-chat header {display:flex; align-items:center; padding:16px 22px; gap:12px; border-bottom:1px solid var(--bot-line)}
+.mg-chat header div {flex:1}
+.mg-chat h1 {font-size:17px; line-height:1.3; letter-spacing:-.03em}
+.mg-chat header p {font-size:12px; margin-top:2px; color:var(--bot-sub)}
+.mg-mark,.mg-chat header button,.mg-chat header a {
+  display:grid; place-items:center; width:34px; height:34px; border-radius:11px; color:var(--bot-sub);
+}
+.mg-mark,.mg-chat header :is(button,a):hover {background:var(--bot-bg); color:var(--bot-green)}
+.mg-mark {width:42px; height:42px; border-radius:14px}
+.mg-scroll {flex:1; padding:24px; overflow:auto; overscroll-behavior:contain; display:flex; flex-direction:column; gap:14px}
+.mg-scroll > * {flex-shrink:0}
+.mg-welcome {width:min(100%,610px); margin:auto}
+.mg-welcome h2 {font-size:clamp(23px,3vw,34px); letter-spacing:-.045em; line-height:1.15}
+.mg-welcome p {margin:10px 0 24px; color:var(--bot-sub)}
+.mg-welcome div {display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.mg-welcome button,.mg-follow button {
+  border:1px solid var(--bot-line); text-align:left; padding:16px 14px; border-radius:14px; font-size:13px;
+}
+.mg-welcome button svg,.mg-answer a svg {color:var(--bot-green); flex:none}
+.mg-welcome button svg:last-child {margin-left:auto}
+.mg-welcome button:hover,.mg-follow button:hover {border-color:var(--bot-green); background:var(--bot-bg)}
+.mg-question,.mg-answer {max-width:88%; padding:12px 16px; border-radius:17px; white-space:pre-line; overflow-wrap:anywhere}
+.mg-question {background:#125e53; color:#fff; align-self:flex-end; border-bottom-right-radius:4px}
+.mg-answer {background:var(--bot-bg); align-self:flex-start; border-bottom-left-radius:4px}
+.mg-answer a {display:flex; width:fit-content; margin-top:8px; color:var(--bot-green); font-size:13px; line-height:1.45}
+.mg-answer a:hover {text-decoration:underline}
+.mg-thinking {color:var(--bot-sub)}
+.mg-follow {display:flex; flex-wrap:wrap; gap:6px}
+.mg-follow button {padding:7px 12px; border-radius:22px; color:var(--bot-green); overflow-wrap:anywhere}
+.mg-chat form {display:flex; gap:10px; margin:0 20px 20px; padding:8px 9px 8px 18px; border-radius:18px; border:1px solid var(--bot-line)}
+.mg-chat form:focus-within {border-color:var(--bot-green); box-shadow:0 0 0 3px var(--bot-bg)}
+.mg-chat input {flex:1; min-width:0; background:transparent; border:0; outline:0; font:inherit; color:inherit}
+.mg-chat input::placeholder {color:var(--bot-sub); opacity:1}
+.mg-chat form button {width:38px; height:38px; background:#116254; color:white; border-radius:12px}
+.mg-chat form button:disabled {background:var(--bot-bg); color:var(--bot-sub); cursor:default}
+.mg-chat.compact header {padding:12px 14px; gap:8px}
+.mg-chat.compact .mg-scroll {padding:16px}
+.mg-chat.compact form {margin:0 14px 14px}
+.mg-chat.compact .mg-welcome h2 {font-size:22px}
+.mg-chat.compact .mg-welcome div {grid-template-columns:1fr}
+.mg-chat.compact .mg-welcome button {padding:11px 12px}
+:root[data-theme="dark"] .mg-chat {--bot-green:#8ce9d3; --bot-bg:#263f44; --bot-sub:#c3d3df; --bot-line:#425665}
+:root[data-theme="dark"] .mg-launch {background:#9cead8; color:#103a34; border-color:transparent}
+@media(max-width:768px) {
+  .mg-widget {right:14px; bottom:max(14px,env(safe-area-inset-bottom))}
+  .mg-launch {padding:14px}
+  .mg-launch span {display:none}
+  .mg-chat {height:calc(100dvh - 114px); min-height:0; border-radius:18px}
+  .mg-chat header {padding:12px 14px; gap:8px}
+  .mg-scroll {padding:14px}
+  .mg-chat form {margin:0 12px 12px}
+  .mg-chat input {font-size:16px}
+  .mg-welcome div {grid-template-columns:1fr}
+  .mg-welcome button {padding:11px 12px}
+  .mg-welcome p {margin-bottom:14px}
+}
+@media(max-height:520px) {
+  .mg-chat.compact {height:calc(100dvh - 34px)}
+  .mg-launch[aria-expanded="true"] {display:none}
+}
