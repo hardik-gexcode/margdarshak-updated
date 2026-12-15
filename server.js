@@ -6,14 +6,15 @@ const path = require('path');
 const fs = require('fs');
 const crypto = require('crypto');
 
+require('express-async-errors');
 const app = express();
 app.use(cors());
 
 
 // ─── Upload directory ──────────────────────────────────────────────────────────
 const UPLOAD = path.join(__dirname, 'uploads');
-if (!fs.existsSync(UPLOAD)) fs.mkdirSync(UPLOAD, { recursive: true });
-app.use('/uploads', express.static(UPLOAD));
+if (!process.env.VERCEL && !process.env.TURSO_DATABASE_URL && !fs.existsSync(UPLOAD)) fs.mkdirSync(UPLOAD, { recursive: true });
+if(!process.env.VERCEL && !process.env.TURSO_DATABASE_URL) app.use('/uploads', express.static(UPLOAD));
 
 // ─── Cinematic video assets (hero, HQ map, login) ─────────────────────────────
 const VIDEOS = path.join(__dirname, 'videos');
@@ -25,12 +26,24 @@ const ASSETS = path.join(__dirname, 'assets');
 app.use('/assets', express.static(ASSETS));
 
 // ─── SQLite (better-sqlite3 — synchronous, file-based, free, no cloud) ────────
+const hosted=!!process.env.VERCEL;
+const cloud=!!process.env.TURSO_DATABASE_URL;
+const {storage}=require('./storage');
 let db;
 try {
-  const Database = require('better-sqlite3');
-  const DB_PATH = process.env.DB_PATH || path.join(__dirname, 'margdarshak.db');
-db = new Database(DB_PATH);
-  db.pragma('journal_mode = WAL');
+  if(cloud) {
+    const url=process.env.TURSO_DATABASE_URL;
+    if(hosted && (!/^(libsql|https):\/\//.test(url) || !process.env.TURSO_AUTH_TOKEN))
+      throw Error('Missing persistent database credentials');
+    const {createClient}=url.startsWith('file:') ? require('@libsql/client') : require('@libsql/client/web');
+    db=storage(createClient({url,authToken:process.env.TURSO_AUTH_TOKEN}));
+  } else {
+    if(hosted)throw Error('Missing persistent database');
+    const Database=require('better-sqlite3');
+    const local=new Database(process.env.DB_PATH || path.join(__dirname,'margdarshak.db'));
+    local.pragma('journal_mode = WAL');
+    db=storage(local);
+  }
   db.exec(`
     CREATE TABLE IF NOT EXISTS users (
       id TEXT PRIMARY KEY,
@@ -54,11 +67,22 @@ db = new Database(DB_PATH);
       created_at TEXT DEFAULT (datetime('now'))
     );
   `);
-  console.log('✅  SQLite database ready → margdarshak.db');
-} catch (e) {
-  console.warn('⚠️  SQLite not available, using in-memory store. Run: npm install better-sqlite3');
-  db = null;
+  if(db.remote) db.exec('CREATE TABLE IF NOT EXISTS avatars (learner TEXT PRIMARY KEY,id TEXT UNIQUE NOT NULL,mime TEXT NOT NULL,data BLOB NOT NULL);');
+} catch(e) {
+  console.error('Database initialization failed. Check persistent storage configuration.');
+  db=null;
 }
+app.use('/api',async(req,res,next)=>{
+  if(req.path==='/status' || (req.method==='GET' && /^\/catalog(?:\/|$)/.test(req.path)))return next();
+  if(!db && (hosted || cloud || process.env.NODE_ENV==='production'))return res.status(503).json({error:'Persistent storage is not configured.'});
+  if(db)await db.ready();
+  next();
+});
+app.get('/api/avatars/:id',async(req,res)=>{
+  const row=db?.remote && await db.prepare('SELECT mime,data FROM avatars WHERE id=?').get(req.params.id);
+  if(!row)return res.sendStatus(404);
+  res.set('X-Content-Type-Options','nosniff').type(row.mime).send(Buffer.from(row.data));
+});
 
 const billing = require('./courses/payments').payments(db, auth);
 app.post('/api/payments/webhook', express.raw({type:'application/json',limit:'512kb'}), billing.webhook);
@@ -86,45 +110,45 @@ const memUsers = new Map();
 const memSessions = new Map();
 
 // ─── DB helpers ───────────────────────────────────────────────────────────────
-function dbGetUser(email) {
+async function dbGetUser(email) {
   if (db) {
-    const row = db.prepare('SELECT * FROM users WHERE email = ?').get(email);
+    const row = await db.prepare('SELECT * FROM users WHERE email = ?').get(email);
     if (!row) return null;
     return { ...row, badges: JSON.parse(row.badges || '[]'), skillAnalysis: row.skill_analysis ? JSON.parse(row.skill_analysis) : null, roadmap: row.roadmap ? JSON.parse(row.roadmap) : null };
   }
   return memUsers.get(email) || null;
 }
-function dbSetUser(user) {
+async function dbSetUser(user, creating=false) {
   if (db) {
-    const existing = db.prepare('SELECT id FROM users WHERE email = ?').get(user.email);
+    const existing = !creating && await db.prepare('SELECT id FROM users WHERE email = ?').get(user.email);
     if (existing) {
-      db.prepare(`UPDATE users SET name=?,password_hash=?,background=?,goal=?,city=?,xp=?,level=?,badges=?,avatar=?,skill_analysis=?,roadmap=? WHERE email=?`)
+      await db.prepare(`UPDATE users SET name=?,password_hash=?,background=?,goal=?,city=?,xp=?,level=?,badges=?,avatar=?,skill_analysis=?,roadmap=? WHERE email=?`)
         .run(user.name, user.password_hash, user.background || '', user.goal || '', user.city || '', user.xp || 0, user.level || 1, JSON.stringify(user.badges || []), user.avatar || null, user.skillAnalysis ? JSON.stringify(user.skillAnalysis) : null, user.roadmap ? JSON.stringify(user.roadmap) : null, user.email);
     } else {
-      db.prepare(`INSERT INTO users (id,name,email,password_hash,background,goal,city,xp,level,badges,avatar,skill_analysis,roadmap) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)`)
+      await db.prepare(`INSERT INTO users (id,name,email,password_hash,background,goal,city,xp,level,badges,avatar,skill_analysis,roadmap) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)`)
         .run(user.id, user.name, user.email, user.password_hash, user.background || '', user.goal || '', user.city || '', user.xp || 0, user.level || 1, JSON.stringify(user.badges || []), user.avatar || null, user.skillAnalysis ? JSON.stringify(user.skillAnalysis) : null, user.roadmap ? JSON.stringify(user.roadmap) : null);
     }
   } else {
     memUsers.set(user.email, user);
   }
 }
-function dbGetSession(token) {
-  if (db) return db.prepare('SELECT email FROM sessions WHERE token = ?').get(token)?.email;
+async function dbGetSession(token) {
+  if (db) return (await db.prepare('SELECT email FROM sessions WHERE token = ?').get(token))?.email;
   return memSessions.get(token);
 }
-function dbSetSession(token, email) {
+async function dbSetSession(token, email) {
   if (db) {
-    try { db.prepare('INSERT INTO sessions (token, email) VALUES (?, ?)').run(token, email); } catch {}
+    await db.prepare('INSERT INTO sessions (token, email) VALUES (?, ?)').run(token, email);
   } else {
     memSessions.set(token, email);
   }
 }
-function dbDeleteSession(token) {
-  if (db) db.prepare('DELETE FROM sessions WHERE token = ?').run(token);
+async function dbDeleteSession(token) {
+  if (db) await db.prepare('DELETE FROM sessions WHERE token = ?').run(token);
   else memSessions.delete(token);
 }
-function dbAllUsers() {
-  if (db) return db.prepare('SELECT * FROM users').all().map(r => ({ ...r, badges: JSON.parse(r.badges || '[]') }));
+async function dbAllUsers() {
+  if (db) return (await db.prepare('SELECT * FROM users').all()).map(r => ({ ...r, badges: JSON.parse(r.badges || '[]') }));
   return Array.from(memUsers.values());
 }
 
@@ -150,50 +174,53 @@ if(process.env.HOST==='127.0.0.1' && !externalGeminiKey) {
 const getOpenings = require('./openings').jobFeed();
 
 // ─── XP & Badges ──────────────────────────────────────────────────────────────
-function addXP(u, amt, bid) {
+async function addXP(u, amt, bid) {
   u.xp = (u.xp || 0) + amt;
   u.level = Math.floor(u.xp / 100) + 1;
   if (bid && !u.badges.includes(bid)) u.badges.push(bid);
-  dbSetUser(u);
+  await dbSetUser(u);
 }
 
 // ─── Auth Routes ──────────────────────────────────────────────────────────────
-app.post('/api/auth/register', (req, res) => {
+app.post('/api/auth/register', async (req, res) => {
   const { name, email, password, background, goal, city } = req.body;
   if (!name || !email || !password) return res.status(400).json({ error: 'Name, email and password required.' });
   if (password.length < 6) return res.status(400).json({ error: 'Password must be at least 6 characters.' });
-  if (dbGetUser(email)) return res.status(400).json({ error: 'Email already registered.' });
+  if (await dbGetUser(email)) return res.status(400).json({ error: 'Email already registered.' });
   const user = { id: genId(), name, email, password_hash: hashPassword(password), background: background || '', goal: goal || '', city: city || '', xp: 0, level: 1, badges: [], avatar: null, skillAnalysis: null, roadmap: null, createdAt: new Date().toISOString() };
-  dbSetUser(user);
+  try {await dbSetUser(user,true);} catch(e) {
+    if(/UNIQUE constraint failed: users.email/.test(e.message))return res.status(409).json({error:'Email already registered.'});
+    throw e;
+  }
   const token = genId();
-  dbSetSession(token, email);
+  await dbSetSession(token, email);
   res.json({ token, user: safe(user) });
 });
 
-app.post('/api/auth/login', (req, res) => {
+app.post('/api/auth/login', async (req, res) => {
   const { email, password } = req.body;
-  const user = dbGetUser(email);
+  const user = await dbGetUser(email);
   if (!user) return res.status(401).json({ error: 'Invalid email or password.' });
   const valid = user.password_hash ? verifyPassword(password, user.password_hash) : (user.password === password); // legacy fallback
   if (!valid) return res.status(401).json({ error: 'Invalid email or password.' });
   const token = genId();
-  dbSetSession(token, email);
+  await dbSetSession(token, email);
   res.json({ token, user: safe(user) });
 });
 
-app.post('/api/auth/logout', (req, res) => {
+app.post('/api/auth/logout', async (req, res) => {
   const token = req.headers.authorization?.replace('Bearer ', '');
-  if (token) dbDeleteSession(token);
+  if (token) await dbDeleteSession(token);
   res.json({ ok: true });
 });
 
 // ─── Auth Middleware ───────────────────────────────────────────────────────────
-function auth(req, res, next) {
+async function auth(req, res, next) {
   const token = req.headers.authorization?.replace('Bearer ', '');
   if (!token) return res.status(401).json({ error: 'Unauthorized.' });
-  const email = dbGetSession(token);
+  const email = await dbGetSession(token);
   if (!email) return res.status(401).json({ error: 'Session expired. Please log in again.' });
-  const user = dbGetUser(email);
+  const user = await dbGetUser(email);
   if (!user) return res.status(401).json({ error: 'User not found.' });
   req.user = user;
   next();
@@ -203,22 +230,33 @@ function auth(req, res, next) {
 const courses = require('./courses/routes').courseRoutes(db, auth, Date.now, undefined, billing);
 app.use('/api', courses);
 
-app.get('/api/me', auth, (req, res) => res.json(safe(req.user)));
+app.get('/api/me', auth, async (req, res) => res.json(safe(req.user)));
 
-app.put('/api/me', auth, (req, res) => {
+app.put('/api/me', auth, async (req, res) => {
   const { name, background, goal, city } = req.body;
   const u = req.user;
   if (name) u.name = name;
   if (background !== undefined) u.background = background;
   if (goal !== undefined) u.goal = goal;
   if (city !== undefined) u.city = city;
-  dbSetUser(u);
+  await dbSetUser(u);
   res.json(safe(u));
 });
 
 // ─── Avatar Upload (FIXED: correct URL path) ──────────────────────────────────
-app.post('/api/avatar', auth, (req, res) => {
+app.post('/api/avatar', auth, async (req, res) => {
   const { base64 } = req.body;
+  if(db?.remote){
+    const match=typeof base64==='string' && base64.match(/^data:image\/(jpeg|png|webp);base64,([a-zA-Z0-9+/=]+)$/);
+    if(!match || match[2].length>3*1024*1024) return res.status(400).json({error:'Use a JPEG, PNG or WebP under 2 MB.'});
+    const bytes=Buffer.from(match[2],'base64');
+    if(bytes.length>2*1024*1024) return res.status(400).json({error:'Use an image under 2 MB.'});
+    const id=crypto.randomUUID();
+    await db.prepare('INSERT OR REPLACE INTO avatars (learner,id,mime,data) VALUES (?,?,?,?)').run(req.user.id,id,'image/'+match[1],bytes);
+    req.user.avatar='/api/avatars/'+id;
+    await addXP(req.user,10,'avatar_set');
+    return res.json({url:req.user.avatar,xp:req.user.xp,badges:req.user.badges});
+  }
   if (!base64) return res.status(400).json({ error: 'No image provided.' });
   try {
     // Strip data URL prefix if present
@@ -230,7 +268,7 @@ app.post('/api/avatar', auth, (req, res) => {
     fs.writeFileSync(fp, buf);
     // FIX: store the full relative URL that works from the frontend
     req.user.avatar = '/uploads/' + fn;
-    addXP(req.user, 10, 'avatar_set');
+    await addXP(req.user, 10, 'avatar_set');
     res.json({ url: req.user.avatar, xp: req.user.xp, badges: req.user.badges });
   } catch (e) {
     res.status(500).json({ error: 'Upload failed: ' + e.message });
@@ -252,11 +290,19 @@ app.get('/api/badges', auth, (req, res) => {
   res.json(ALL.map(b => ({ ...b, earned: (req.user.badges || []).includes(b.id) })));
 });
 
-app.get('/api/leaderboard', auth, (req, res) => {
-  res.json(dbAllUsers().map(u => ({ name: u.name, xp: u.xp || 0, level: u.level || 1, badges: (u.badges || []).length, city: u.city || 'India', avatar: u.avatar || null })).sort((a, b) => b.xp - a.xp).slice(0, 10));
+app.get('/api/leaderboard', auth, async (req, res) => {
+  res.json((await dbAllUsers()).map(u => ({ name: u.name, xp: u.xp || 0, level: u.level || 1, badges: (u.badges || []).length, city: u.city || 'India', avatar: u.avatar || null })).sort((a, b) => b.xp - a.xp).slice(0, 10));
 });
 
-app.get('/api/status', (req, res) => res.json({ ok: true, aiMode: ai.configured ? 'gemini-configured' : 'unconfigured', db: db ? 'sqlite' : 'in-memory' }));
+app.get('/api/status',async(req,res)=>{
+  if(db)await db.ready();
+  res.status(db?200:503).json({ok:!!db,aiMode:ai.configured?'gemini-configured':'unconfigured',db:db?.remote?'libsql':db?'sqlite':'unavailable'});
+});
+app.use('/api',(err,req,res,next)=>{
+  if(res.headersSent)return next(err);
+  const status=err.status===413?413:err.status===400?400:503;
+  res.status(status).json({error:status===413?'Request too large.':status===400?'Invalid request.':'Unable to reach learner storage. Please retry.'});
+});
 
 // ─── Serve React build ────────────────────────────────────────────────────────
 const BUILD = path.join(__dirname, 'app', 'build');
@@ -277,9 +323,10 @@ app.use(express.static(BUILD));
 );
 
 const PORT = process.env.PORT || 3001;
-app.listen(PORT, process.env.HOST, () => {
+module.exports=app;
+if(require.main===module && !hosted)app.listen(PORT, process.env.HOST, () => {
   console.log('\n✅  MARGDARSHAK → http://localhost:' + PORT);
-  console.log('🗃️  Database: ' + (db ? 'SQLite (margdarshak.db) — data persists across restarts' : 'In-memory (install better-sqlite3 for persistence)'));
+  console.log('🗃️  Database: ' + (db?.remote ? 'libSQL' : db ? 'SQLite' : 'In-memory (install better-sqlite3 for persistence)'));
   console.log('🤖  AI: ' + (ai.configured ? 'Gemini configured (' + ai.model + ')' : 'Awaiting a provider key'));
   if (!ai.configured) console.log('\n💡  Get free Gemini key: https://aistudio.google.com/app/apikey\n    Add to .env: GEMINI_API_KEY=your_key\n');
   console.log('🏠  Landing: http://localhost:' + PORT + '/');

@@ -33,7 +33,7 @@ function Library({ courses, user }) {
       <div className="cp-library-stats"><strong>{published.length} full courses</strong><span>{published.reduce((s,c) => s + c.count, 0)} lectures</span>
         <span>{timeLabel(published.reduce((s,c) => s + c.total, 0))} of video</span></div>
     </header>
-    {user ? <CoursePass/> : <div className="cp-enroll"><div><strong>All nine courses · ₹599 one time</strong><p>Includes quizzes and a certificate for each course you complete.</p></div>
+    {user ? <CoursePass/> : <div className="cp-enroll"><div><strong>₹99 per course · ₹599 for all nine</strong><p>Includes quizzes and a certificate for each course you complete.</p></div>
       <a className="cp-btn" href="/?auth=login&next=%2Fcourses">Sign in for course access</a></div>}
     <div className="cp-filters" aria-label="Filter courses">
       {user && <><button aria-pressed={!mine} onClick={() => setMine(false)}>All courses <b>{published.length}</b></button>
@@ -56,7 +56,7 @@ function Library({ courses, user }) {
           <div className="cp-credit">{course.institute}{useStudyPlan && course.weeks ? ' · ' + course.weeks + '-week syllabus' : ''}</div>
           <div className="cp-meta"><span><ListVideo size={15}/>{course.count} lectures</span><span><Clock3 size={15}/>{timeLabel(course.total)}</span></div>
           {course.enrolled && <div className="cp-enrolled">{course.certificateId ? 'Certificate earned' : percent(course.watched, course.total) + '% watched'}</div>}
-          <Link className="cp-card-link" to={url}>{course.enrolled ? 'Open my course' : 'View syllabus and videos'}<ArrowRight size={16}/></Link>
+          <Link className="cp-card-link" to={url}>{course.enrolled ? 'Open my course' : course.unlocked ? 'Enroll in course' : 'View syllabus · ₹99'}<ArrowRight size={16}/></Link>
         </div></article>;
     })}</div>
     {!visible.length && <section className="cp-empty"><h2>{mine && !enrolled.length ? 'Your courses will appear here' : 'No courses match these filters'}</h2>
@@ -108,8 +108,8 @@ function Classroom({ initial }) {
       <a className="cp-source" href={course.source} target="_blank" rel="noreferrer">Lecture source and credits <ExternalLink size={12}/></a>
       <small className="cp-attribution">Recordings by the National Programme on Technology Enhanced Learning · CC BY-NC-SA</small></details>
     </header>
-    {!course.enrolled && (user ? <CoursePass onAccess={enroll} enrolling={busy}/> : <div className="cp-enroll">
-      <div><strong>All nine courses · ₹599 one time</strong><p>This course has {course.count} lectures and {timeLabel(course.total)} of video.</p></div>
+    {!course.enrolled && (user ? <CoursePass course={course} onAccess={enroll} enrolling={busy}/> : <div className="cp-enroll">
+      <div><strong>₹99 per course · ₹599 for all nine</strong><p>This course has {course.count} lectures and {timeLabel(course.total)} of video.</p></div>
       <a className="cp-btn" href={'/?auth=login&next='+encodeURIComponent('/courses/'+course.id+(params.get('pace')==='6'?'?pace=6':''))}>Sign in to enroll <ArrowRight size={15}/></a></div>)}
     {error && <p className="cp-alert" role="alert">{error}</p>}
     <div className={'cp-classroom' + (course.enrolled ? '' : ' preview')}>
@@ -156,6 +156,6 @@ export default function Courses() {
   if (!ready) return <p role="status">Loading courses…</p>;
   const content = <div className="cp"><CourseContent key={(user?.id || 'guest') + (courseId || 'library')} courseId={courseId}/></div>;
   if (user) return <AppShell>{content}</AppShell>;
-  return <main className="cp-public"><nav className="cp-public-nav"><a href="/"><img src="/assets/logo-mark.png" alt=""/>Margdarshak</a>
+  return <main className="cp-public"><nav className="cp-public-nav"><a className="mg-brand" href="/"><img src="/assets/margdarshak-brand.png" alt="Margdarshak"/></a>
     <a href={'/?auth=login&next=' + encodeURIComponent('/courses' + (courseId ? '/' + courseId : ''))}>Sign in</a></nav>{content}</main>;
 }

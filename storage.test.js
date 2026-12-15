@@ -1,0 +1,57 @@
+const {spawnSync}=require('node:child_process');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const os=require('node:os');
+const path=require('node:path');
+const {pathToFileURL}=require('node:url');
+const {createClient}=require('@libsql/client');
+const {storage}=require('./storage');
+const {dailyBudget}=require('./ai-budget');
+const {payments}=require('./courses/payments');
+const {courseRoutes}=require('./courses/routes');
+
+if(process.argv[2]==='--storage-worker') {
+  checkStorage(process.argv[3],process.argv[4]).catch(error=>{console.error(error);process.exitCode=1;});
+} else require('node:test').test('libSQL preserves orders, progress and daily usage across process restarts',t=>{
+  const directory=fs.mkdtempSync(path.join(os.tmpdir(),'mg-libsql-'));
+  const file=path.join(directory,'test.sqlite');
+  t.after(()=>{
+    for(const suffix of ['','-wal','-shm','-journal'])if(fs.existsSync(file+suffix))fs.unlinkSync(file+suffix);
+    fs.rmdirSync(directory);
+  });
+  // Running two processes also releases native SQLite file handles before Windows cleanup.
+  for(const phase of ['write','read']) {
+    const result=spawnSync(process.execPath,[__filename,'--storage-worker',file,phase],{encoding:'utf8',timeout:30000});
+    assert.ifError(result.error);
+    assert.equal(result.status,0,result.stderr);
+  }
+});
+
+async function checkStorage(file,phase){
+  const client=createClient({url:pathToFileURL(file).href});
+  try {
+    const db=storage(client),auth=()=>{};
+    const billing=payments(db,auth,{});
+    const courses=courseRoutes(db,auth,Date.now,undefined,billing);
+    const budget=dailyBudget(db,{AI_DAILY_PER_LEARNER:1},()=>123456);
+    await db.ready();
+    if(phase==='write') {
+      const add=db.prepare("INSERT INTO course_orders (order_id,learner,mode,amount,coupon,status,created_at,product) VALUES (?, 'learner','live',9900,'','paid',1,'106106212')");
+      await assert.rejects(db.transaction(async()=>{
+        await add.run('rolledback');
+        throw Error('rollback');
+      }).immediate(),/rollback/);
+      assert.equal(await billing.hasAccess('learner','106106212'),false);
+      await add.run('ok');
+      await db.prepare("INSERT INTO course_enrollments(learner,course,access_type,started_at) VALUES('learner','nptel-106106212','purchase','2026-11-01')").run();
+      await budget('learner','pick','goal',async()=>({index:2}));
+    } else {
+      assert.equal(await billing.hasAccess('learner','106106212'),true);
+      assert.equal(await billing.hasAccess('learner','110105156'),false);
+      const list=await courses.forLearner({id:'learner'});
+      assert.deepEqual(list.filter(c=>c.enrolled).map(c=>c.id),['106106212']);
+      assert.deepEqual((await budget('learner','pick','goal',()=>assert.fail('cache miss'))).value,{index:2});
+      await assert.rejects(budget('learner','roadmap','new',()=>{}),{status:429});
+    }
+  } finally {client.close();}
+}

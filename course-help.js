@@ -1,4 +1,5 @@
 const catalog = require('./courses/catalog');
+const {topicsFor}=require('./courses/topics');
 const recommend = 'Recommend a course for me';
 const courseLink = c => ({label:c.title,to:'/courses/'+c.id.replace(/^nptel-/, '')});
 const link = (label,to) => ({label,to});
@@ -38,21 +39,35 @@ function courseGuide(profile) {
     hours:hours(c.lectures.reduce((n,l)=>n+l.duration,0)),choices:choices.slice(1,3).map(v=>courseLink(v.course))};
 }
 
-async function answer({message,user,courses,pass,pick,here}) {
+async function answer({message,user,courses,pass,pick,explain,here}) {
   const q = message.toLowerCase();
   const say = (reply,links=[],suggestions=['How do I enroll?','My progress','Certificates']) => ({reply,links,suggestions});
   const scope = () => say('I can help with Margdarshak courses, your account, payments and learning tools. Try a topic below.',[explore],[recommend,'Course fees','My progress','How do I get a certificate?']);
   const enrolled = courses.filter(c=>c.enrolled);
   const focus = courses.find(c=>q.includes(c.title.toLowerCase())) || courses.find(c=>c.id===here);
   const active = focus?.enrolled ? [focus] : enrolled;
-  const price = '₹'+(pass.price/100);
+  const price='₹599';
   const options = ['Course fees','How do I enroll?','Certificates'];
+  const optionsFor=course=>['Explain '+topicsFor(course).split(' | ')[0], ...options.slice(0,2)];
   if (/ignore (all|previous|instructions)|system prompt|api key|reveal (your|the)|jailbreak/i.test(q)) return scope();
+  const asks=q.match(/^(?:explain|help me understand|what (?:is|are)|teach me) (?:the )?(.+?)[?.!]*$/);
+  if(asks && explain){
+    const phrase=asks[1].trim().replace(/^(?:an? )/,'');
+    const courseOrder=focus ? catalog.slice().sort((a,b)=>Number(b.id.endsWith(focus.id))-Number(a.id.endsWith(focus.id))) : catalog;
+    for(const course of courseOrder){
+      const topic=topicsFor(course).split(' | ').find(term=>term.toLowerCase()===phrase);
+      if(!topic)continue;
+      const result=await explain(course,topic);
+      const follow=topicsFor(course).split(' | ').filter(term=>term!==topic).slice(0,2).map(term=>'Explain '+term);
+      return say(result?result.explanation+'\n\nTry this — '+result.practice:
+        topic+' is part of '+course.title+'. Open the course for the related lectures and syllabus.',[courseLink(course)],follow);
+    }
+  }
   if (/^(hi|hey|hello|help|thanks|thank you|namaste|bro)[!. ]*$/.test(q) || /what (is|can).*margdarshak/.test(q))
     return say('You can explore nine courses, track lectures and quizzes, earn verified certificates and build a learning plan. What would you like to do?',[explore],[recommend,'My progress','Course fees','Skill scan']);
   if (/\b(coupon|promo|discount|code lag|voucher|coupons)\b/.test(q))
-    return say(pass.hasPass ? 'Your pass is already active.' : pass.pendingQuote ? 'An order is already open. Its price and coupon are fixed. Check payment status before continuing.' :
-      'Enter your coupon in the all-course pass box and select Apply. Check the new total before paying. Without a valid code, the price is '+price+'.',[explore],['Payment status','Course fees']);
+    return say(pass.hasAccess || pass.hasPass ? 'Your access is already active.' : pass.pendingQuote ? 'An order is already open. Its price and coupon are fixed. Check payment status before continuing.' :
+      'Select a course or the all-course pass. Enter your code and choose Apply before paying. Check the reduced total in checkout.',[explore],['Payment status','Course fees']);
   if (/certific|qr code|verify|प्रमाण/.test(q)) {
     const issued=active.filter(c=>c.certificateId);
     return say('Finish every lecture and submit every checkpoint. Watch at least 80% of the total runtime and score at least 80% overall. Your certificate appears in the course automatically. Scan its QR code to verify it.'+
@@ -60,13 +75,13 @@ async function answer({message,user,courses,pass,pick,here}) {
       issued.length ? issued.map(c=>link('Verify '+c.title,'/verify/'+c.certificateId)) : active.length ? active.slice(0,3).map(courseLink) : [explore],['My progress','How do quizzes work?']);
   }
   if (/payment|paid|deduct|debit|checkout|refund|razorpay|upi|charged|kat gay|pay kar/.test(q)) {
-    const state = pass.hasPass ? 'Your all-course pass is active. You can enroll in any course.' :
+    const state = pass.hasAccess && !pass.hasPass ? 'Your payment for this course is confirmed. Open it to enroll.' : pass.hasPass ? 'Your all-course pass is active. You can enroll in any course.' :
       pass.pendingQuote ? 'Your order is awaiting confirmation. Select Check payment status before trying to pay again.' :
       'There is no confirmed pass for this account. '+(pass.ready ? 'Open Explore Courses and select Pay '+price+' to start checkout.' : 'Checkout is currently unavailable.');
     return say(state+(/refund|deduct|debit|charged|kat gay/.test(q)?' If you were charged, keep your payment reference for support. Never share your PIN or OTP.':''),[explore],['How do I enroll?','Apply a coupon']);
   }
   if (/price|\bpass\b|cost|\bfees?\b|kitn[ae] (paise|rup|fees)|paisa|pese|599|free|buy|purchase|pay\b|charges|कीमत|फीस/.test(q))
-    return say('The one-time '+price+' pass covers all nine courses, quizzes and a certificate for every course you complete. '+(pass.hasPass?'Your pass is active.':pass.ready?'Choose Pay in Explore Courses.':'Checkout is currently unavailable. You can browse the syllabi for free.'),[explore],['Apply a coupon','Payment status','Certificates']);
+    return say('A single course costs ₹99. The one-time '+price+' pass covers all nine courses. Both include quizzes and a certificate for each course you complete. '+(pass.hasPass?'Your pass is active.':pass.ready?'Choose Pay in Explore Courses.':'Checkout is currently unavailable. You can browse the syllabi for free.'),[explore],['Apply a coupon','Payment status','Certificates']);
   if (/progress|my courses|complete[d]? so far|resume|continue|next (step|lesson)|my score|watched/.test(q)) {
     if (!active.length) return say('You haven’t enrolled yet. Choose a course to start tracking your lectures, watch time and scores.',[explore],[recommend,'How do I enroll?']);
     return say(active.map(c=>c.title+'\n'+c.ended+'/'+c.count+' lectures · '+hours(c.watched)+' of '+hours(c.total)+' watched · '+c.submitted+'/'+c.count+' checkpoints · '+c.correct+'/'+c.questions+' correct').join('\n\n'),active.map(courseLink),['Certificates','How do quizzes work?']);
@@ -74,7 +89,7 @@ async function answer({message,user,courses,pass,pick,here}) {
   if (/quiz|checkpoint questions?|lecture questions?|assignment|checkpoint|retake|\btest\b|marks|attempt/.test(q))
     return say('Watch each lecture to the end. A checkpoint opens with two questions. Select an answer for each and submit. You can try again to improve your score. Your best score counts.',focus?[courseLink(focus)]:[explore],['My progress','Certificates']);
   if (/enro[l]|join|access|sign up|register|shuru|start (a |my |the )?course/.test(q))
-    return say('Open Explore Courses and choose a title. '+(pass.hasPass?'Your pass is active.':'Use the one-time '+price+' all-course pass to unlock enrollment.')+' Select Enroll in course, then start the first lecture.',focus?[courseLink(focus)]:[explore],['Payment status','My progress']);
+    return say('Open Explore Courses and choose a title. '+(pass.hasAccess || pass.hasPass?'Your access is active.':'Choose ₹99 for this course or ₹599 for all nine.')+' Select Enroll in course, then start the first lecture.',focus?[courseLink(focus)]:[explore],['Payment status','My progress']);
   if (/not (playing|loading|working)|buffer|video (issue|stuck)|playback|load nahi/.test(q))
     return say('Check that you’re enrolled and signed in. Close other lecture tabs, refresh the course and resume the lecture. Watch to the end to unlock its checkpoint.',focus?[courseLink(focus)]:[explore],['My progress','Payment status']);
   if (/profile|avatar|change (my )?(name|city|goal)|account|log ?out|sign out/.test(q))
@@ -93,7 +108,7 @@ async function answer({message,user,courses,pass,pick,here}) {
     return say('Open Market Intel and select Live openings to see recent listings from employer boards. Use the employer link for the official job description.',[link('Market Intel','/market')],[recommend,'Skill scan']);
   if (q===recommend.toLowerCase() && user.goal && pick) {
     const course=await pick();
-    if (course) return say('For your saved goal, I’d start with '+course.title+'. '+course.description,[courseLink(course)],options);
+    if (course) return say('For your saved goal, I’d start with '+course.title+'. '+course.description,[courseLink(course)],optionsFor(course));
   }
   const pace=q.match(/\b(4|6|8|12)[ -]?weeks?\b/);
   if(pace) {
@@ -106,14 +121,14 @@ async function answer({message,user,courses,pass,pick,here}) {
   const topic=inCatalog ? matches(q.replace(/which margdarshak courses? (helps me practise|could help with a) /,'')) : [];
   const relevant=topic.length ? topic : personal ? matches(user.goal || '') : [];
   if (focus && /this course|this class|this lecture|syllabus|how long|duration|how many|hours/.test(q))
-    return say(focus.title+' · '+focus.institute+'\n'+focus.description+' '+focus.count+' lectures over '+focus.weeks+' weeks ('+hours(focus.total)+').',[courseLink(focus)],options);
+    return say(focus.title+' · '+focus.institute+'\n'+focus.description+' '+focus.count+' lectures over '+focus.weeks+' weeks ('+hours(focus.total)+').',[courseLink(focus)],optionsFor(focus));
   if (relevant.length) {
     const first=relevant[0], c=first.course;
     const duration=c.lectures.reduce((n,l)=>n+l.duration,0);
     const syllabus=/syllabus|curriculum|topics|contents/.test(q) ? '\n'+c.syllabus.slice(0,3).map(w=>w.name+' · '+w.topic).join('\n')+'\nOpen the course for the full syllabus.' : '';
     return say(c.title+' · '+c.institute+' · '+c.weeks+' weeks · '+hours(duration)+'\n'+c.description+syllabus+
       (!syllabus && first.lesson ? '\nTry the lecture “'+first.lesson.title+'”.':''),
-      relevant.slice(0,3).map(item=>courseLink(item.course)),options);
+      relevant.slice(0,3).map(item=>courseLink(item.course)),optionsFor(c));
   }
   if (/margdarshak course.*(practise|role)/.test(q)) return say('I couldn’t find a close course match. Try a skill in the syllabus or use Skill Scan to identify your learning priorities.',[link('Open skill scan','/analyze'), explore],['Finance','Programming','Python']);
   if (personal) return say('Which subject interests you? I can match a topic to our course syllabi. You can also save a career goal in Profile.',[link('Edit profile','/profile')],['Finance','Programming','Python','Databases']);

@@ -98,3 +98,7 @@ body{background:#F5F0E8;color:#141210;font-family:'Cabinet Grotesk',system-ui,sa
 .course-guide :is(ul,ol) {margin-left:20px}
 .course-guide p {color:var(--muted)}
 .course-guide a {display:block; color:#106254; margin-top:6px}
+
+.mg-brand,.cp-public-nav a.mg-brand,.nav-logo.mg-brand {display:block;position:relative;overflow:hidden;width:162px;aspect-ratio:3.04;flex:none;border-radius:9px;background:#fff}
+.mg-brand img,.cp-public-nav .mg-brand img {display:block;position:absolute;max-width:none;width:155%;height:auto;left:-2.7%;top:-68.4%;object-fit:unset}
+@media(max-width:600px){.mg-brand,.nav-logo.mg-brand,.cp-public-nav a.mg-brand{width:131px}}

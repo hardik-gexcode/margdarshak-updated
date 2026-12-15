@@ -7,6 +7,7 @@ const str = {type:'STRING'}, score = {type:'INTEGER',minimum:0,maximum:100}, boo
 const list = (items, minItems=1, maxItems=8) => ({type:'ARRAY',items,minItems,maxItems});
 const obj = properties => ({type:'OBJECT',properties,required:Object.keys(properties)});
 const schemas = {
+  explain:obj({explanation:str,practice:str}),
   pick:obj({index:{type:'INTEGER',minimum:0,maximum:catalog.length-1}}),
   analyze:obj({matchScore:score,readinessScore:score,marketInsight:str,salaryRange:str,
     topRoles:list(obj({title:str,match:score,avgSalary:str,demand:str,openings:str}),3,3),
@@ -37,7 +38,7 @@ function gemini(env=process.env, request=require('./provider-http').providerJson
       response=await request('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(model)+':generateContent',{
         method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},signal:AbortSignal.timeout(65000),
         body:JSON.stringify({systemInstruction:{parts:[{text:system}]},contents,
-          generationConfig:{maxOutputTokens:kind==='pick'?128:3072,responseMimeType:'application/json',responseSchema:schemas[kind]}}),
+          generationConfig:{maxOutputTokens:kind==='pick'?128:kind==='explain'?256:3072,responseMimeType:'application/json',responseSchema:schemas[kind]}}),
       });
     } catch {throw fault(503,'The AI service could not be reached. Please retry.');}
     if(response.status===429) throw fault(429,'The AI service has reached its usage limit. Please try again later.');
@@ -70,7 +71,7 @@ function guidanceRoutes(auth,{db,ai,getUser,addXP,getOpenings,forLearner,passSta
     if(typeof body.message!=='string' || !body.message.trim() || body.message.length>320 || body.history!=null)
       throw fault(400,'Enter one Margdarshak question of up to 320 characters.');
     const message=body.message.trim();
-    // Only an explicit course recommendation can use a credit. The model receives
+    // Course selection receives only a saved goal, never free-form chat. It uses
     // a bounded saved goal and can only select an existing course by index.
     const pick=async()=>{
       if(!ai.configured || message.toLowerCase()!==recommend.toLowerCase()) return null;
@@ -82,10 +83,22 @@ function guidanceRoutes(auth,{db,ai,getUser,addXP,getOpenings,forLearner,passSta
         return catalog[value.index];
       } catch {return null;} // Local curriculum matching is always available.
     };
-    const result=await answer({message,user,pick,here:body.courseId,courses:forLearner(user),pass:passStatus(user.id)});
-    const current=getUser(user.email);
+    // Only verified subject names from the server's syllabus reach this prompt.
+    const explain=async(course,topic)=>{
+      if(!ai.configured)return null;
+      const lesson={course:course.title,topic};
+      try{
+        const {value}=await budget(user.id,'explain',lesson,()=>ai.generate('explain',
+          'For this Margdarshak course, explain only the given topic in two short sentences. Give one brief practice exercise without an answer key, links, personal advice or promises. Maximum 75 words total.',
+          JSON.stringify(lesson)));
+        return value;
+      }catch{return null;}
+    };
+    const [courses,pass]=await Promise.all([forLearner(user),passStatus(user.id,typeof body.courseId==='string'?body.courseId:'all')]);
+    const result=await answer({message,user,pick,explain,here:body.courseId,courses,pass});
+    const current=await getUser(user.email);
     if(!current) throw fault(401,'Please sign in again.');
-    if(!current.badges.includes('first_chat')) addXP(current,5,'first_chat');
+    if(!current.badges.includes('first_chat')) await addXP(current,5,'first_chat');
     res.json({...result,xp:current.xp,badges:current.badges});
   }));
   for(const kind of Object.keys(instructions)) router.post('/'+kind,auth,safeRoute(async(req,res)=>{
@@ -119,14 +132,14 @@ function guidanceRoutes(auth,{db,ai,getUser,addXP,getOpenings,forLearner,passSta
         return result;
       });
       // Re-read after the provider request so simultaneous chat and scan saves retain each other.
-      const user=getUser(current.email);
+      const user=await getUser(current.email);
       if(!user) throw fault(401,'Please sign in again.');
       if(kind==='analyze'){
         Object.assign(user,{goal,background,city:profile.city,skillAnalysis:{...value,currentSkills:profile.currentSkills || '',generatedAt:new Date().toISOString()}});
-        addXP(user,cached?0:50,'first_analysis');return res.json({cached,analysis:user.skillAnalysis,xp:user.xp,badges:user.badges});
+        await addXP(user,cached?0:50,'first_analysis');return res.json({cached,analysis:user.skillAnalysis,xp:user.xp,badges:user.badges});
       }
       if(kind==='roadmap'){
-        user.roadmap={...value,generatedAt:new Date().toISOString()};addXP(user,cached?0:30,'roadmap_created');return res.json({cached,roadmap:user.roadmap,xp:user.xp,badges:user.badges});
+        user.roadmap={...value,generatedAt:new Date().toISOString()};await addXP(user,cached?0:30,'roadmap_created');return res.json({cached,roadmap:user.roadmap,xp:user.xp,badges:user.badges});
       }
   }));
   return router;

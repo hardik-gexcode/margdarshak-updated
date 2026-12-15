@@ -1,0 +1,10 @@
+**/.env
+**/.env.*
+**/*.db
+**/*.db-*
+**/*.sqlite*
+uploads/
+**/node_modules/
+app/build/
+public/
+**/*.log

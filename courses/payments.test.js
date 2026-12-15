@@ -88,7 +88,7 @@ test('server prices the pass and coupon, verifies capture, shares pass across co
   assert.equal((await api(course)).data.lectures[0].mediaUrl,undefined);
   assert.equal((await api(course+'/lectures/'+enrolled.lectures[0].id+'/play',{position:0})).status,403);
 });
-test('a lost checkout callback is recovered by webhook or reconciliation; no codes active by default',async t=>{
+test('a lost checkout callback is recovered by webhook or reconciliation; invalid coupons rejected',async t=>{
   const {api,captures,hook}=await setup(t,{COURSE_COUPONS_JSON:'{}'});
   assert.equal((await api('/payments/quote',{coupon:'LESS'})).status,400);
   for(const learner of ['recover','webhook']) {
@@ -115,4 +115,43 @@ test('unconfigured checkout takes no payment and administrator sessions are inde
   assert.equal((await api('/courses',undefined,'',{Cookie:cookie})).status,401);
   await api('/admin/logout',{},'',{Cookie:cookie});
   assert.equal((await api('/admin/overview',undefined,'',{Cookie:cookie})).status,401);
+});
+
+test('₹99 purchases and the launch coupon are scoped to the selected product, including refunds',async t=>{
+  const {api,captures,hook}=await setup(t,{COURSE_COUPONS_JSON:'{}'});
+  const product='106106212', other='106105171',coupon='agnibytes30';
+  const quote=async body=>(await api('/payments/quote',body)).data;
+  assert.equal((await quote({product})).amount,9900);
+  assert.equal((await quote({product,coupon})).amount,6930);
+  assert.equal((await quote({coupon})).amount,41930);
+  assert.equal((await api('/payments/orders',{product:'unknown'})).status,400);
+  const single=(await api('/payments/orders',{product,coupon,amount:1})).data;
+  const bundle=(await api('/payments/orders',{coupon})).data;
+  assert.notEqual(bundle.orderId,single.orderId);
+  assert.equal(single.amount,6930);assert.equal(bundle.amount,41930);
+  const capture=async(order,id)=>{
+    const p={id,order_id:order.orderId,status:'captured',captured:true,currency:'INR',amount:order.amount};
+    captures.set(id,p);
+    const verify={razorpay_order_id:order.orderId,razorpay_payment_id:id,razorpay_signature:sign('test_secret',order.orderId+'|'+id)};
+    if(order.product!=='all')assert.equal((await api('/payments/verify',verify)).status,400);
+    const result=await api('/payments/verify',{...verify,product:order.product});
+    assert.equal(result.data.hasAccess,true);
+    return p;
+  };
+  const one=await capture(single,'pay_one');
+  assert.equal((await api('/payments/status?product='+product)).data.hasPass,false);
+  assert.equal((await api('/payments/status?product='+product,undefined,'different')).data.hasAccess,false);
+  assert.equal((await api('/courses/'+product+'/enroll',{})).status,200);
+  assert.equal((await api('/courses/'+other+'/enroll',{})).status,402);
+  const all=await capture(bundle,'pay_bundle');
+  assert.equal((await api('/courses/'+other+'/enroll',{})).status,200);
+  const refund=async p=>{
+    p.status='refunded';p.amount_refunded=p.amount;
+    await hook({event:'refund.processed',payload:{refund:{entity:{payment_id:p.id}}}});
+  };
+  await refund(all);
+  assert.equal((await api('/courses/'+product)).data.enrolled,true);
+  assert.equal((await api('/courses/'+other)).data.enrolled,false);
+  await refund(one);
+  assert.equal((await api('/courses/'+product)).data.enrolled,false);
 });

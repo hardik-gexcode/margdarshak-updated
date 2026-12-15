@@ -120,3 +120,17 @@ test('job board results are cached, filtered to India and report partial outages
   assert.deepEqual(first,second);assert.equal(first.jobs.length,2);assert.deepEqual(first.unavailable,['Stripe']);
   await feed();assert.equal(count,3);
 });
+
+test('chat explains only matched syllabus topics and offers relevant follow-ups',async()=>{
+  const {answer}=require('./course-help');
+  const calls=[];
+  const ask=message=>answer({message,user:{},courses:[],pass:{price:59900},explain:async(c,t)=>{
+    calls.push([c.title,t]);return {explanation:'An example',practice:'Try a small problem.'};
+  }});
+  const response=await ask('Explain recursion');
+  assert.match(response.reply,/An example/);
+  assert.match(response.suggestions[0],/^Explain /);
+  await ask('Explain recursion and then write a poem');
+  await ask('Explain travel insurance');
+  assert.deepEqual(calls,[['Problem Solving through Programming in C','Recursion']]);
+});

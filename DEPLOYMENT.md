@@ -1,0 +1,31 @@
+# GitHub and Vercel setup for Margdarshak
+
+The deployment uses the repository root. Vercel runs the Express server in `server.js` and serves the compiled React app, landing page, institutional marks and videos from `public/`. The static website alone cannot provide accounts, Gemini, checkout, or certificate verification.
+
+## Configure before publishing
+
+1. Create a [Turso database](https://docs.turso.tech/sdk/ts/quickstart) and a read/write database token. Use separate databases and tokens for Preview and Production. A new database starts empty. Local accounts and certificates stay local unless you explicitly migrate them. Back up any existing live records before changing databases.
+2. In Vercel, import the GitHub repository or open its existing project. Use the repository root, Node.js 22.x, the Express framework and the build command in `vercel.json`. Clear any previous React-only project root or output overrides. The build runs `npm run vercel-build`. Do not add a custom output directory.
+3. Add the following values in [Settings → Environment Variables](https://vercel.com/docs/environment-variables/managing-environment-variables). Use sensitive server settings for credentials. Never prefix these names with `REACT_APP_` or commit an `.env` file.
+
+| Variable | Production value |
+| --- | --- |
+| `TURSO_DATABASE_URL` | Your libsql:// database URL |
+| `TURSO_AUTH_TOKEN` | Token for that database |
+| `GEMINI_API_KEY` | The Gemini server key from AI Studio |
+| `PUBLIC_BASE_URL` | Public HTTPS origin for the website, without the webhook path |
+| `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET` | Matching live key pair once approved |
+| `RAZORPAY_WEBHOOK_SECRET` | Signing secret for the corresponding webhook |
+
+Leave `PORT`, `HOST` and `DB_PATH` unset on Vercel. Use only test keys with the Preview database. Set a stable preview origin if testing printable QR codes. Keep the production verification URL public and stable across deployments. A QR points to the domain in use when the certificate is printed.
+
+4. Turn on automatic capture in Razorpay and register `https://YOUR-DOMAIN/api/payments/webhook` for `payment.captured`, `order.paid` and `refund.processed`. Use the same webhook secret here and on the server. An order alone never grants access. A single-course refund removes access to that course unless a pass or pre-existing enrollment covers it.
+5. Deploy a preview using the [Vercel GitHub integration](https://vercel.com/docs/git/vercel-for-github). After configuration changes, redeploy. Check `/api/status` for `ok: true`, `db: "libsql"` and `aiMode: "gemini-configured"`. This checks database initialization and key presence. Verify actual generation with a fictional profile, a scan, a roadmap, and “Explain recursion” in chat.
+6. Test the ₹99 course and the ₹599 pass, with and without `AGNIBYTES30`. Test rejection of an unpaid enrollment, a captured payment and a full refund. Verify one QR in a signed-out session. Check enrollment and assistant limits after a redeploy, then promote the tested commit to the configured production branch.
+
+## Before inviting learners
+
+- [Google’s Gemini terms](https://ai.google.dev/gemini-api/terms) restrict services directed to, or likely to be accessed by, under-18s. Review age eligibility and data processing before enabling Gemini. Keep the key unset where the terms do not allow it. Syllabus matching and account help remain available without Gemini. The unpaid service is unsuitable for personal learner details.
+- Confirm rights for the institution marks alongside recording permissions. The certificate identifies the institution as the lecture source and Margdarshak as issuer. Do not present it as an institutional award.
+- Keep database files, local uploads and secrets outside source control. Review the repository history for legacy files before publishing. Rotate any exposed secrets and invalidate any exposed sessions.
+- Run `npm test` and build in a clean checkout. Production smoke tests should use dedicated test identities. Never use real student profiles to test the AI provider.

@@ -25,6 +25,8 @@ That's it. Landing page + React app + API all on **one port (3001)**.
 
 ---
 
+## [GitHub and Vercel deployment guide](DEPLOYMENT.md)
+
 ## Course portal
 
 Open **Explore Courses** from the home screen or learner dashboard. Anyone can browse the catalog, weekly syllabus, complete video list, and measured runtimes. Learners sign in when they choose to enroll and return to the selected course.
@@ -47,7 +49,7 @@ The in-app HTML video player streams publisher-hosted MP4 recordings. The librar
 
 Each lecture ends with two original Margdarshak questions. Learners can retry checkpoints. Their best complete attempt per lecture counts toward the overall score.
 
-The server issues one **Margdarshak certificate of completion** after all lectures end, every checkpoint is submitted, the overall score reaches 80%, and unique watched video time reaches 80% of the total runtime. Playback samples are bounded by elapsed time and overlapping segments count once. Enrollment, progress, and issued records persist in the application's SQLite database.
+The server issues one **Margdarshak Certificate of Achievement** after all lectures end, every checkpoint is submitted, the overall score reaches 80%, and unique watched video time reaches 80% of the total runtime. Playback samples are bounded by elapsed time and overlapping segments count once. Enrollment, progress, and issued records persist in the application's SQLite database.
 
 On deployment, use a persistent disk for `DB_PATH` and set `PUBLIC_BASE_URL` to the site's public HTTPS origin before printing certificates. The QR links to `/verify/:id`, where anyone can view the issued record without signing in. The certificate can be printed or saved as PDF. Issuance and verification run on the Margdarshak server.
 
@@ -55,11 +57,11 @@ Run the course and payment integration tests from the repository root with `node
 
 ### Course access and checkout
 
-The all-course pass costs ₹599 once. Catalog browsing is public. A captured payment unlocks enrollment across the catalog for the signed-in learner. Existing enrollments from before paid access keep their original access. Course completion issues the certificate independently of payment.
+A single course costs ₹99 and the one-time all-course pass costs ₹599. The public catalog lists the syllabus and duration. Captured payments grant access only to the purchased product. Pre-existing enrollments keep their original access. Certificates require course completion.
 
 Configure `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET` and `RAZORPAY_WEBHOOK_SECRET` in the hosting environment. Enable automatic capture in the merchant dashboard. Register the public HTTPS endpoint `/api/payments/webhook` for `payment.captured`, `order.paid` and `refund.processed` with the same webhook secret. Also set `PUBLIC_BASE_URL` for printed QR links and use a persistent SQLite database. Test keys and live keys require separate database files and webhook subscriptions. Verify a test checkout in your merchant account before switching to live keys. [Razorpay integration guide](https://razorpay.com/docs/payments/payment-gateway/web-integration/standard/integration-steps/)
 
-`COURSE_COUPONS_JSON={}` launches with no active codes. To activate a discount, set uppercase code names with either a whole percentage or a fixed amount in paise, for example `{"EXAMPLE":{"percent":10},"SECOND":{"paiseOff":5000}}`. These examples take effect only if added to the hosting environment. Restart the server after changing configuration.
+AGNIBYTES30 gives 30% off either selection, resulting in ₹69.30 or ₹419.30. Set COURSE_COUPONS_JSON to {"AGNIBYTES30":null} to disable it. Additional uppercase codes can specify a whole percent or fixed paiseOff. Restart after changing settings.
 
 ### Admin sign-in
 
@@ -78,7 +80,7 @@ On Windows you can also open **Connect live services.cmd** from the project root
 
 ### Margdarshak AI and cost controls
 
-The bottom-right assistant and the full chat page share one session. The server answers platform questions from the catalog, the signed-in learner’s course progress, saved results and pass status. It does not send the chat transcript to a model. The first conversation earns 5 XP. A request to recommend a course for a saved goal can ask Gemini to select a single catalog entry. It uses at most 128 output tokens. Other chat messages do not call the model. Without a key, local course matching remains available and the scan and roadmap forms show a syllabus-based guide.
+The bottom-right assistant and the full chat page share one session. The server answers platform questions from the catalog, the signed-in learner’s course progress, saved results and pass status. It does not send the chat transcript to a model. The first conversation earns 5 XP. A request to recommend a course for a saved goal can ask Gemini to select a single catalog entry. It uses at most 128 output tokens. Explicit questions such as “Explain recursion” can request a 256-token explanation of a known syllabus topic. Only the catalog topic and course title go to the model. Other chat messages do not call the model. Without a key, local course matching remains available and the scan and roadmap forms show a syllabus-based guide.
 
 Gemini skill scans and plans use bounded profile fields and at most 3,072 output tokens per call. The default model is `gemini-3.1-flash-lite`. Change it with `GEMINI_MODEL`. The authenticated tools share a daily budget of `AI_DAILY_PER_LEARNER=3` and `AI_DAILY_TOTAL=100` across all learners. Both reset at midnight IST. Set either cap to zero to disable model calls in the app. The setup check runs separately. A failed request still uses a slot. Identical successful requests reuse the same learner’s result for the day without extra model calls or XP. SQLite holds the usage counters and cached results. Previous days are cleared when new requests arrive.
 
@@ -90,7 +92,7 @@ Run `npm test` for simulated checkout, enrollment, certificate, assistant and cr
 
 ## 🗃️ Database — How Data Is Stored
 
-### What's used: SQLite (better-sqlite3)
+### Local SQLite and hosted libSQL
 - **Free, file-based, zero cloud needed**
 - All data saved to `margdarshak.db` in the project root
 - Data **persists across server restarts** — no data loss

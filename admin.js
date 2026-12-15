@@ -2,6 +2,7 @@ const express = require('express');
 const { randomBytes, createHash, scryptSync, timingSafeEqual } = require('node:crypto');
 
 function adminRoutes(db, allUsers, env = process.env) {
+  db=require('./storage').storage(db);
   const router = express.Router();
   let accounts = {};
   try { accounts = JSON.parse(env.ADMIN_ACCOUNTS_JSON || '{}') || {}; }
@@ -18,7 +19,7 @@ function adminRoutes(db, allUsers, env = process.env) {
     if (!db) return res.status(503).json({error:'Admin sign-in is unavailable.'});
     next();
   });
-  router.post('/login', (req,res) => {
+  router.post('/login', async (req,res) => {
     const {login, password} = req.body || {};
     if (typeof login !== 'string' || typeof password !== 'string' || password.length > 512) return res.status(400).json({error:'Enter your admin login and password.'});
     const now = Date.now();
@@ -36,18 +37,18 @@ function adminRoutes(db, allUsers, env = process.env) {
     }
     attempts.delete(key);
     const token = randomBytes(32).toString('hex');
-    db.prepare('DELETE FROM admin_sessions WHERE expires <= ? OR token = ?').run(now,digest(tokenOf(req)));
-    db.prepare('INSERT INTO admin_sessions VALUES (?,?,?,?)').run(digest(token),id,digest(stored),now+lifetime);
+    await db.prepare('DELETE FROM admin_sessions WHERE expires <= ? OR token = ?').run(now,digest(tokenOf(req)));
+    await db.prepare('INSERT INTO admin_sessions VALUES (?,?,?,?)').run(digest(token),id,digest(stored),now+lifetime);
     res.cookie(cookie,token,{...options,maxAge:lifetime}).json({ok:true});
   });
-  router.post('/logout', (req,res) => {
-    db.prepare('DELETE FROM admin_sessions WHERE token=?').run(digest(tokenOf(req)));
+  router.post('/logout', async (req,res) => {
+    await db.prepare('DELETE FROM admin_sessions WHERE token=?').run(digest(tokenOf(req)));
     res.clearCookie(cookie,options).json({ok:true});
   });
-  router.get('/overview',(req,res) => {
-    const s = db.prepare('SELECT * FROM admin_sessions WHERE token=? AND expires>?').get(digest(tokenOf(req)),Date.now());
+  router.get('/overview',async (req,res) => {
+    const s = await db.prepare('SELECT * FROM admin_sessions WHERE token=? AND expires>?').get(digest(tokenOf(req)),Date.now());
     if (!s || !Object.hasOwn(accounts,s.login) || s.credential !== digest(accounts[s.login])) return res.status(401).json({error:'Admin sign-in required.'});
-    const users = allUsers();
+    const users = await allUsers();
     const goals = new Map();
     for (const u of users) {
       const goal = (u.goal || 'Goal not set').trim();

@@ -3,4 +3,12 @@ app/node_modules/
 app/build/
 .env
 *.log
-.env.*.tmp
+.env.*
+!.env.example
+
+/public/
+.vercel/
+*.db
+*.db-*
+*.sqlite*
+uploads/

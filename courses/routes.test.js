@@ -124,6 +124,8 @@ test('every checkpoint and both inclusive 80% thresholds gate one immutable publ
   assert.ok(result.certificateId);
   const record = (await api('/certificates/' + result.certificateId, undefined, '')).data;
   assert.equal(record.recipient, 'Example Learner');
+  assert.ok(record.started_at && record.started_at<=record.issued_at);
+  assert.equal(typeof record.topics,'string');
   assert.equal(record.total, total); assert.equal(record.correct, 8);
   assert.ok(!('learner' in record));
   const retry = (await api(route(final) + '/checkpoint', { answers: wrong })).data.course;

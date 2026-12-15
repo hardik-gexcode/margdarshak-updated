@@ -1,0 +1,19 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "express",
+  "buildCommand": "npm run vercel-build",
+  "rewrites": [
+    {
+      "source": "/:section(auth|dashboard|analyze|roadmap|market|chat|badges|profile|courses|admin|district)",
+      "destination": "/learner.html"
+    },
+    {
+      "source": "/courses/:course",
+      "destination": "/learner.html"
+    },
+    {
+      "source": "/verify/:id",
+      "destination": "/learner.html"
+    }
+  ]
+}
