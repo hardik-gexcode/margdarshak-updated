@@ -68,6 +68,8 @@ Staff sign in at `/admin` with a separate ID and password. Public learner regist
 
 ## Connecting live services
 
+To connect just Gemini on Windows, open **Connect Gemini.cmd**. The masked dialog checks the key using a small request to Google before saving it in the ignored local `.env` file. It leaves payment settings alone and never purchases credits. A preview bound to 127.0.0.1 reloads this key automatically. Restart other servers after changing settings.
+
 Obtain the API key for your project in [Google AI Studio](https://aistudio.google.com/apikey) and the keys for the correct mode of your [Razorpay account](https://dashboard.razorpay.com/). Enter credentials only on the server. Keep production learner records and credentials out of the repository. Set `DB_PATH` to a private, persistent SQLite file outside the checkout, separate from the repository’s existing development database.
 
 For local setup run `npm run connect:live` in a terminal. It accepts hidden input, preserves other settings in the ignored `.env`, and checks both services. In a hosted deployment use the host’s secret manager and restart the service. `npm run check:live` sends a small Gemini request, authenticates against the Razorpay Orders API without creating an order or a charge, and checks webhook settings. Configure and verify webhook delivery in the merchant dashboard.

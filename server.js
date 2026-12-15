@@ -1,3 +1,4 @@
+const externalGeminiKey=Boolean(process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY);
 require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
@@ -135,6 +136,17 @@ const safe = u => {
 
 const {gemini,guidanceRoutes} = require('./guidance');
 const ai = gemini();
+// The local key dialog replaces .env atomically after testing it with Google.
+// Hosted secrets take precedence and stay under the hosting provider's control.
+if(process.env.HOST==='127.0.0.1' && !externalGeminiKey) {
+  const {settingsPath,openSettings}=require('./scripts/private-settings');
+  fs.watchFile(settingsPath,{interval:1500,persistent:false},()=>{
+    try {
+      const settings=openSettings().parse();
+      Object.assign(ai,gemini({...settings,GEMINI_MODEL:process.env.GEMINI_MODEL || settings.GEMINI_MODEL}));
+    } catch {console.warn('Could not reload local Gemini settings.');}
+  });
+}
 const getOpenings = require('./openings').jobFeed();
 
 // ─── XP & Badges ──────────────────────────────────────────────────────────────

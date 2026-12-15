@@ -12,6 +12,27 @@ function example(schema){
 }
 const Database=require('better-sqlite3');
 const {dailyBudget}=require('./ai-budget');
+test('private Gemini setup only saves a verified key and preserves all payment settings',async t=>{
+  const fs=require('node:fs'), path=require('node:path'), os=require('node:os');
+  const {openSettings}=require('./scripts/private-settings');
+  const {connect}=require('./scripts/connect-gemini');
+  const directory=fs.mkdtempSync(path.join(os.tmpdir(),'mg-setup-'));
+  const file=path.join(directory,'.env');
+  t.after(()=>{fs.unlinkSync(file);fs.rmdirSync(directory);});
+  const original='# existing settings\nRAZORPAY_KEY_ID=example\nGEMINI_API_KEY=old-value\n';
+  fs.writeFileSync(file,original);
+  const fail=()=>({generate:async()=>{throw Object.assign(new Error(),{status:429});}});
+  assert.equal(await connect('unverified',openSettings(file),fail,{}),3);
+  assert.equal(fs.readFileSync(file,'utf8'),original);
+  assert.equal(await connect('new-key',openSettings(file),fail,{GOOGLE_API_KEY:'external'}),6);
+  const ok=env=>({generate:async kind=>{
+    assert.equal(env.GEMINI_API_KEY,'new-key');
+    assert.equal(kind,'pick');
+    return {index:0};
+  }});
+  assert.equal(await connect('new-key',openSettings(file),ok,{}),0);
+  assert.deepEqual(openSettings(file).parse(),{RAZORPAY_KEY_ID:'example',GEMINI_API_KEY:'new-key'});
+});
 test('app help stays local, recommendations are constrained, scan and plan reuse saved results',async t=>{
   let upstreamStatus=200, malformed=false, available=true;
   const requests=[],user={id:'1',email:'qa@example.invalid',goal:'Data analyst',city:'Pune',background:'B.Com',xp:0,badges:[]};
