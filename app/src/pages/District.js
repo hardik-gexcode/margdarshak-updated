@@ -1,44 +1,227 @@
-import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { BarChart3, ClipboardCheck, MapPinned, UsersRound } from 'lucide-react';
-import './courses.css';
+import {useCallback,useEffect,useRef,useState} from 'react';
+import {ArrowLeft,ArrowRight,ArrowUpRight,Award,Check,Clipboard,Compass,KeyRound,LogOut,MapPin,RefreshCw,Search,ShieldCheck,UsersRound} from 'lucide-react';
+import {timeLabel} from '../components/CourseSyllabus';
+import './admin.css';
 
-async function adminApi(path, body) {
-  const response = await fetch('/api/admin/' + path, {
-    method: body ? 'POST' : 'GET', credentials: 'same-origin',
-    ...(body && { headers: {'Content-Type':'application/json'}, body:JSON.stringify(body) }),
+async function request(path,body) {
+  const r=await fetch('/api/'+path,{
+    method:body?'POST':'GET',credentials:'same-origin',cache:'no-store',
+    ...(body && {headers:{'Content-Type':'application/json',...(path.endsWith('/reset')&&{'X-Admin-Action':'reset'})},body:JSON.stringify(body)})
   });
-  const data = await response.json();
-  if (!response.ok) throw Object.assign(new Error(data.error), {status:response.status});
+  const data=await r.json();
+  if(!r.ok)throw Object.assign(new Error(data.error||'Request failed.'),{status:r.status});
   return data;
 }
-export default function District() {
-  const [data,setData] = useState(null), [busy,setBusy] = useState(true), [error,setError] = useState('');
-  const [login,setLogin] = useState(''), [password,setPassword] = useState('');
-  useEffect(() => {
-    let active = true;
-    adminApi('overview').then(d=>{if(active)setData(d);}).catch(e=>{if(active && e.status!==401)setError(e.message);})
+const admin=(path,body)=>request('admin/'+path,body);
+function date(value){
+  if(!value)return '—';
+  const d=new Date(typeof value==='string'&&/^\d{4}-\d\d-\d\d /.test(value)?value.replace(' ','T')+'Z':value);
+  return d.toLocaleString('en-IN',{day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit',timeZone:'Asia/Kolkata'});
+}
+const money=new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR'});
+const Brand=()=> <a href="/" className="mg-brand"><img src="/assets/margdarshak-brand.png" alt="Margdarshak"/></a>;
+const Warning=({error})=>error?<p className="adm-error" role="alert">{error}</p>:null;
+function Identity({user}){
+  return <span className="adm-person"><span className="adm-avatar">{user.name.trim().slice(0,1).toUpperCase()}</span>
+    <span><strong>{user.name}</strong><small>{user.email}</small></span></span>;
+}
+
+function Access({children}){
+  return <main className="adm adm-access"><div><Brand/>{children}</div></main>;
+}
+
+export function ResetPassword(){
+  const [token]=useState(()=>window.location.hash.slice(1));
+  const [error,setError]=useState(''),[busy,setBusy]=useState(false),[done,setDone]=useState(false);
+  useEffect(()=>{window.history.replaceState(window.history.state,'',window.location.pathname);},[]);
+  async function change(e){
+    e.preventDefault();
+    const form=new FormData(e.currentTarget),password=form.get('newPassword');
+    if(password!==form.get('confirm'))return setError('Passwords do not match.');
+    setBusy(true);
+    try{
+      await request('auth/reset-password',{token,password});
+      localStorage.removeItem('mg_tok');localStorage.removeItem('mg_usr');
+      setDone(true);setError('');
+    }catch(err){setError(err.message);}finally{setBusy(false);}
+  }
+  return <Access><h1>{done?'Password updated':'Reset your password'}</h1>
+    {done?<><p>Your existing sessions have ended.</p><a href="/auth">Sign in with your new password</a></>:
+    <form onSubmit={change}>
+      <label>New password<input required type="password" autoComplete="new-password" name="newPassword" minLength={12} maxLength={512} placeholder="At least 12 characters"/></label>
+      <label>Confirm password<input required type="password" autoComplete="new-password" name="confirm" minLength={12} maxLength={512}/></label>
+      <Warning error={error}/><button className="primary" disabled={busy}>Save password</button>
+    </form>}</Access>;
+}
+
+function Recovery({id,onError}){
+  const [url,setUrl]=useState(''),[busy,setBusy]=useState(false),[copied,setCopied]=useState(false);
+  const [error,setError]=useState('');
+  const input=useRef(null);
+  async function issue(e){
+    e.preventDefault();
+    const password=e.currentTarget.elements.adminPassword.value;
+    e.currentTarget.reset();setBusy(true);setError('');
+    try{
+      const data=await admin('learners/'+encodeURIComponent(id)+'/reset',{password});
+      setUrl(window.location.origin+'/reset-password#'+data.token);
+    }catch(err){if(err.status===401)onError(err);else setError(err.message);}
+    finally{setBusy(false);}
+  }
+  async function copy(){
+    try{await navigator.clipboard.writeText(url);setCopied(true);}
+    catch{input.current.select();setError('Copy the selected link manually.');}
+  }
+  return <details className="adm-recovery"><summary><KeyRound size={16}/> Password recovery</summary>
+    <p>Verify the learner’s identity before sharing a link privately. It expires in 15 minutes, works once and replaces any earlier link.</p>
+    {url?<><input ref={input} readOnly aria-label="Reset link" value={url} onClick={e=>e.target.select()}/>
+      <button onClick={copy}>{copied?<Check size={16}/>:<Clipboard size={16}/>}{copied?'Copied':'Copy link'}</button>
+      <button onClick={()=>{setUrl('');setCopied(false);}}>Hide link</button></>:
+    <form onSubmit={issue}><label>Confirm your admin password<input required type="password" name="adminPassword" autoComplete="off"/></label>
+      <button disabled={busy}>Create reset link</button></form>}<Warning error={error}/>
+  </details>;
+}
+
+function Activity({learner='',open,onError}){
+  const [events,setEvents]=useState(null),[busy,setBusy]=useState(false);
+  const load=useCallback(async (before=0)=>{
+    setBusy(true);
+    try{
+      const page=await admin('activity?learner='+encodeURIComponent(learner)+'&before='+before);
+      setEvents(prev=>before?{...page,rows:[...prev.rows,...page.rows]}:page);
+    }catch(err){onError(err);}finally{setBusy(false);}
+  },[learner,onError]);
+  useEffect(()=>{load();},[load]);
+  return <section className="adm-panel adm-activity">
+    <div className="adm-line"><h2>{learner?'Activity history':'Recent activity'}</h2>
+      <button className="plain" onClick={()=>load()} disabled={busy} aria-label="Refresh activity"><RefreshCw size={16}/></button></div>
+    <small>Times shown in India Standard Time</small>
+    {events?.rows.length?<ol>{events.rows.map(event=><li key={event.id}>
+      {!learner&&<button className="plain" onClick={()=>open(event.learner)}>{event.name}</button>}
+      <strong>{event.action}</strong>{event.detail&&<p>{event.detail}</p>}<small>{date(event.created_at)}</small>
+    </li>)}</ol>:<p className="empty">{busy?'Loading activity…':'New activity will appear here.'}</p>}
+    {events?.more&&<button disabled={busy} onClick={()=>load(events.rows.at(-1).id)}>Show earlier activity</button>}
+  </section>;
+}
+
+function Directory({open,onError}){
+  const [search,setSearch]=useState(''),[offset,setOffset]=useState(0),[page,setPage]=useState(null);
+  useEffect(()=>{
+    let active=true;
+    setPage(null);
+    const timer=setTimeout(()=>admin('learners?offset='+offset+'&q='+encodeURIComponent(search))
+      .then(data=>{if(active)setPage(data);}).catch(err=>{if(active)onError(err);}),search?240:0);
+    return ()=>{active=false;clearTimeout(timer);};
+  },[search,offset,onError]);
+  return <section className="adm-panel adm-directory">
+    <h2>Registered learners</h2>
+    <label className="adm-search"><Search size={17}/><input aria-label="Search learners" type="search" value={search} placeholder="Search name, email, city or ID" onChange={e=>{setSearch(e.target.value);setOffset(0);}}/></label>
+    <div className="adm-row adm-labels"><span>Learner</span><span>Courses</span><span>Last activity · IST</span><span/></div>
+    {page?.rows.length?page.rows.map(u=><button key={u.id} className="adm-row" onClick={()=>open(u.id)}>
+      <Identity user={u}/><span>{u.courses}</span><small>{date(u.lastActivity)}</small><ArrowUpRight size={16}/></button>):
+      <p className="empty">{page?(search?'No learners match this search.':'No learners registered yet.'):'Loading learners…'}</p>}
+    {(offset>0||page?.more)&&<div className="adm-line adm-pages">
+      <button disabled={!offset||!page} onClick={()=>setOffset(offset-page.pageSize)}>Previous</button>
+      <small>{page?'Page '+(offset/page.pageSize+1):''}</small>
+      <button disabled={!page?.more} onClick={()=>setOffset(offset+page.pageSize)}>Next</button></div>}
+  </section>;
+}
+
+function Learner({id,onError}){
+  const [record,setRecord]=useState(null);
+  useEffect(()=>{
+    let active=true;
+    admin('learners/'+encodeURIComponent(id)).then(d=>{if(active)setRecord(d);}).catch(err=>{if(active)onError(err);});
+    return ()=>{active=false;};
+  },[id,onError]);
+  if(!record)return <p>Loading learner…</p>;
+  const {profile:u,orders,courses}=record;
+  return <div className="adm-columns"><div className="adm-stack">
+    <section className="adm-panel adm-profile">
+      <Identity user={u}/>
+      <dl>{[
+        ['Learner ID',u.id],['Joined · IST',date(u.created_at)],['City',u.city],['Background',u.background],['Career goal',u.goal],
+        ['Progress',u.xp+' XP · Level '+u.level],['Badges',u.badges.map(b=>b.replaceAll('_',' ')).join(', ')],
+        ['Skill scan',u.scanned?'Completed':'Pending'],['Roadmap',u.planned?'Generated':'Pending'],['Signed-in sessions',u.sessions]
+      ].map(([key,value])=><div key={key}><dt>{key}</dt><dd>{value||value===0?value:'—'}</dd></div>)}</dl>
+      <Recovery id={id} onError={onError}/>
+    </section>
+    <section className="adm-panel"><h2>Courses and certificates</h2>
+      {!courses.length&&<p className="empty">No enrollments yet.</p>}
+      {courses.map((c,i)=><article key={i}><strong>{c.title}</strong>
+        {c.count&&<><progress max={c.total} value={c.watched}/>
+        <p>{timeLabel(c.watched)} of {timeLabel(c.total)} watched · {c.ended}/{c.count} lectures finished</p>
+        <p>{c.submitted}/{c.count} checkpoints · {c.correct}/{c.questions} total points</p></>}
+        {c.started&&<small>Enrolled {date(c.started)}</small>}
+        {c.certificate&&<a href={'/verify/'+c.certificate} target="_blank" rel="noreferrer">Certificate issued {date(c.issued)} ↗</a>}
+      </article>)}
+    </section>
+    <section className="adm-panel"><h2>Payments</h2>
+      {!orders.length&&<p className="empty">No orders yet.</p>}
+      {orders.map(o=><article key={o.order_id}><div className="adm-line"><strong>{o.product}</strong><b>{money.format(o.amount/100)}</b></div>
+        <p>{o.mode==='test'?'Test · ':''}{o.status}{o.coupon?' · '+o.coupon:''}</p><small>{date(o.created_at)} · {o.order_id}</small></article>)}
+    </section>
+  </div><Activity learner={id} onError={onError}/></div>;
+}
+
+export default function District(){
+  const [data,setData]=useState(null),[busy,setBusy]=useState(true),[error,setError]=useState('');
+  const [learner,setLearner]=useState(''),[refresh,setRefresh]=useState(0);
+  const handleError=useCallback(err=>{
+    if(err.status===401){setData(null);setLearner('');}
+    setError(err.message);
+  },[]);
+  useEffect(()=>{
+    let active=true;
+    admin('overview').then(d=>{if(active)setData(d);})
+      .catch(e=>{if(active && e.status!==401)handleError(e);})
       .finally(()=>{if(active)setBusy(false);});
     return ()=>{active=false;};
-  },[]);
-  async function submit(e) {
-    e.preventDefault(); setBusy(true); setError('');
-    try { await adminApi('login',{login,password}); setPassword(''); setData(await adminApi('overview')); }
-    catch(e){setError(e.message);} finally {setBusy(false);}
+  },[handleError,refresh]);
+  async function submit(e){
+    e.preventDefault();
+    const form=new FormData(e.currentTarget);
+    setBusy(true);setError('');
+    try{
+      await admin('login',{login:form.get('login'),password:form.get('password')});
+      setData(await admin('overview'));
+    }catch(err){handleError(err);}finally{setBusy(false);}
   }
-  async function logout() {
-    try {await adminApi('logout',{}); setData(null); setError('');} catch(e){setError(e.message);}
+  async function logout(){
+    try{await admin('logout',{});setData(null);setLearner('');setError('');}
+    catch(err){handleError(err);}
   }
-  return <main className="cp-public"><nav className="cp-public-nav"><a href="/">Margdarshak</a>
-    {data && <button className="cp-text-btn" onClick={logout}>Sign out</button>}</nav>
-    <div className="cp"><h1>{data ? 'Learner overview' : 'Admin sign-in'}</h1>
-    {error && <p role="alert" className="cp-alert">{error}</p>}
-    {data ? <><div className="officer-grid">{[
-      ['Learners',data.totalLearners,UsersRound], ['Skill scans',data.scansCompleted,ClipboardCheck],
-      ['Roadmaps',data.roadmapsCreated,BarChart3], ['Cities',data.activeCities,MapPinned],
-    ].map(([name,value,Icon])=><article className="officer-stat" key={name}><Icon size={18}/><strong>{value}</strong><p>{name}</p></article>)}</div>
-      <section className="goals-panel"><h2>Top learner goals</h2>{data.topGoals.length ? <ul>{data.topGoals.map(g=><li key={g.goal}>{g.goal} · {g.learners}</li>)}</ul> : <p>No goals recorded yet.</p>}</section></>
-    : <form className="cp-admin-form" onSubmit={submit}><label>Admin login ID<input required autoComplete="username" value={login} onChange={e=>setLogin(e.target.value)}/></label>
-      <label>Password<input required type="password" autoComplete="current-password" value={password} onChange={e=>setPassword(e.target.value)}/></label>
-      <button disabled={busy} className="cp-btn">Sign in</button><Link to="/courses">Explore courses</Link></form>}</div></main>;
+  function open(id){
+    setError('');setLearner(id);window.scrollTo({top:0,behavior:'instant'});
+  }
+  if(!data)return <Access><div className="adm-kicker"><ShieldCheck size={17}/> Staff access</div>
+    <h1>Admin sign-in</h1>
+    <form onSubmit={submit}>
+      <label>Admin login ID<input name="login" required autoComplete="username" spellCheck={false}/></label>
+      <label>Password<input name="password" required type="password" autoComplete="current-password"/></label>
+      <Warning error={error}/><button disabled={busy} className="primary">Sign in <ArrowRight size={17}/></button>
+    </form><a href="/auth">Learner sign-in</a></Access>;
+  const totals=[['Learners',data.totalLearners,UsersRound],['Skill scans',data.scansCompleted,Search],['Roadmaps',data.roadmapsCreated,Compass],
+    ['Certificates',data.certificates,Award],['Cities',data.activeCities,MapPin]];
+  return <main className="adm"><header><div className="adm-wrap adm-line"><Brand/>
+    <div className="adm-line"><span className="adm-login"><ShieldCheck size={16}/>{data.login}</span>
+      <button onClick={logout}><LogOut size={15}/>Sign out</button></div></div></header>
+    <div className="adm-wrap adm-main">
+      <div className="adm-line adm-title"><div>
+        {learner?<button className="plain" onClick={()=>open('')}><ArrowLeft size={16}/>All learners</button>:<div className="adm-kicker">Administration</div>}
+        <h1>{learner?'Learner details':'Learner overview'}</h1></div>
+        <button onClick={()=>{setError('');setRefresh(r=>r+1);}}><RefreshCw size={15}/>Refresh</button>
+      </div>
+      <Warning error={error}/>
+      {learner?<Learner key={learner+refresh} id={learner} onError={handleError}/>:<>
+        <section className="adm-totals">{totals.map(([name,value,Icon])=><article key={name}>
+          <span><Icon size={17}/>{name}</span><b>{value}</b></article>)}</section>
+        <div className="adm-columns" key={refresh}>
+          <div className="adm-stack"><Directory open={open} onError={handleError}/>
+            {data.topGoals.length>0&&<section className="adm-panel"><h2>Top learner goals</h2>
+              {data.topGoals.map(g=><article className="adm-line" key={g.goal}>{g.goal}<strong>{g.learners}</strong></article>)}</section>}
+          </div><Activity open={open} onError={handleError}/>
+        </div></>}
+    </div>
+  </main>;
 }

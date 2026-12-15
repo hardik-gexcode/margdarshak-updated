@@ -4,7 +4,7 @@
   "buildCommand": "npm run vercel-build",
   "rewrites": [
     {
-      "source": "/:section(auth|dashboard|analyze|roadmap|market|chat|badges|profile|courses|admin|district)",
+      "source": "/:section(auth|reset-password|dashboard|analyze|roadmap|market|chat|badges|profile|courses|admin|district)",
       "destination": "/learner.html"
     },
     {

@@ -246,8 +246,9 @@ footer{padding:34px 5vw;border-top:1px solid var(--bdr);background:var(--w);disp
 @media(max-width:860px){.sg{grid-template-columns:repeat(2,1fr)}.fg{grid-template-columns:1fr}.hwg{grid-template-columns:1fr}.pw{display:none}.nlinks{display:none}}
 @media(max-width:520px){h1{font-size:38px}.ls{gap:24px}}
 @media(max-width:620px){nav{padding:0 12px}.ncta{gap:5px}.ncta .btn{font-size:12px;padding:8px 10px}.ncta [data-auth="signup"]{display:none}.nl{font-size:13px;gap:4px}}
-.mg-brand {display:block;position:relative;overflow:hidden;width:162px;aspect-ratio:3.04;flex:none;border-radius:9px;background:#fff}
-.mg-brand img {display:block;position:absolute;max-width:none;width:155%;height:auto;left:-2.7%;top:-68.4%;object-fit:unset}
+.mg-brand {display:block;position:relative;overflow:hidden;width:162px;aspect-ratio:3.04;flex:none;background:transparent}
+.mg-brand img {display:block;position:absolute;max-width:none;width:155%;height:auto;left:-2.7%;top:-68.4%;object-fit:unset;filter:url(#brand-clear)}
+nav:not(.on-light) .mg-brand img {filter:url(#brand-clear) url(#brand-night) drop-shadow(0 1px 2px #0007)}
 @media(max-width:600px){.mg-brand{width:131px}}
 </style>
 </head>
@@ -255,6 +256,17 @@ footer{padding:34px 5vw;border-top:1px solid var(--bdr);background:var(--w);disp
 <div id="cur"></div>
 <div id="cur-r"></div>
 
+<!-- Keep the original wordmark and let the moving hero show through the white area. -->
+<svg width="0" height="0" aria-hidden="true" style="position:absolute;pointer-events:none">
+  <defs>
+    <filter id="brand-clear" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -.74 -.74 -.74 0 2.10"/>
+    </filter>
+    <filter id="brand-night" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="1.08 .12 .04 0 0  -.24 1 .6 0 .16  -.09 .13 1.8 0 .02  0 0 0 1 0"/>
+    </filter>
+  </defs>
+</svg>
 <nav>
   <a href="/" class="nl mg-brand"><img src="/assets/margdarshak-brand.png" alt="Margdarshak"/></a>
   <div class="nlinks">

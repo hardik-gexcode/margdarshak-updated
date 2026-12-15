@@ -68,6 +68,10 @@ AGNIBYTES30 gives 30% off either selection, resulting in ₹69.30 or ₹419.30. 
 Staff sign in at `/admin` with a separate ID and password. Public learner registration only creates learner accounts. The default `ADMIN_ACCOUNTS_JSON={}` enables no admin IDs. To provision staff, generate a password hash with `node scripts/admin-password.js` from a terminal, then set the hosting secret to a JSON object mapping each lowercase admin ID to its generated hash. Removing an ID or changing its hash invalidates its current sessions after restarting. Use HTTPS for the production site and set `NODE_ENV=production` for secure admin cookies.
 
 
+The admin directory supports name, email, city and ID searches. Individual records include progress, orders, discounts, certificates and account events. Activity history begins when tracking is enabled. It stores event labels, timestamps, course context and scores. Chat messages, submitted answers and passwords are excluded. Limit staff access and tell learners about activity tracking.
+
+For account recovery, verify the learner’s identity, open their record and select **Password recovery**. Confirm your own admin password and share the resulting link privately. Only the newest link works, for 15 minutes and one use. Completing the reset ends the learner’s existing sessions. No password or reset token belongs in source control.
+
 ## Connecting live services
 
 To connect just Gemini on Windows, open **Connect Gemini.cmd**. The masked dialog checks the key using a small request to Google before saving it in the ignored local `.env` file. It leaves payment settings alone and never purchases credits. A preview bound to 127.0.0.1 reloads this key automatically. Restart other servers after changing settings.

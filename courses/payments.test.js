@@ -34,7 +34,8 @@ async function setup(t, overrides={}) {
   app.post('/api/payments/webhook',express.raw({type:'application/json'}),billing.webhook);
   app.use(express.json());
   app.use('/api/payments',billing.router);
-  app.use('/api/admin',adminRoutes(db,()=>[],env));
+  app.use('/api/admin',adminRoutes(db,env));
+  db.exec('CREATE TABLE users(id TEXT PRIMARY KEY, name TEXT,email TEXT,city TEXT,goal TEXT,skill_analysis TEXT,roadmap TEXT)');
   // Existing free enrollment survives the migration to paid access.
   db.exec("CREATE TABLE course_enrollments(learner TEXT, course TEXT, progress TEXT DEFAULT '{}', PRIMARY KEY(learner,course))");
   db.prepare('INSERT INTO course_enrollments(learner,course) VALUES(?,?)').run('prior','nptel-106105171');

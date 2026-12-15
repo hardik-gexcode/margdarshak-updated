@@ -169,6 +169,7 @@ function courseRoutes(db, auth, now = Date.now, published = catalog, billing = r
   router.post(base + '/play', validPosition, async (req, res) => {
     const token = randomUUID();
     await startLease.run(req.user.id, token, req.course.id, req.lecture.id, req.position, now());
+    await req.activity?.(req.user.id,'Started lecture',req.course.title+' · '+req.lecture.title);
     res.json({ token });
   });
   const sample = db.transaction(async req => {
@@ -192,6 +193,7 @@ function courseRoutes(db, auth, now = Date.now, published = catalog, billing = r
     const last = lesson.ranges[lesson.ranges.length - 1];
     if (req.body.event === 'ended' && position >= lecture.duration - 2 && last &&
         last[1] >= lecture.duration - 2 && last[1] - last[0] >= 0.5) {
+      if(!lesson.ended)await req.activity?.(user.id,'Finished lecture',course.title+' · '+lecture.title);
       lesson.ended = true;
       lesson.resume = 0;
     }
@@ -213,6 +215,7 @@ function courseRoutes(db, auth, now = Date.now, published = catalog, billing = r
     const lesson = state[lecture.id];
     if (!lesson?.ended) return null;
     const score = lecture.questions.filter((q, i) => q.answer === req.body.answers[i]).length;
+    await req.activity?.(user.id,'Submitted checkpoint',course.title+' · '+lecture.title+' · '+score+'/'+lecture.questions.length);
     lesson.best = Math.max(lesson.best ?? 0, score);
     return { score, course: await save(user, course, state) };
   });
@@ -247,4 +250,4 @@ function courseRoutes(db, auth, now = Date.now, published = catalog, billing = r
   return router;
 }
 
-module.exports = { courseRoutes };
+module.exports = { courseRoutes, describe };

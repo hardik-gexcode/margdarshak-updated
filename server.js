@@ -84,12 +84,15 @@ app.get('/api/avatars/:id',async(req,res)=>{
   res.set('X-Content-Type-Options','nosniff').type(row.mime).send(Buffer.from(row.data));
 });
 
+const {activityLog,trackCourseChanges}=require('./activity');
+const activity=activityLog(db);
+app.use('/api',(req,res,next)=>{req.activity=activity;next();});
 const billing = require('./courses/payments').payments(db, auth);
 app.post('/api/payments/webhook', express.raw({type:'application/json',limit:'512kb'}), billing.webhook);
-app.use(['/api/chat','/api/analyze','/api/roadmap'],express.json({limit:'10kb'}));
+app.use(['/api/chat','/api/analyze','/api/roadmap','/api/admin','/api/auth/reset-password'],express.json({limit:'10kb'}));
 app.use(express.json({ limit: '15mb' }));
 app.use('/api/payments', billing.router);
-app.use('/api/admin', require('./admin').adminRoutes(db, dbAllUsers));
+app.use('/api/admin', require('./admin').adminRoutes(db));
 
 // ─── Password hashing (using built-in crypto — no external dep needed) ────────
 function hashPassword(password) {
@@ -120,10 +123,9 @@ async function dbGetUser(email) {
 }
 async function dbSetUser(user, creating=false) {
   if (db) {
-    const existing = !creating && await db.prepare('SELECT id FROM users WHERE email = ?').get(user.email);
-    if (existing) {
-      await db.prepare(`UPDATE users SET name=?,password_hash=?,background=?,goal=?,city=?,xp=?,level=?,badges=?,avatar=?,skill_analysis=?,roadmap=? WHERE email=?`)
-        .run(user.name, user.password_hash, user.background || '', user.goal || '', user.city || '', user.xp || 0, user.level || 1, JSON.stringify(user.badges || []), user.avatar || null, user.skillAnalysis ? JSON.stringify(user.skillAnalysis) : null, user.roadmap ? JSON.stringify(user.roadmap) : null, user.email);
+    if (!creating) {
+      await db.prepare(`UPDATE users SET name=?,background=?,goal=?,city=?,xp=?,level=?,badges=?,avatar=?,skill_analysis=?,roadmap=? WHERE email=?`)
+        .run(user.name, user.background || '', user.goal || '', user.city || '', user.xp || 0, user.level || 1, JSON.stringify(user.badges || []), user.avatar || null, user.skillAnalysis ? JSON.stringify(user.skillAnalysis) : null, user.roadmap ? JSON.stringify(user.roadmap) : null, user.email);
     } else {
       await db.prepare(`INSERT INTO users (id,name,email,password_hash,background,goal,city,xp,level,badges,avatar,skill_analysis,roadmap) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)`)
         .run(user.id, user.name, user.email, user.password_hash, user.background || '', user.goal || '', user.city || '', user.xp || 0, user.level || 1, JSON.stringify(user.badges || []), user.avatar || null, user.skillAnalysis ? JSON.stringify(user.skillAnalysis) : null, user.roadmap ? JSON.stringify(user.roadmap) : null);
@@ -147,9 +149,11 @@ async function dbDeleteSession(token) {
   if (db) await db.prepare('DELETE FROM sessions WHERE token = ?').run(token);
   else memSessions.delete(token);
 }
-async function dbAllUsers() {
-  if (db) return (await db.prepare('SELECT * FROM users').all()).map(r => ({ ...r, badges: JSON.parse(r.badges || '[]') }));
-  return Array.from(memUsers.values());
+
+async function dbAllUsers(){
+  if(!db)return Array.from(memUsers.values());
+  const rows=await db.prepare('SELECT name,xp,level,badges,city,avatar FROM users ORDER BY xp DESC LIMIT 10').all();
+  return rows.map(row=>({...row,badges:JSON.parse(row.badges||'[]')}));
 }
 
 const genId = () => crypto.randomUUID();
@@ -186,6 +190,7 @@ app.post('/api/auth/register', async (req, res) => {
   const { name, email, password, background, goal, city } = req.body;
   if (!name || !email || !password) return res.status(400).json({ error: 'Name, email and password required.' });
   if (password.length < 6) return res.status(400).json({ error: 'Password must be at least 6 characters.' });
+  if(typeof name!=='string'||!name.trim()||name.length>100||typeof email!=='string'||!email.trim()||email.length>254||typeof password!=='string'||password.length>512)return res.status(400).json({error:'Enter a valid name, email and password.'});
   if (await dbGetUser(email)) return res.status(400).json({ error: 'Email already registered.' });
   const user = { id: genId(), name, email, password_hash: hashPassword(password), background: background || '', goal: goal || '', city: city || '', xp: 0, level: 1, badges: [], avatar: null, skillAnalysis: null, roadmap: null, createdAt: new Date().toISOString() };
   try {await dbSetUser(user,true);} catch(e) {
@@ -194,24 +199,57 @@ app.post('/api/auth/register', async (req, res) => {
   }
   const token = genId();
   await dbSetSession(token, email);
+  await activity(user.id,'Registered');
   res.json({ token, user: safe(user) });
 });
 
 app.post('/api/auth/login', async (req, res) => {
   const { email, password } = req.body;
+  if(typeof email!=='string'||typeof password!=='string'||password.length>512)return res.status(400).json({error:'Enter your email and password.'});
   const user = await dbGetUser(email);
   if (!user) return res.status(401).json({ error: 'Invalid email or password.' });
   const valid = user.password_hash ? verifyPassword(password, user.password_hash) : (user.password === password); // legacy fallback
   if (!valid) return res.status(401).json({ error: 'Invalid email or password.' });
   const token = genId();
-  await dbSetSession(token, email);
+  if(db){
+    const saved=await db.prepare('INSERT INTO sessions(token,email) SELECT ?,email FROM users WHERE email=? AND password_hash=?').run(token,email,user.password_hash);
+    if(!saved.changes)return res.status(401).json({error:'Please sign in again.'});
+  }else await dbSetSession(token,email);
+  await activity(user.id,'Signed in');
   res.json({ token, user: safe(user) });
 });
 
 app.post('/api/auth/logout', async (req, res) => {
   const token = req.headers.authorization?.replace('Bearer ', '');
-  if (token) await dbDeleteSession(token);
+  if (token) {
+    const email=await dbGetSession(token);
+    await dbDeleteSession(token);
+    if(email){
+      const user=await dbGetUser(email);
+      if(user)await activity(user.id,'Signed out');
+    }
+  }
   res.json({ ok: true });
+});
+
+app.post('/api/auth/reset-password',async(req,res)=>{
+  res.set('Cache-Control','no-store');
+  const {token,password}=req.body || {};
+  if(!db || typeof token!=='string'|| !/^[a-f0-9]{64}$/.test(token))return res.status(400).json({error:'Invalid reset link.'});
+  if(typeof password!=='string'||password.length<12||password.length>512)return res.status(400).json({error:'Use a password of 12 to 512 characters.'});
+  const digest=crypto.createHash('sha256').update(token).digest('hex');
+  const changed=await db.transaction(async()=>{
+    const reset=await db.prepare('DELETE FROM learner_resets WHERE digest=? AND expires>? RETURNING learner').get(digest,Date.now());
+    if(!reset)return false;
+    const saved=await db.prepare('UPDATE users SET password_hash=? WHERE id=?').run(hashPassword(password),reset.learner);
+    if(!saved.changes)return false;
+    await db.prepare('DELETE FROM sessions WHERE email=(SELECT email FROM users WHERE id=?)').run(reset.learner);
+    await db.prepare('DELETE FROM course_playback WHERE learner=?').run(reset.learner);
+    await activity(reset.learner,'Password reset completed');
+    return true;
+  }).immediate();
+  if(!changed)return res.status(400).json({error:'This reset link has expired or has already been used.'});
+  res.json({ok:true});
 });
 
 // ─── Auth Middleware ───────────────────────────────────────────────────────────
@@ -228,6 +266,7 @@ async function auth(req, res, next) {
 
 // ─── User Routes ──────────────────────────────────────────────────────────────
 const courses = require('./courses/routes').courseRoutes(db, auth, Date.now, undefined, billing);
+trackCourseChanges(db);
 app.use('/api', courses);
 
 app.get('/api/me', auth, async (req, res) => res.json(safe(req.user)));
@@ -235,11 +274,13 @@ app.get('/api/me', auth, async (req, res) => res.json(safe(req.user)));
 app.put('/api/me', auth, async (req, res) => {
   const { name, background, goal, city } = req.body;
   const u = req.user;
-  if (name) u.name = name;
+  if (name !== undefined && (typeof name!=='string'||!name.trim()||name.length>100))return res.status(400).json({error:'Enter a valid name.'});
+  if (name) u.name = name.trim();
   if (background !== undefined) u.background = background;
   if (goal !== undefined) u.goal = goal;
   if (city !== undefined) u.city = city;
   await dbSetUser(u);
+  await activity(u.id,'Updated profile');
   res.json(safe(u));
 });
 
@@ -255,6 +296,7 @@ app.post('/api/avatar', auth, async (req, res) => {
     await db.prepare('INSERT OR REPLACE INTO avatars (learner,id,mime,data) VALUES (?,?,?,?)').run(req.user.id,id,'image/'+match[1],bytes);
     req.user.avatar='/api/avatars/'+id;
     await addXP(req.user,10,'avatar_set');
+    await activity(req.user.id,'Updated profile photo');
     return res.json({url:req.user.avatar,xp:req.user.xp,badges:req.user.badges});
   }
   if (!base64) return res.status(400).json({ error: 'No image provided.' });
@@ -269,6 +311,7 @@ app.post('/api/avatar', auth, async (req, res) => {
     // FIX: store the full relative URL that works from the frontend
     req.user.avatar = '/uploads/' + fn;
     await addXP(req.user, 10, 'avatar_set');
+    await activity(req.user.id,'Updated profile photo');
     res.json({ url: req.user.avatar, xp: req.user.xp, badges: req.user.badges });
   } catch (e) {
     res.status(500).json({ error: 'Upload failed: ' + e.message });
@@ -278,7 +321,7 @@ app.post('/api/avatar', auth, async (req, res) => {
 // ─── AI Routes ────────────────────────────────────────────────────────────────
 app.use('/api',guidanceRoutes(auth,{db,ai,getUser:dbGetUser,addXP,getOpenings,forLearner:courses.forLearner,passStatus:billing.status}));
 app.get('/api/market/openings',auth,async(req,res)=>{
-  try {res.json(await getOpenings());}
+  try {const feed=await getOpenings();await activity(req.user.id,'Viewed job openings');res.json(feed);}
   catch {res.status(503).json({error:'Employer job boards could not be reached. Please retry.'});}
 });
 
@@ -318,7 +361,7 @@ app.get('/', (req, res) => {
 app.use(express.static(BUILD));
 
 // React app routes — these serve React's index.html (NOT the landing page)
-['/admin', '/district', '/auth', '/dashboard', '/analyze', '/roadmap', '/market', '/chat', '/badges', '/profile', '/courses', '/courses/:course', '/verify/:id'].forEach(r =>
+['/reset-password', '/admin', '/district', '/auth', '/dashboard', '/analyze', '/roadmap', '/market', '/chat', '/badges', '/profile', '/courses', '/courses/:course', '/verify/:id'].forEach(r =>
   app.get(r, (req, res) => res.sendFile(path.join(BUILD, 'index.html')))
 );
 
