@@ -6,5 +6,5 @@
 uploads/
 **/node_modules/
 app/build/
-public/
+/public/
 **/*.log
