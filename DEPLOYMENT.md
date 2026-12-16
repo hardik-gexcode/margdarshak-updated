@@ -1,6 +1,6 @@
 # GitHub and Vercel setup for Margdarshak
 
-The deployment uses the repository root. Vercel runs the Express server in `server.js` and serves the compiled React app, landing page, institutional marks and videos from `public/`. The static website alone cannot provide accounts, Gemini, checkout, or certificate verification.
+The deployment uses the repository root. Vercel runs the Express server in `server.js`. Express handles the homepage and all direct React paths, including `/admin`, `/courses/:course` and `/verify/:id`. The build also copies static assets to `public/`. Keep the React source entrypoint `app/public/index.html` in the build. The static website alone cannot provide accounts, Gemini, checkout, or certificate verification.
 
 ## Configure before publishing
 

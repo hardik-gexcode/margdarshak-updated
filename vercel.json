@@ -1,20 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "express",
-  "regions": ["bom1"],
-  "buildCommand": "npm run vercel-build",
-  "rewrites": [
-    {
-      "source": "/:section(auth|reset-password|dashboard|analyze|roadmap|market|chat|badges|profile|courses|admin|district)",
-      "destination": "/learner.html"
-    },
-    {
-      "source": "/courses/:course",
-      "destination": "/learner.html"
-    },
-    {
-      "source": "/verify/:id",
-      "destination": "/learner.html"
-    }
-  ]
+  "regions": [
+    "bom1"
+  ],
+  "buildCommand": "npm run vercel-build"
 }

@@ -361,7 +361,7 @@ app.get('/', (req, res) => {
 app.use(express.static(BUILD));
 
 // React app routes — these serve React's index.html (NOT the landing page)
-['/reset-password', '/admin', '/district', '/auth', '/dashboard', '/analyze', '/roadmap', '/market', '/chat', '/badges', '/profile', '/courses', '/courses/:course', '/verify/:id'].forEach(r =>
+['/learner.html', '/reset-password', '/admin', '/district', '/auth', '/dashboard', '/analyze', '/roadmap', '/market', '/chat', '/badges', '/profile', '/courses', '/courses/:course', '/verify/:id'].forEach(r =>
   app.get(r, (req, res) => res.sendFile(path.join(BUILD, 'index.html')))
 );
 
