@@ -4,7 +4,7 @@ The deployment uses the repository root. Vercel runs the Express server in `serv
 
 ## Configure before publishing
 
-1. Create a [Turso database](https://docs.turso.tech/sdk/ts/quickstart) and a read/write database token. Use separate databases and tokens for Preview and Production. A new database starts empty. Local accounts and certificates stay local unless you explicitly migrate them. Back up any existing live records before changing databases.
+1. Connect [Turso Cloud](https://vercel.com/marketplace/tursocloud/database) through Vercel Marketplace or create a [Turso database](https://docs.turso.tech/sdk/ts/quickstart) and a read/write database token. The function region is Mumbai (`bom1`). Choose a nearby database region. The native integration sets both Turso variables automatically. Use separate databases and tokens for Preview and Production. A new database starts empty. Local accounts and certificates stay local unless you explicitly migrate them. Back up any existing live records before changing databases.
 2. In Vercel, import the GitHub repository or open its existing project. Use the repository root, Node.js 22.x, the Express framework and the build command in `vercel.json`. Clear any previous React-only project root or output overrides. The build runs `npm run vercel-build`. Do not add a custom output directory.
 3. Add the following values in [Settings → Environment Variables](https://vercel.com/docs/environment-variables/managing-environment-variables). Use sensitive server settings for credentials. Never prefix these names with `REACT_APP_` or commit an `.env` file.
 
