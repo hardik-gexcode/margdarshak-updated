@@ -27,8 +27,11 @@ function conforms(value,schema) {
 }
 const fault=(status,message)=>Object.assign(new Error(message),{status});
 function gemini(env=process.env, request=require('./provider-http').providerJson) {
-  const key=(env.GEMINI_API_KEY || env.GOOGLE_API_KEY || '').trim();
-  const configured=!!key && !/^(your[_-]|example|placeholder)/i.test(key);
+  // A shared placeholder must not mask a usable environment-specific key.
+  const key=[env.GEMINI_API_KEY,env.GOOGLE_API_KEY]
+    .map(value=>typeof value==='string'?value.trim():'')
+    .find(value=>value && !/^(your[_-]|example|placeholder)/i.test(value));
+  const configured=Boolean(key);
   const model=env.GEMINI_MODEL || 'gemini-3.1-flash-lite';
   async function generate(kind,system,prompt) {
     if(!configured) throw fault(503,'AI guidance is awaiting activation. Please try again later.');

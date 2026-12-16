@@ -12,7 +12,7 @@ The deployment uses the repository root. Vercel runs the Express server in `serv
 | --- | --- |
 | `TURSO_DATABASE_URL` | Your libsql:// database URL |
 | `TURSO_AUTH_TOKEN` | Token for that database |
-| `GEMINI_API_KEY` | The Gemini server key from AI Studio |
+| `GEMINI_API_KEY` or `GOOGLE_API_KEY` | Server-only key from AI Studio. The first usable value wins, skipping blanks and example values. Keep the live key scoped to Production. |
 | `ADMIN_ACCOUNTS_JSON` | Private JSON mapping lowercase admin IDs to salted password hashes for /admin |
 | `PUBLIC_BASE_URL` | Public HTTPS origin for the website, without the webhook path |
 | `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET` | Matching live key pair once approved |

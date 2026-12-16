@@ -134,3 +134,15 @@ test('chat explains only matched syllabus topics and offers relevant follow-ups'
   await ask('Explain travel insurance');
   assert.deepEqual(calls,[['Problem Solving through Programming in C','Recursion']]);
 });
+
+test('an empty or placeholder Gemini setting falls through to the production Google key',async()=>{
+  for(const primary of ['','   ','your_key','placeholder','example']){
+    const ai=gemini({GEMINI_API_KEY:primary,GOOGLE_API_KEY:' production-test '},async(url,options)=>{
+      assert.equal(options.headers['x-goog-api-key'],'production-test');
+      return {ok:true,json:async()=>({candidates:[{finishReason:'STOP',content:{parts:[{text:'{"index":0}'}]}}]})};
+    });
+    assert.equal(ai.configured,true);
+    assert.deepEqual(await ai.generate('pick','Choose a course.','0'),{index:0});
+  }
+  assert.equal(gemini({GEMINI_API_KEY:'placeholder',GOOGLE_API_KEY:'  '}).configured,false);
+});
