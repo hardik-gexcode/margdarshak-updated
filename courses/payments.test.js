@@ -22,10 +22,12 @@ async function setup(t, overrides={}) {
     let data;
     if (options.method === 'POST') {
       const body=JSON.parse(options.body);
-      data={...body, id:'order_'+(created.length+1)};created.push(data);
+      data=url.endsWith('/payments/qr_codes')?{...body,id:'qr_'+(created.length+1),status:'active',image_url:'https://rzp.io/i/fixture'}:
+        {...body, id:'order_'+(created.length+1)};
+      created.push(data);
     } else if (url.endsWith('/payments')) {
       const id=url.split('/').at(-2);
-      data={items:[...captures.values()].filter(p=>p.order_id===id)};
+      data={items:[...captures.values()].filter(p=>p.order_id===id||p.qrId===id)};
     } else data=captures.get(url.split('/').pop());
     return {ok:!!data,json:async()=>data};
   }
@@ -36,6 +38,7 @@ async function setup(t, overrides={}) {
   app.use('/api/payments',billing.router);
   app.use('/api/admin',adminRoutes(db,env));
   db.exec('CREATE TABLE users(id TEXT PRIMARY KEY, name TEXT,email TEXT,city TEXT,goal TEXT,skill_analysis TEXT,roadmap TEXT)');
+  db.prepare("INSERT INTO users(id,name,email) VALUES (?,?,?)").run("a","Learner","test@example.invalid");
   // Existing free enrollment survives the migration to paid access.
   db.exec("CREATE TABLE course_enrollments(learner TEXT, course TEXT, progress TEXT DEFAULT '{}', PRIMARY KEY(learner,course))");
   db.prepare('INSERT INTO course_enrollments(learner,course) VALUES(?,?)').run('prior','nptel-106105171');
@@ -49,7 +52,7 @@ async function setup(t, overrides={}) {
     return {res,status:res.status,data:res.headers.get('content-type')?.includes('application/json')?await res.json():null};
   }
   function hook(event) { return api('/payments/webhook',event,'',{'x-razorpay-signature':sign('test_hook',JSON.stringify(event))}); }
-  return {api,captures,created,hook};
+  return {api,captures,created,hook,db};
 }
 test('server prices the pass and coupon, verifies capture, shares pass across courses and handles refunds',async t=>{
   const {api,captures,hook}=await setup(t);
@@ -155,4 +158,107 @@ test('₹99 purchases and the launch coupon are scoped to the selected product, 
   assert.equal((await api('/courses/'+other)).data.enrolled,false);
   await refund(one);
   assert.equal((await api('/courses/'+product)).data.enrolled,false);
+});
+
+test('all staff see pending coordinator requests but only one can decide, and only the selected product unlocks',async t=>{
+  const password='staff-fixture-only',salt='ba'.repeat(16);
+  const hash=salt+':'+scryptSync(password,salt,64).toString('hex');
+  const {api}=await setup(t,{RAZORPAY_KEY_ID:'',ADMIN_ACCOUNTS_JSON:JSON.stringify({first:hash,second:hash,third:hash})});
+  const product='106105171',course='/courses/'+product;
+  const form={channel:'coordinator',product,amount:6930,coupon:'AGNIBYTES30',confirmed:true,coordinator:'Course rep',reference:'Section B'};
+  assert.deepEqual((await api('/payments/status')).data.methods,{coordinator:true,gatewayQr:false});
+  assert.equal((await api('/payments/requests',form,'')).status,401);
+  assert.equal((await api('/payments/gateway-qr',form)).status,503);
+  for(const invalid of [{confirmed:false},{channel:'gateway'},{coordinator:''},{amount:1},{coupon:'invented'}])
+    assert.ok([400,409].includes((await api('/payments/requests',{...form,...invalid})).status));
+  const {data}=await api('/payments/requests',form);
+  assert.equal(data.review.status,'review');assert.equal(data.hasAccess,false);
+  assert.equal((await api('/payments/requests',form)).status,409);
+  assert.equal((await api(course+'/enroll',{})).status,402);
+  assert.ok(!(await api(course)).data.lectures[0].mediaUrl);
+  const path='/admin/payments/'+data.review.order_id;
+  assert.equal((await api('/admin/payments')).status,401);
+  assert.equal((await api(path,{decision:'approve'})).status,401);
+  const staff=[];
+  for(const login of ['first','second','third']){
+    const session=await api('/admin/login',{login,password},'');
+    const cookie=session.res.headers.get('set-cookie').split(';')[0];
+    const headers={cookie,'X-Admin-Action':'review'};
+    const queue=(await api('/admin/payments',undefined,'',headers)).data;
+    assert.equal(queue.total,1);assert.equal(queue.rows[0].reference,'Section B');assert.equal(queue.rows[0].amount,6930);
+    staff.push(headers);
+  }
+  assert.equal((await api(path,{decision:'approve'},'',{cookie:staff[0].cookie})).status,400);
+  assert.equal((await api(path,{decision:'reject'},'',staff[1])).status,400);
+  const votes=await Promise.all(staff.map(h=>api(path,{decision:'approve'},'',h)));
+  assert.deepEqual(votes.map(v=>v.status).sort(),[200,409,409]);
+  assert.ok((await api(course+'/enroll',{})).data.lectures[0].mediaUrl);
+  assert.equal((await api('/courses/110105156/enroll',{})).status,402);
+  const history=(await api('/admin/payments?history=true',undefined,'',staff[2])).data;
+  assert.equal(history.total,0);assert.ok(history.newest);assert.ok(history.rows[0].reviewed_by);
+  const all={...form,product:'all',amount:59900,coupon:''};
+  const id=(await api('/payments/requests',all)).data.review.order_id;
+  assert.equal((await api('/payments/status?product=110105156')).data.review.product,'all');
+  assert.equal((await api('/admin/payments/'+id,{decision:'reject',reason:'Check your receipt'},'',staff[2])).status,200);
+  assert.equal((await api('/payments/status')).data.review.reason,'Check your receipt');
+  const next=(await api('/payments/requests',all)).data.review.order_id;
+  assert.notEqual(next,id);
+  await api('/admin/payments/'+next,{decision:'approve'},'',staff[1]);
+  assert.equal((await api('/courses/110105156/enroll',{})).status,200);
+});
+test('a server-configured 100% coupon works without gateway credentials and never trusts the browser total',async t=>{
+  const {api,created,db}=await setup(t,{RAZORPAY_KEY_ID:'',COURSE_COUPONS_JSON:'{"SCHOLAR":{"percent":100}}'});
+  const input={product:'106105171',coupon:' scholar ',amount:0};
+  for(const coupon of ['','INVALID','AGNIBYTES30'])
+    assert.notEqual((await api('/payments/redeem',{...input,coupon})).status,200);
+  assert.equal((await api('/payments/quote',input)).data.amount,0);
+  assert.equal((await api('/payments/redeem',input)).data.hasAccess,true);
+  assert.equal((await api('/payments/redeem',input)).data.hasPass,false);
+  assert.equal((await api('/payments/redeem',{...input,product:'all'})).data.hasPass,true);
+  assert.equal((await api('/payments/status',undefined,'other')).data.hasPass,false);
+  assert.equal(db.prepare('SELECT count(*) n FROM course_orders').get().n,2);
+  assert.equal(created.length,0);
+});
+test('single-use Razorpay QR checks capture, amount, signature, duplicate delivery, refund, expiry and recovery',async t=>{
+  const {api,hook,created,captures,db}=await setup(t);
+  const path='/payments/gateway-qr',body={coupon:'LESS',amount:53910};
+  assert.equal((await api(path,{...body,amount:100})).status,409);
+  const {data}=await api(path,body);
+  assert.ok(data.qr.image.startsWith('https://'));assert.equal(data.hasPass,false);
+  await api(path,body);assert.equal(created.length,1);
+  const qr=created[0];assert.equal(qr.payment_amount,53910);assert.equal(qr.fixed_amount,true);assert.equal(qr.usage,'single_use');
+  assert.equal((await api('/payments/orders',{})).status,409);
+  const p={id:'pay_QR',order_id:null,qrId:qr.id,status:'captured',captured:true,currency:'INR',amount:1};
+  const event={event:'qr_code.credited',payload:{qr_code:{entity:qr},payment:{entity:p}}};
+  captures.set(p.id,p);
+  assert.equal((await api('/payments/webhook',event)).status,400);
+  await hook(event);assert.equal((await api('/payments/status')).data.hasAccess,false);
+  p.amount=53910;p.captured=false;
+  await hook(event);assert.equal((await api('/payments/status')).data.hasAccess,false);
+  p.captured=true;
+  await hook(event);await hook(event);assert.equal((await api('/payments/status')).data.hasAccess,true);
+  assert.equal((await api('/payments/status',undefined,'b')).data.hasAccess,false);
+  const stale=JSON.parse(JSON.stringify(event));
+  p.status='refunded';p.amount_refunded=p.amount;
+  await hook({event:'refund.processed',payload:{refund:{entity:{payment_id:p.id}}}});
+  await hook(stale);
+  assert.equal((await api('/payments/status')).data.hasAccess,false);
+  await api(path,body,'b');
+  db.prepare("UPDATE course_orders SET expires_at=0 WHERE learner='b'").run();
+  assert.equal((await api('/payments/reconcile',{},'b')).data.qr,null);
+  await api(path,body,'b');assert.equal(created.length,3);
+  captures.set('pay_second',{...stale.payload.payment.entity,id:'pay_second',qrId:created[2].id});
+  assert.equal((await api('/payments/reconcile',{},'b')).data.hasAccess,true);
+});
+
+test('a dismissed online order can change methods only after checking for an in-flight payment',async t=>{
+  const {api,captures}=await setup(t,{COURSE_COUPONS_JSON:'{"SCHOLAR":{"percent":100}}'});
+  const order=(await api('/payments/orders',{})).data;
+  const check={amount:59900,coupon:''};
+  captures.set('pay_open',{id:'pay_open',order_id:order.orderId,status:'authorized',amount:59900,currency:'INR'});
+  assert.equal((await api('/payments/change-method',check)).status,409);
+  assert.equal((await api('/payments/redeem',{amount:0,coupon:'SCHOLAR'})).status,409);
+  captures.get('pay_open').status='failed';
+  assert.equal((await api('/payments/change-method',check)).data.pendingQuote,null);
+  assert.equal((await api('/payments/redeem',{amount:0,coupon:'SCHOLAR'})).data.hasPass,true);
 });

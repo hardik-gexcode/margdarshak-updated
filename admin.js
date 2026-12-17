@@ -62,6 +62,7 @@ function adminRoutes(db, env = process.env) {
   const catalog=[...require('./courses/catalog'),...require('./courses/legacy-catalog')];
   const {describe}=require('./courses/routes');
   const courseName=id=>id==='all'?'All courses':catalog.find(c=>c.id===id || c.id==='nptel-'+id)?.title||id;
+  require('./courses/reviews').reviewRoutes(router,db,env,courseName);
   const pageSize=20;
   const offsetOf=req=>Math.min(10000000,Math.max(0,parseInt(req.query.offset,10)||0));
   router.get('/overview',async (req,res)=>{
@@ -101,7 +102,7 @@ function adminRoutes(db, env = process.env) {
       FROM users u WHERE id=?`).get(id);
     if(!profile)return res.status(404).json({error:'Learner not found.'});
     const [orders,rows]=await Promise.all([
-      db.prepare('SELECT order_id,product,status,amount,coupon,mode,created_at FROM course_orders WHERE learner=? ORDER BY created_at DESC').all(id),
+      db.prepare('SELECT order_id,product,status,amount,coupon,mode,created_at,channel,reviewed_by,reason FROM course_orders WHERE learner=? ORDER BY created_at DESC').all(id),
       db.prepare(`SELECT e.course,e.progress,e.started_at,c.id certificate,c.issued_at
         FROM course_enrollments e LEFT JOIN course_certificates c ON c.learner=e.learner AND c.course=e.course
         WHERE e.learner=? ORDER BY e.started_at DESC`).all(id)
@@ -109,10 +110,10 @@ function adminRoutes(db, env = process.env) {
     const courses=rows.map(row=>{
       const course=catalog.find(c=>c.id===row.course);
       if(!course)return {title:row.course,certificate:row.certificate};
-      const {title,count,ended,submitted,watched,total,correct,questions}=describe(course,JSON.parse(row.progress),row.certificate);
-      return {title,count,ended,submitted,watched,total,correct,questions,certificate:row.certificate,started:row.started_at,issued:row.issued_at};
+      const {title,count,ended,submitted,watched,credited,total,correct,questions}=describe(course,JSON.parse(row.progress),row.certificate);
+      return {title,count,ended,submitted,watched,credited,total,correct,questions,certificate:row.certificate,started:row.started_at,issued:row.issued_at};
     });
-    res.json({profile:{...profile,badges:JSON.parse(profile.badges||'[]')},courses,
+    res.json({profile:{...profile,learnerId:require('./courses/learner-id').learnerId(id),badges:JSON.parse(profile.badges||'[]')},courses,
       orders:orders.map(o=>({...o,product:courseName(o.product)}))});
   });
   router.post('/learners/:id/reset',async(req,res)=>{

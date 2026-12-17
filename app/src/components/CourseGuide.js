@@ -14,7 +14,7 @@ export default function CourseGuide({guide,plan=false}) {
         const start=Math.floor(i*weeks/3), end=Math.floor((i+1)*weeks/3);
         return <li key={phase}><strong>Days {i*30+1}–{(i+1)*30} · {phase}</strong>
           <p>Cover {end===start+1?'week '+end:'weeks '+(start+1)+'–'+end} of the course. Start with {syllabus[start]}.</p>
-          <p>{['Take notes and complete each lecture’s quiz.','Create a small worked example using the topics in these weeks.','Finish all checkpoints and review your watch time and quiz score.'][i]}</p>
+          <p>{['Take notes and complete each lecture’s quiz.','Create a small worked example using the topics in these weeks.','Finish all checkpoints and review your completed hours and quiz score.'][i]}</p>
         </li>;
       })}</ol> : <><strong>Topics to start with</strong><ul>{syllabus.slice(0,3).map((t,i)=><li key={i}>{t}</li>)}</ul></>}
     </>}

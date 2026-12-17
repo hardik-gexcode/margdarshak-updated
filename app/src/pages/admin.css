@@ -76,3 +76,17 @@
   .adm-panel{padding:17px}.adm-access>div{padding:24px}.adm-title{gap:6px}.adm button{padding:9px 10px}
   .adm-title button{font-size:12px}.adm-title h1{font-size:24px}.adm-profile dl>div{font-size:13px}
 }
+
+.adm-inbox{margin-bottom:20px}
+.adm-inbox h2,.adm-actions{display:flex;align-items:center;gap:10px}
+.adm-inbox>.adm-line,.adm-actions,.adm-inbox article .adm-line{flex-wrap:wrap}
+.adm-inbox h2{margin-bottom:5px}
+.adm-inbox [role=status]{color:var(--accent);font-weight:600}
+.adm-inbox .adm-actions,.adm-inbox form,.adm-inbox .adm-error{margin:14px 0}
+.adm-inbox button[aria-pressed=true]{background:#ddf2ed;border-color:var(--accent)}
+.adm-inbox article{border-top:1px solid var(--edge);padding:18px 0}
+.adm-inbox article .adm-line{margin-bottom:10px}
+.adm-inbox article button.plain{min-width:0;max-width:100%}
+.adm-inbox article strong{font-size:16px}
+.adm-inbox article p{margin:5px 0}
+.adm-inbox form{gap:0;padding:14px;background:#f1f7f6;border-radius:12px}

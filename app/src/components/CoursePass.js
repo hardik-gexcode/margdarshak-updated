@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Clock3, QrCode, Users } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
 const rupees = paise => new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',minimumFractionDigits:paise % 100 ? 2 : 0}).format(paise / 100);
@@ -37,7 +38,7 @@ export default function CoursePass({course,onAccess, enrolling}) {
         if (mounted) {
           setStatus(s);
           setQuote(s.pendingQuote);
-          setCoupon(s.pendingQuote?.coupon || '');
+          if(s.pendingQuote)setCoupon(s.pendingQuote.coupon);
         }
       } catch(e) {if(mounted)setError(e.message);}
     }
@@ -65,7 +66,8 @@ export default function CoursePass({course,onAccess, enrolling}) {
     setBusy(true); setError('');
     try {
       const s = await api('/payments/reconcile',{method:'POST',body:{product}});
-      setStatus(s); setQuote(s.pendingQuote); setCoupon(s.pendingQuote?.coupon || ''); setMessage(s.hasAccess ? 'Payment confirmed.' : 'No completed payment has been confirmed yet.');
+      if(qrActive&&!s.qr&&!s.hasAccess)setMessage('QR expired. Check your bank before paying again.');
+      setStatus(s); setQuote(s.pendingQuote); setCoupon(s.pendingQuote?.coupon || ''); if(!qrActive||s.qr||s.hasAccess)setMessage(s.hasAccess ? 'Access confirmed.' : s.review?.status==='review'?'Still awaiting approval.':s.review?.status==='rejected'?'':'No completed payment has been confirmed yet.');
     } catch(e){setError(e.message);} finally {setBusy(false);}
   }
   async function applyCoupon(e) {
@@ -95,36 +97,107 @@ export default function CoursePass({course,onAccess, enrolling}) {
       checkout.open();
     } catch(e){setBusy(false);setError(e.message);}
   }
+  const [manual,setManual]=useState(false);
+  const [coordinator,setCoordinator]=useState(''),[reference,setReference]=useState('');
+  const waiting=status?.review?.status==='review'&&!status?.hasAccess;
+  const qrActive=!!status?.qr&&!status?.hasAccess;
+  useEffect(()=>{
+    if((!waiting&&!qrActive)||busy)return;
+    let active=true,running=false;
+    async function refresh(){
+      if(document.hidden||running)return;
+      running=true;
+      try {
+        const s=qrActive?await api('/payments/reconcile',{method:'POST',body:{product}}):
+          await api('/payments/status?product='+encodeURIComponent(product));
+        if(!active)return;
+        setStatus(s);
+        if(s.hasAccess||s.review?.status==='rejected'){setError('');setMessage('');}
+        if(qrActive&&!s.qr&&!s.hasAccess){
+          setMessage('The QR code expired. Check your bank before paying again.');
+          setQuote(null);setCoupon('');
+        }
+      }catch{/* Keep the manual refresh available if the connection drops. */}
+      finally{running=false;}
+    }
+    const timer=setInterval(refresh,qrActive?6000:20000);
+    window.addEventListener('focus',refresh);
+    return ()=>{active=false;clearInterval(timer);window.removeEventListener('focus',refresh);};
+  },[waiting,qrActive,product,api,busy]);
+  const total=quote?.amount??status?.price??(single?9900:59900);
+  async function complete(path,data={}){
+    setBusy(true);setError('');setMessage('');
+    try{
+      const s=await api('/payments/'+path,{method:'POST',body:{product,coupon:quote?.coupon||'',amount:total,...data}});
+      setStatus(s);setManual(false);
+      if(path==='change-method'){setQuote(null);setCoupon('');}
+      if(s.pendingQuote){setQuote(s.pendingQuote);setCoupon(s.pendingQuote.coupon);}
+      setReference('');setCoordinator('');
+    }catch(e){setError(e.message);}finally{setBusy(false);}
+  }
   const unapplied = coupon.trim().toUpperCase() !== (quote?.coupon || '');
   const canEnroll=status?.hasAccess || status?.purchased?.includes(course?.id);
   if(canEnroll) return <div className="cp-enroll"><div><strong>{status.hasPass?'All-course pass active':'This course is unlocked'}</strong>
     <p>{status.hasPass?'Enroll in any course to start learning.':'Your purchase is confirmed. Enroll to start your first lecture.'}</p></div>
     {onAccess && <button className="cp-btn" onClick={onAccess} disabled={enrolling}>{enrolling ? 'Enrolling…' : 'Enroll in course'}</button>}</div>;
-  const basePrice=single?9900:59900;
+  const locked=busy||confirming||unapplied;
   return <section className="cp-pass" aria-label="Course access">
     <div className="cp-pass-copy">
       <span className="cp-label">One-time payment</span>
-      {course ? <fieldset className="cp-prices" disabled={busy || confirming}>
+      {course ? <fieldset className="cp-prices" disabled={busy || confirming || manual}>
         <legend>Choose your access</legend>
         {[[course.id,'This course','₹99'],['all','All nine courses','₹599']].map(([id,title,price])=>
           <label key={id} className={product===id?'selected':''}>
             <input type="radio" name="access-plan" value={id} checked={product===id} onChange={()=>{
-              setProduct(id);setStatus(null);setQuote(null);setCoupon('');setMessage('');setError('');
+              setProduct(id);setManual(false);setCoordinator('');setReference('');setStatus(null);setQuote(null);setCoupon('');setMessage('');setError('');
             }}/><span>{title}</span><b>{price}</b>
           </label>)}
       </fieldset> : <><h2>₹599 <small>for all nine courses</small></h2>
         <p>Prefer a single course? Open its syllabus to buy it for ₹99.</p></>}
       <p>Includes lectures, checkpoints and a QR-verifiable certificate for each course you complete.</p>
     </div>
-    <div className="cp-pass-actions">{status?.pendingQuote ? <p>Continue your existing checkout at {rupees(status.pendingQuote.amount)}.</p> : <form onSubmit={applyCoupon}>
+    <div className="cp-pass-actions">
+      {waiting?<div className="cp-review" role="status">
+        <Clock3 size={21}/><h3>Awaiting approval</h3>
+        <p>{status.review.product==='all'?'All-course pass':'This course'} · {rupees(status.review.amount)}</p>
+        <p>Your payment request is with the admins. You can enroll after approval. No further payment is needed.</p>
+      </div>:qrActive?<div className="cp-review cp-scan" role="status">
+        <h3>Scan to pay {rupees(status.pendingQuote.amount)}</h3>
+        <img src={status.qr.image} alt="Razorpay UPI payment QR code"/>
+        <p>Use a UPI app. This QR expires at {new Date(status.qr.expires).toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'})}. Access updates automatically after payment confirmation.</p>
+      </div>:<>
+      {status?.review?.status==='rejected'&&<div role="status" className="cp-alert">
+        <strong>Request declined</strong><p>{status.review.reason}</p><small>Check with the coordinator before submitting a new request.</small>
+      </div>}
+      {!manual&&(status?.pendingQuote ? <p>Continue your existing checkout at {rupees(status.pendingQuote.amount)}.</p> : <form onSubmit={applyCoupon}>
       <label htmlFor="pass-coupon">Coupon code <small>(optional)</small></label>
-      <div className="cp-coupon-row"><input id="pass-coupon" disabled={busy || confirming} value={coupon} maxLength={64} autoComplete="off" onChange={e=>{setCoupon(e.target.value);setQuote(null);setError('');setMessage('');}}/>
-        <button type="submit" disabled={!status || busy || confirming || !coupon.trim()} className="cp-text-btn">Apply</button></div></form>}
+      <div className="cp-coupon-row"><input id="pass-coupon" disabled={!status || busy || confirming} value={coupon} maxLength={64} autoComplete="off" onChange={e=>{setCoupon(e.target.value);setQuote(null);setError('');setMessage('');}}/>
+        <button type="submit" disabled={!status || busy || confirming || !coupon.trim()} className="cp-text-btn">Apply</button></div></form>)}
       {quote?.coupon && <p role="status">{quote.coupon} applied · You save {rupees(quote.price-quote.amount)}</p>}
+      {status?.pendingQuote&&!manual&&<button className="cp-text-btn" disabled={busy||confirming} onClick={()=>{
+        if(window.confirm('Only change methods if you have not paid. Close any other checkout windows first.'))complete('change-method');
+      }}>Change payment method or coupon</button>}
       {status?.ready && status.mode==='test' && <p>Test checkout · simulated payments</p>}
-      <button className="cp-btn" disabled={!status?.ready || busy || confirming || unapplied} onClick={buy}>{busy || confirming ? 'Please wait…' : 'Pay '+rupees(quote?.amount ?? status?.price ?? basePrice)}</button>
-      {!status?.ready && <p role="status">{status ? 'Razorpay checkout is temporarily unavailable. You can still explore all nine syllabi.' : 'Checking payment status…'}</p>}
-      {(status?.ready || error) && <button className="cp-text-btn" disabled={busy || confirming} onClick={checkStatus}>Check payment status</button>}
+      <div className="cp-payment-total"><span>{single?'Course total':'Pass total'}</span><strong>{rupees(total)}</strong></div>
+      {!status?<p>Checking payment status…</p>:total===0?
+        <button className="cp-btn" disabled={busy||unapplied} onClick={()=>complete('redeem')}>{busy?'Please wait…':'Unlock for free'}</button>
+      :manual?<form className="cp-request-form" onSubmit={e=>{e.preventDefault();complete('requests',{channel:'coordinator',confirmed:true,coordinator,reference});}}>
+        <strong>Paid to class coordinator</strong>
+        <label>Coordinator’s name<input required minLength={2} maxLength={80} placeholder="Full name" value={coordinator} onChange={e=>setCoordinator(e.target.value)}/></label>
+        <label><span>Class or receipt reference <small>(optional)</small></span><input maxLength={80} value={reference} onChange={e=>setReference(e.target.value)}/></label>
+        <label className="cp-payment-consent"><input type="checkbox" required/><span>I confirm that I paid {rupees(total)} to my class coordinator for {single?course.title:'the all-course pass'}.</span></label>
+        <p>An admin must verify your payment before you can enroll.</p>
+        <button className="cp-btn" disabled={busy||coordinator.trim().length<2}>Request approval</button>
+        <button type="button" className="cp-text-btn" disabled={busy} onClick={()=>{setManual(false);setError('');}}>Back to payment options</button>
+      </form>:<>
+        {status.ready&&<button className="cp-btn" disabled={locked} onClick={buy}>{busy||confirming?'Please wait…':'Pay '+rupees(total)}</button>}
+        {status.methods?.gatewayQr&&!status.pendingQuote&&<button className="cp-btn secondary" disabled={locked} onClick={()=>complete('gateway-qr')}><QrCode size={17}/>Pay by UPI QR</button>}
+        {status.methods?.coordinator&&!status.pendingQuote&&<button className={'cp-btn'+(status.ready?' secondary':'')} disabled={locked} onClick={()=>{setManual(true);setMessage('');setError('');}}><Users size={17}/>Paid to class coordinator</button>}
+        {!status.ready&&<small className="cp-payment-hint">Online payments and UPI QR are unavailable. {status.methods?.coordinator?'If you paid your coordinator, submit a request above.':'Please contact support.'}</small>}
+        {unapplied&&<small>Apply or clear the coupon to continue.</small>}
+      </>}
+      </>}
+      {(waiting||qrActive||status?.pendingQuote||error||confirming)&&!manual&&<button className="cp-text-btn" disabled={busy||confirming} onClick={checkStatus}>Check payment status</button>}
       {message && <p role="status">{message}</p>}{error && <p role="alert" className="cp-alert">{error}</p>}</div>
   </section>;
 }

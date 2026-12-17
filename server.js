@@ -159,7 +159,7 @@ async function dbAllUsers(){
 const genId = () => crypto.randomUUID();
 const safe = u => {
   const { password_hash, password, skill_analysis, roadmap, ...s } = u;
-  return { ...s, skillAnalysis: u.skillAnalysis, roadmap: u.roadmap };
+  return { ...s, learnerId:require('./courses/learner-id').learnerId(u.id), skillAnalysis: u.skillAnalysis, roadmap: u.roadmap };
 };
 
 const {gemini,guidanceRoutes} = require('./guidance');

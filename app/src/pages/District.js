@@ -1,12 +1,12 @@
 import {useCallback,useEffect,useRef,useState} from 'react';
-import {ArrowLeft,ArrowRight,ArrowUpRight,Award,Check,Clipboard,Compass,KeyRound,LogOut,MapPin,RefreshCw,Search,ShieldCheck,UsersRound} from 'lucide-react';
+import {ArrowLeft,ArrowRight,ArrowUpRight,Award,Bell,Check,Clipboard,Compass,KeyRound,LogOut,MapPin,RefreshCw,Search,ShieldCheck,UsersRound} from 'lucide-react';
 import {timeLabel} from '../components/CourseSyllabus';
 import './admin.css';
 
 async function request(path,body) {
   const r=await fetch('/api/'+path,{
     method:body?'POST':'GET',credentials:'same-origin',cache:'no-store',
-    ...(body && {headers:{'Content-Type':'application/json',...(path.endsWith('/reset')&&{'X-Admin-Action':'reset'})},body:JSON.stringify(body)})
+    ...(body && {headers:{'Content-Type':'application/json',...(path.startsWith('admin/payments/')&&{'X-Admin-Action':'review'}),...(path.endsWith('/reset')&&{'X-Admin-Action':'reset'})},body:JSON.stringify(body)})
   });
   const data=await r.json();
   if(!r.ok)throw Object.assign(new Error(data.error||'Request failed.'),{status:r.status});
@@ -104,6 +104,91 @@ function Activity({learner='',open,onError}){
   </section>;
 }
 
+function PaymentInbox({login,refresh,onError,onDecided,open}){
+  const [tab,setTab]=useState(''),[offset,setOffset]=useState(0),[page,setPage]=useState(null);
+  const [decision,setDecision]=useState(null),[busy,setBusy]=useState(false),[error,setError]=useState('');
+  const [notice,setNotice]=useState(''),[unread,setUnread]=useState(false);
+  useEffect(()=>{
+    let active=true,running=false;
+    async function load(){
+      if(running||document.hidden)return;
+      running=true;
+      try{
+        const data=await admin('payments?'+(tab?'history='+(tab==='history')+'&offset='+offset:'summary=true'));
+        if(!active)return;
+        if(offset&&data.rows?.length===0){setOffset(Math.max(offset-20,0));return;}
+        setPage(data);
+        const key='mg_payments_'+data.mode+'_'+login;
+        const seen=Number(localStorage.getItem(key)||0);
+        if(tab&&data.newest)localStorage.setItem(key,String(data.newest));
+        setUnread(!tab&&data.newest>seen);
+      }catch(e){
+        if(active){if(e.status===401)onError(e);else setError('Unable to refresh payment requests. Try Refresh.');}
+      }finally{running=false;}
+    }
+    load();
+    const timer=setInterval(load,20000);
+    window.addEventListener('focus',load);
+    document.addEventListener('visibilitychange',load);
+    return ()=>{active=false;clearInterval(timer);window.removeEventListener('focus',load);document.removeEventListener('visibilitychange',load);};
+  },[login,offset,tab,refresh,onError]);
+  function change(next,start=0){
+    setTab(next);setOffset(start);setDecision(null);setNotice('');setError('');
+    setPage(prev=>prev&&{...prev,rows:null});
+  }
+  async function decide(e){
+    e.preventDefault();
+    const reason=new FormData(e.currentTarget).get('reason');
+    setBusy(true);setError('');setNotice('');
+    try{
+      await admin('payments/'+encodeURIComponent(decision.id),{decision:decision.action,reason});
+      setNotice(decision.action==='approve'?'Approved. The learner can now enroll.':'Declined. The learner can see your reason.');
+      setPage(prev=>({...prev,rows:prev.rows.filter(o=>o.order_id!==decision.id)}));
+      setDecision(null);onDecided();
+    }catch(err){
+      if(err.status===401)onError(err);
+      else {setError(err.message);if(err.status===409){setDecision(null);onDecided();}}
+    }finally{setBusy(false);}
+  }
+  return <section className="adm-panel adm-inbox" aria-label="Coordinator payment requests">
+    <div className="adm-line">
+      <div><h2><Bell size={19}/>Payment requests {page?.mode==='test'?'· Test':''}</h2>
+        <span role="status">{unread?'New coordinator payment request · ':''}{page?page.total+' awaiting approval':'Checking requests…'}</span>
+      </div>
+      <button disabled={busy} aria-expanded={!!tab} className={page?.total&&!tab?'primary':''}
+        onClick={()=>change(tab?'':page?.total?'queue':'history')}>{tab?'Close':'Review payments'}</button>
+    </div>
+    <Warning error={error}/>
+    {tab&&<>
+      <div className="adm-actions">{[['queue','Pending'],['history','History']].map(([key,title])=>
+        <button key={key} disabled={busy} aria-pressed={tab===key} onClick={()=>{if(tab!==key)change(key);}}>{title}</button>)}</div>
+      {notice&&<p role="status">{notice}</p>}
+      {!page?.rows?<p>Loading…</p>:!page.rows.length?<p className="empty">{tab==='queue'?'No requests awaiting approval.':'No decisions yet.'}</p>:
+        page.rows.map(o=><article key={o.order_id}>
+          <div className="adm-line"><button className="plain" onClick={()=>{change('');open(o.learner);}}><Identity user={o}/></button>
+            <strong>{money.format(o.amount/100)}</strong></div>
+          <strong>{o.title}</strong>{o.coupon&&<span> · {o.coupon}</span>}
+          <p>Coordinator · {o.coordinator}{o.reference?' · '+o.reference:''}</p>
+          <small>Submitted {date(o.created_at)} IST</small>
+          {tab==='history'?<p>{o.status==='paid'?'Approved':'Declined'} by {o.reviewed_by} · {date(o.reviewed_at)} IST {o.reason&&' · '+o.reason}</p>:
+          decision?.id===o.order_id?<form onSubmit={decide}>
+            {decision.action==='approve'?<p>Confirm you verified {money.format(o.amount/100)} with {o.coordinator}. This grants access immediately.</p>:
+            <label>Reason shown to the learner<input required name="reason" maxLength={180} pattern=".*\S.*"/></label>}
+            <div className="adm-actions"><button className="primary" disabled={busy}>{decision.action==='approve'?'Confirm approval':'Send decision'}</button>
+              <button type="button" disabled={busy} onClick={()=>setDecision(null)}>Cancel</button></div>
+          </form>:<div className="adm-actions">
+            {['approve','reject'].map(action=><button key={action} className={action==='approve'?'primary':''} disabled={busy}
+              onClick={()=>{setDecision({id:o.order_id,action});setNotice('');setError('');}}>{action==='approve'?'Approve':'Decline'}</button>)}
+          </div>}
+        </article>)}
+      {(page?.more||offset>0)&&<div className="adm-actions">
+        <button disabled={busy||!offset} onClick={()=>change(tab,offset-20)}>Previous</button>
+        <button disabled={busy||!page?.more} onClick={()=>change(tab,offset+20)}>Next</button>
+      </div>}
+    </>}
+  </section>;
+}
+
 function Directory({open,onError}){
   const [search,setSearch]=useState(''),[offset,setOffset]=useState(0),[page,setPage]=useState(null);
   useEffect(()=>{
@@ -140,7 +225,7 @@ function Learner({id,onError}){
     <section className="adm-panel adm-profile">
       <Identity user={u}/>
       <dl>{[
-        ['Learner ID',u.id],['Joined · IST',date(u.created_at)],['City',u.city],['Background',u.background],['Career goal',u.goal],
+        ['Learner ID',u.learnerId],['Account ID',u.id],['Joined · IST',date(u.created_at)],['City',u.city],['Background',u.background],['Career goal',u.goal],
         ['Progress',u.xp+' XP · Level '+u.level],['Badges',u.badges.map(b=>b.replaceAll('_',' ')).join(', ')],
         ['Skill scan',u.scanned?'Completed':'Pending'],['Roadmap',u.planned?'Generated':'Pending'],['Signed-in sessions',u.sessions]
       ].map(([key,value])=><div key={key}><dt>{key}</dt><dd>{value||value===0?value:'—'}</dd></div>)}</dl>
@@ -149,8 +234,9 @@ function Learner({id,onError}){
     <section className="adm-panel"><h2>Courses and certificates</h2>
       {!courses.length&&<p className="empty">No enrollments yet.</p>}
       {courses.map((c,i)=><article key={i}><strong>{c.title}</strong>
-        {c.count&&<><progress max={c.total} value={c.watched}/>
-        <p>{timeLabel(c.watched)} of {timeLabel(c.total)} watched · {c.ended}/{c.count} lectures finished</p>
+        {c.count&&<><progress max={c.total} value={c.credited}/>
+        <p>{timeLabel(c.credited)} of {timeLabel(c.total)} completed · {c.ended}/{c.count} lectures finished</p>
+        <p>Recorded playback · {timeLabel(c.watched)}</p>
         <p>{c.submitted}/{c.count} checkpoints · {c.correct}/{c.questions} total points</p></>}
         {c.started&&<small>Enrolled {date(c.started)}</small>}
         {c.certificate&&<a href={'/verify/'+c.certificate} target="_blank" rel="noreferrer">Certificate issued {date(c.issued)} ↗</a>}
@@ -159,7 +245,7 @@ function Learner({id,onError}){
     <section className="adm-panel"><h2>Payments</h2>
       {!orders.length&&<p className="empty">No orders yet.</p>}
       {orders.map(o=><article key={o.order_id}><div className="adm-line"><strong>{o.product}</strong><b>{money.format(o.amount/100)}</b></div>
-        <p>{o.mode==='test'?'Test · ':''}{o.status}{o.coupon?' · '+o.coupon:''}</p><small>{date(o.created_at)} · {o.order_id}</small></article>)}
+        <p>{o.mode==='test'?'Test · ':''}{o.status==='review'?'Awaiting approval':o.status} · {o.channel==='gateway_qr'?'UPI QR':o.channel}{o.reviewed_by?' · '+o.reviewed_by:''}{o.coupon?' · '+o.coupon:''}</p><small>{date(o.created_at)} · {o.order_id}</small></article>)}
     </section>
   </div><Activity learner={id} onError={onError}/></div>;
 }
@@ -213,6 +299,7 @@ export default function District(){
         <button onClick={()=>{setError('');setRefresh(r=>r+1);}}><RefreshCw size={15}/>Refresh</button>
       </div>
       <Warning error={error}/>
+      <PaymentInbox key={data.login} login={data.login} refresh={refresh} onError={handleError} onDecided={()=>setRefresh(r=>r+1)} open={open}/>
       {learner?<Learner key={learner+refresh} id={learner} onError={handleError}/>:<>
         <section className="adm-totals">{totals.map(([name,value,Icon])=><article key={name}>
           <span><Icon size={17}/>{name}</span><b>{value}</b></article>)}</section>

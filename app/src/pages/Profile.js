@@ -206,6 +206,7 @@ export default function Profile(){
               <div style={{display:'flex',flexDirection:'column',gap:8}}>
                 {[
                   ['Email',user?.email],
+                  ['Learner ID',user?.learnerId || 'Sign in again to view'],
                   ['Member since',user?.createdAt?new Date(user.createdAt).toLocaleDateString('en-IN',{month:'long',year:'numeric'}):'Today'],
                   ['Total XP',(user?.xp||0)+' XP']
                 ].map(([l,v])=>(

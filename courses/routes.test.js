@@ -89,7 +89,7 @@ test('only unique observed intervals count, with one player across courses', asy
   assert.equal((await api(base)).data.watched, 17);
 });
 
-test('every checkpoint and both inclusive 80% thresholds gate one immutable public certificate', async t => {
+test('all endpoints and checkpoints plus 80% scores gate one immutable public certificate', async t => {
   const course = catalog[1];
   const { api, base, route, play, progress, watchEnd } = await fixture(t, course);
   await api(base + '/enroll', {});
@@ -117,7 +117,8 @@ test('every checkpoint and both inclusive 80% thresholds gate one immutable publ
   assert.equal(result.certificateId, null);
   const passing = [final.questions[0].answer, wrong[1]];
   result = (await api(route(final) + '/checkpoint', { answers: passing })).data.course;
-  assert.equal(result.correct, 8); assert.equal(result.certificateId, null);
+  assert.equal(result.correct, 8); assert.ok(result.certificateId);
+  assert.equal(result.credited,total);
   const token = await play(final, 0);
   result = (await progress(final, token, 1, 1, 'stop')).data;
   assert.equal(result.watched, exact);
@@ -128,6 +129,9 @@ test('every checkpoint and both inclusive 80% thresholds gate one immutable publ
   assert.equal(typeof record.topics,'string');
   assert.equal(record.total, total); assert.equal(record.correct, 8);
   assert.ok(!('learner' in record));
+  assert.ok(!('watched' in record));
+  assert.match(record.learnerId,/^MG-[A-F0-9]{4}-[A-F0-9]{4}-[A-F0-9]{4}$/);
+  assert.ok(record.courseId);
   const retry = (await api(route(final) + '/checkpoint', { answers: wrong })).data.course;
   assert.equal(retry.correct, 8);
   assert.equal(retry.certificateId, record.id);
@@ -191,4 +195,20 @@ test('the public catalog exposes every published syllabus without a learner sess
   for (const c of published) for (const l of c.lectures) for (const q of l.questions) {
     assert.ok(q.prompt && q.options[q.answer] && new Set(q.options).size === q.options.length);
   }
+});
+
+test('a one-second seek to the endpoint credits the entire lecture once and opens the quiz',async t=>{
+  const {api,base,play,progress}=await fixture(t);
+  const lecture=catalog[0].lectures[0];
+  await api(base+'/enroll',{});
+  let token=await play(lecture,0);
+  const mid=await progress(lecture,token,lecture.duration/2,1,'tick');
+  assert.equal(mid.data.credited,0);
+  const end=await progress(lecture,token,lecture.duration,1,'ended');
+  assert.equal(end.data.credited,lecture.duration);
+  assert.equal(end.data.watched,0);
+  assert.ok(end.data.lectures[0].questions.length);
+  assert.equal(end.data.certificateId,null);
+  token=await play(lecture,lecture.duration);
+  assert.equal((await progress(lecture,token,lecture.duration,0,'ended')).data.credited,lecture.duration);
 });

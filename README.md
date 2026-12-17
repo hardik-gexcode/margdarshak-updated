@@ -49,7 +49,7 @@ The in-app HTML video player streams publisher-hosted MP4 recordings. The librar
 
 Each lecture ends with two original Margdarshak questions. Learners can retry checkpoints. Their best complete attempt per lecture counts toward the overall score.
 
-The server issues one **Margdarshak Certificate of Achievement** after all lectures end, every checkpoint is submitted, the overall score reaches 80%, and unique watched video time reaches 80% of the total runtime. Playback samples are bounded by elapsed time and overlapping segments count once. Enrollment, progress, and issued records persist in the application's SQLite database.
+The server issues one **Margdarshak Certificate of Achievement** when learners reach the end of every lecture, submit all checkpoints and score at least 80% overall. Reaching the endpoint, even by seeking, credits that lecture’s full duration once. Recorded playback is measured separately. The public verification page shows the recipient, a stable public learner ID, course, completion date, score and certificate ID.
 
 On deployment, use a persistent disk for `DB_PATH` and set `PUBLIC_BASE_URL` to the site's public HTTPS origin before printing certificates. The QR links to `/verify/:id`, where anyone can view the issued record without signing in. The certificate can be printed or saved as PDF. Issuance and verification run on the Margdarshak server.
 
@@ -59,9 +59,13 @@ Run the course and payment integration tests from the repository root with `node
 
 A single course costs ₹99 and the one-time all-course pass costs ₹599. The public catalog lists the syllabus and duration. Captured payments grant access only to the purchased product. Pre-existing enrollments keep their original access. Certificates require course completion.
 
-Configure `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET` and `RAZORPAY_WEBHOOK_SECRET` in the hosting environment. Enable automatic capture in the merchant dashboard. Register the public HTTPS endpoint `/api/payments/webhook` for `payment.captured`, `order.paid` and `refund.processed` with the same webhook secret. Also set `PUBLIC_BASE_URL` for printed QR links and use a persistent SQLite database. Test keys and live keys require separate database files and webhook subscriptions. Verify a test checkout in your merchant account before switching to live keys. [Razorpay integration guide](https://razorpay.com/docs/payments/payment-gateway/web-integration/standard/integration-steps/)
+Configure `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET` and `RAZORPAY_WEBHOOK_SECRET` in the hosting environment. Enable automatic capture in the merchant dashboard. Register the public HTTPS endpoint `/api/payments/webhook` for `qr_code.credited`, `payment.captured`, `order.paid` and `refund.processed` with the same webhook secret. Also set `PUBLIC_BASE_URL` for printed QR links and use a persistent SQLite database. Test keys and live keys require separate database files and webhook subscriptions. Verify a test checkout in your merchant account before switching to live keys. [Razorpay integration guide](https://razorpay.com/docs/payments/payment-gateway/web-integration/standard/integration-steps/)
 
-AGNIBYTES30 gives 30% off either selection, resulting in ₹69.30 or ₹419.30. Set COURSE_COUPONS_JSON to {"AGNIBYTES30":null} to disable it. Additional uppercase codes can specify a whole percent or fixed paiseOff. Restart after changing settings.
+AGNIBYTES30 gives 30% off either selection, resulting in ₹69.30 or ₹419.30. Set COURSE_COUPONS_JSON to {"AGNIBYTES30":null} to disable it. Additional uppercase codes can specify a whole percent or fixed paiseOff. A private rule with percent set to 100 lets signed-in learners redeem the selected plan for ₹0 without a gateway order. Store private codes on the server and redeploy after changing settings.
+
+When staff accounts are configured, a learner can submit a payment made to a class coordinator. In /admin, open Review payments. All staff see the queue, which refreshes every 20 seconds while visible. Verify the learner, product, amount and coordinator independently. One approval grants access. A decline requires a reason and allows resubmission. Decisions appear in History.
+
+With QR Codes enabled in Razorpay, checkout can also request a fixed-amount, single-use UPI QR that expires in 15 minutes. The server checks signed events and reconciles missing callbacks against the Razorpay API. Set RAZORPAY_QR_ENABLED=false if your account only supports standard checkout.
 
 ### Admin sign-in
 

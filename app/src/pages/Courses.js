@@ -55,7 +55,7 @@ function Library({ courses, user }) {
           <h2><Link to={url}>{course.title}</Link></h2><p>{course.description}</p>
           <div className="cp-credit">{course.institute}{useStudyPlan && course.weeks ? ' · ' + course.weeks + '-week syllabus' : ''}</div>
           <div className="cp-meta"><span><ListVideo size={15}/>{course.count} lectures</span><span><Clock3 size={15}/>{timeLabel(course.total)}</span></div>
-          {course.enrolled && <div className="cp-enrolled">{course.certificateId ? 'Certificate earned' : percent(course.watched, course.total) + '% watched'}</div>}
+          {course.enrolled && <div className="cp-enrolled">{course.certificateId ? 'Certificate earned' : percent(course.credited, course.total) + '% completed'}</div>}
           <Link className="cp-card-link" to={url}>{course.enrolled ? 'Open my course' : course.unlocked ? 'Enroll in course' : 'View syllabus · ₹99'}<ArrowRight size={16}/></Link>
         </div></article>;
     })}</div>
@@ -65,16 +65,16 @@ function Library({ courses, user }) {
 }
 
 function CourseProgress({ course }) {
-  const { watched, total, submitted, count, correct, questions, certificateId } = course;
+  const { credited, total, submitted, count, correct, questions, certificateId } = course;
   return <section className="cp-progress">
     <div className="cp-progress-title"><Award size={22}/><h2>{certificateId ? 'Certificate earned' : 'Certificate progress'}</h2></div>
     <div className="cp-meters">
-      <div><span>Lecture time <b>{percent(watched, total)}%</b></span><progress max={total} value={watched}/><small>{timeLabel(watched)} of {timeLabel(total)} watched</small></div>
+      <div><span>Course hours <b>{percent(credited, total)}%</b></span><progress max={total} value={credited}/><small>{timeLabel(credited)} of {timeLabel(total)} completed</small></div>
       <div><span>Quiz score <b>{percent(correct, questions)}%</b></span><progress max={questions} value={correct}/><small>{correct} of {questions} questions correct</small></div>
       <div><span>Checkpoints <b>{submitted}/{count}</b></span><progress max={count} value={submitted}/><small>{course.ended} of {count} lectures finished</small></div>
     </div>
     {certificateId ? <Link className="cp-btn" to={'/verify/' + certificateId}>View certificate <ArrowRight size={15}/></Link>
-      : <p>Finish every lecture and checkpoint. Watch at least 80% of the total runtime and score at least 80% across the quizzes. Replays count once.</p>}
+      : <p>Reach the end of each lecture, submit every checkpoint and score at least 80% overall. Each completed lecture counts once for its full duration.</p>}
   </section>;
 }
 
@@ -117,7 +117,7 @@ function Classroom({ initial }) {
           {lesson.recordingCredit && <p>Companion lecture · <a href={lesson.recordingCredit.source} target="_blank" rel="noreferrer">{lesson.recordingCredit.title}</a> · {lesson.recordingCredit.by}</p>}</div>
         {quiz && lesson.questions ? <div className="cp-paused"><BookOpen size={30}/><p>Lecture checkpoint</p></div>
           : <CoursePlayer key={lesson.id} courseId={course.id} lecture={lesson} onProgress={setCourse} onEnded={() => setQuiz(true)}/>}
-        <div className="cp-lesson-footer"><span><Clock3 size={15}/>{timeLabel(lesson.watched)} of {timeLabel(lesson.duration)} watched</span>
+        <div className="cp-lesson-footer"><span><Clock3 size={15}/>{lesson.ended ? timeLabel(lesson.duration)+' completed' : timeLabel(lesson.watched)+' of '+timeLabel(lesson.duration)+' played'}</span>
           {lesson.ended ? <button className="cp-text-btn" onClick={() => setQuiz(true)}>{lesson.best === null ? 'Open checkpoint' : 'Retake checkpoint'}</button>
             : <small>The checkpoint opens when the video ends.</small>}</div>
       </section>}

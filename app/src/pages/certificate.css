@@ -26,11 +26,16 @@
 .award-dates span {font:1.02cqw/1.2 Consolas,monospace;display:block;max-width:20.2cqw;overflow-wrap:anywhere}
 .award-waves {position:absolute;z-index:-1;width:100%;left:0;bottom:0;height:32.5%;pointer-events:none}
 .award-caption {text-align:center;font-size:14px;margin:18px auto 0;color:#435769}
-.verify-details {display:none}
+.verify-summary{max-width:590px;background:white;border:1px solid #d8e4e2;border-radius:20px;margin:32px auto;padding:clamp(18px,4vw,34px);box-shadow:0 8px 34px #163a3610}
+.verify-summary>svg{color:#08745a}
+.verify-summary h1{font-size:clamp(21px,4vw,29px);letter-spacing:-.03em;line-height:1.2;margin:8px 0}
+.verify-summary p,.verify-summary dt{font-size:14px;color:#516964}
+.verify-summary dl{margin:22px 0}
+.verify-summary dl>div{display:grid;grid-template-columns:29% minmax(0,1fr);gap:12px;margin:0;padding:10px 0;border-bottom:1px solid #e3ebe9}
+.verify-summary dd{font-size:15px;overflow-wrap:anywhere;font-weight:650}
+.verify-summary dl>div:last-child dd{font-family:monospace;font-size:13px}
+@media screen{.verify-collapsed{display:none}}
 @media screen and (max-width:630px) {
-  .verify-details {display:grid;gap:8px;background:white;border:1px solid #d4e1e3;border-radius:14px;margin:16px 0 0;padding:18px;overflow-wrap:anywhere}
-  .verify-details p {font-size:14px}
-  .verify-details small {color:#536470}
   .cp-verify-nav .verified {order:3;flex-basis:100%}
   .cp-verify-nav .mg-brand {width:128px}
   .cp-verify-nav button {font-size:12px;padding:9px}
@@ -38,7 +43,7 @@
 }
 @media print {
   @page {size:A4 landscape;margin:0}
-  .cp-verify-nav,.award-caption {display:none}
+  .cp-verify-nav,.award-caption,.verify-summary {display:none}
   .cp-verification,body,html {padding:0;margin:0;min-height:0;background:white}
   .award {box-shadow:none;break-inside:avoid;width:295mm;max-width:none;print-color-adjust:exact;-webkit-print-color-adjust:exact}
 }

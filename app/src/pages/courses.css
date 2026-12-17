@@ -157,3 +157,20 @@
 .cp-prices input {width:16px;height:16px;accent-color:#167361}
 .cp-pass-actions {align-self:center}
 .cp-pass-actions>.cp-btn {width:100%}
+
+.cp-payment-total,.cp-payment-consent {display:flex;align-items:center;gap:10px}
+.cp-payment-total {justify-content:space-between;border-top:1px solid var(--cp-line);margin:4px 0;padding-top:12px}
+.cp-payment-total strong {font-size:1.25rem}
+.cp-request-form,.cp-request-form label:not(.cp-payment-consent) {display:grid;gap:8px;min-width:0}
+.cp-request-form {gap:14px;padding-top:12px;border-top:1px solid var(--cp-line)}
+.cp-request-form .cp-btn {width:100%}
+.cp-request-form label,.cp-review {font-size:.9rem;line-height:1.5;overflow-wrap:anywhere}
+.cp-pass .cp-payment-consent {align-items:flex-start;font-weight:500}
+.cp-payment-consent input {width:18px;height:18px;flex:none;margin:2px 0;accent-color:#145d4e}
+.cp-pass-actions .secondary {border:1px solid var(--cp-line)}
+.cp-pass-actions .secondary:hover {border-color:var(--cp-accent)}
+.cp-pass-actions .cp-payment-hint {line-height:1.55}
+.cp-review h3,.cp-review svg {color:var(--cp-accent)}
+.cp-review h3 {font-size:1.15rem}
+.cp-scan {text-align:center}
+.cp-scan img {display:block;background:white;padding:10px;margin:10px auto;max-width:100%;width:260px;border-radius:12px}

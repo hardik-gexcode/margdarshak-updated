@@ -26,6 +26,7 @@ export default function CoursePlayer({ courseId, lecture, onProgress, onEnded })
       playbackQueue = playbackQueue.then(task).catch(e => {
         if (disposed) return;
         session = null;
+        finishing = false;
         video.pause();
         setError(e.message);
       });
@@ -41,7 +42,7 @@ export default function CoursePlayer({ courseId, lecture, onProgress, onEnded })
         callbacks.current.onProgress(updated);
         if (event === 'ended') {
           if (updated.lectures.find(l => l.id === id)?.ended) callbacks.current.onEnded(id);
-          else setError('Replay the final seconds to finish this lecture and open the checkpoint.');
+          else {finishing=false;setError('Could not save completion. Go to the end to try again.');}
         }
       });
     }
@@ -73,9 +74,16 @@ export default function CoursePlayer({ courseId, lecture, onProgress, onEnded })
       }
     }
     function finish() {
-      if (session) send('ended', duration);
-      else if (!finishing) setError('Play the final seconds to open the checkpoint.');
+      if(finishing || disposed) return;
       finishing = true;
+      // Seeking can pause the player and release the previous session.
+      // A new session at the endpoint earns completion without adding playback time.
+      if (!session) {
+        const current={};
+        session=current;
+        enqueue(async()=>{current.token=(await request('/play',{position:duration})).token;});
+      }
+      send('ended',duration);
     }
     // Two archive files contain duplicated footage or a black tail after the lecture.
     // Stop at the instructional endpoint, including in browsers that pause on a media fragment.
@@ -87,9 +95,11 @@ export default function CoursePlayer({ courseId, lecture, onProgress, onEnded })
       }
     }
     function afterSeek() {
-      finishing = false;
-      if (clipEnd && video.currentTime >= duration) video.currentTime = Math.max(0, duration - 5);
-      else start();
+      const end=clipEnd ? Math.min(duration,video.duration) : video.duration;
+      if (Number.isFinite(end) && end>0 && video.currentTime >= end - 0.05) {
+        finish();video.pause();return;
+      }
+      if(!finishing) start();
     }
     function pause() {
       clipBoundary();

@@ -47,7 +47,8 @@ function Award({record}){
     </div>
     <footer className="award-foot">
       <div className="award-issuer"><div>Margdarshak</div><strong>Issued by Margdarshak</strong>
-        <p>Verified watch time · {timeLabel(record.watched)}</p>
+        <p>Course duration · {timeLabel(record.total)}</p>
+        <p>Learner ID · {record.learnerId}</p>
         <p>Checkpoint score · {Math.floor(record.correct*100/record.questions)}%</p>
       </div>
       <img className="award-qr" src={'/api/certificates/'+record.id+'/qr'} alt="Scan to verify this certificate on Margdarshak"/>
@@ -64,10 +65,11 @@ function Award({record}){
 
 export default function Certificate(){
   const {id}=useParams();
+  const [expanded,setExpanded]=useState(false);
   const [record,setRecord]=useState(null),[error,setError]=useState('');
   useEffect(()=>{
     const controller=new AbortController();
-    setRecord(null);setError('');
+    setExpanded(false);setRecord(null);setError('');
     fetch('/api/certificates/'+encodeURIComponent(id),{signal:controller.signal})
       .then(async res=>{
         const data=await res.json();
@@ -84,6 +86,13 @@ export default function Certificate(){
     </div>
     {error ? <section className="cp-empty" role="alert"><h1>Certificate could not be verified</h1><p>{error}</p></section>
       : !record ? <p role="status">Checking the certificate record…</p>
-      : <><Award record={record}/><section className="verify-details"><h2>{record.recipient}</h2><p>{record.title}</p><p>Issued {formatDate(record.issued_at)} by Margdarshak</p><small>{record.id}</small></section><p className="award-caption">Margdarshak issued this certificate. The institution shown is the source of the lectures.</p></>}
+      : <><section className="verify-summary">
+        <BadgeCheck size={33} aria-hidden="true"/><h1>Course completion verified</h1>
+        <p>Issued by Margdarshak</p>
+        <dl>{[['Learner',record.recipient],['Learner ID',record.learnerId],['Course',record.title],
+          ['Course ID',record.courseId],['Completed',formatDate(record.issued_at)],['Quiz score',Math.floor(record.correct*100/record.questions)+'%'],
+          ['Certificate ID',record.id]].map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+        <button className="cp-btn" aria-expanded={expanded} onClick={()=>setExpanded(x=>!x)}>{expanded?'Hide full certificate':'View full certificate'}</button>
+      </section><div className={expanded?'verify-full':'verify-collapsed'}><Award record={record}/></div><p className="award-caption">Margdarshak issued this certificate. The institution shown is the source of the lectures.</p></>}
   </main>;
 }

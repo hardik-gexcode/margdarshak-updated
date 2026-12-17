@@ -8,6 +8,7 @@ const nativeByLecture = new Map(catalog.flatMap(c => c.lectures.map(l => [l.id, 
 const publicId = id => id.replace(/^nptel-(?=\d{9}$)/, '');
 const matchesId = (course, id) => course.id === id || publicId(course.id) === id;
 
+const {learnerId}=require('./learner-id');
 const {topicsFor}=require('./topics');
 
 function mergeRange(ranges, start, end) {
@@ -22,11 +23,13 @@ function mergeRange(ranges, start, end) {
 
 function describe(course, state, certificateId, detail = false) {
   const { lectures, syllabus, ...info } = course;
-  let watched = 0, total = 0, correct = 0, questions = 0, submitted = 0, ended = 0;
+  let watched = 0, credited = 0, total = 0, correct = 0, questions = 0, submitted = 0, ended = 0;
   const lessons = lectures.map(lecture => {
     const progress = state?.[lecture.id] || {};
     const seconds = (progress.ranges || []).reduce((sum, [a, b]) => sum + Math.max(0, Math.min(b, lecture.duration) - a), 0);
     watched += seconds;
+    // Completion credit is the full runtime of each finished lecture, once.
+    if (progress.ended) credited += lecture.duration;
     total += lecture.duration;
     questions += lecture.questions.length;
     correct += progress.best || 0;
@@ -45,7 +48,7 @@ function describe(course, state, certificateId, detail = false) {
   });
   return {
     ...info, id: publicId(course.id), count: lectures.length, enrolled: state != null, certificateId: certificateId || null,
-    watched: Math.round(watched * 1000) / 1000, total, correct, questions, submitted, ended,
+    watched: Math.round(watched * 1000) / 1000, credited, total, correct, questions, submitted, ended,
     ...(detail && { lectures: lessons, syllabus: syllabus || [{ name: course.unit, topic: course.description }] }),
   };
 }
@@ -94,7 +97,7 @@ function courseRoutes(db, auth, now = Date.now, published = catalog, billing = r
   const insertCertificate = db.prepare(`INSERT OR IGNORE INTO course_certificates
     (id, learner, course, recipient, title, issued_at, watched, total, correct, questions, started_at, institute, topics)
     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`);
-  const publicRecord = db.prepare('SELECT id, course, recipient, title, issued_at, watched, total, correct, questions, started_at, institute, topics FROM course_certificates WHERE id = ?');
+  const publicRecord = db.prepare('SELECT id, learner, course, recipient, title, issued_at, watched, total, correct, questions, started_at, institute, topics FROM course_certificates WHERE id = ?');
   const lease = db.prepare('SELECT * FROM course_playback WHERE learner = ?');
   const startLease = db.prepare('INSERT OR REPLACE INTO course_playback (learner, token, course, lecture, position, sampled_at) VALUES (?, ?, ?, ?, ?, ?)');
   const advance = db.prepare('UPDATE course_playback SET position = ?, sampled_at = ? WHERE learner = ?');
@@ -114,7 +117,7 @@ function courseRoutes(db, auth, now = Date.now, published = catalog, billing = r
     await persist.run(JSON.stringify(state),user.id,course.id);
     const result=describe(course,state,(await issued.get(user.id,course.id))?.id,true);
     if(!result.certificateId && result.ended===result.count && result.submitted===result.count &&
-       result.watched*100>=result.total*80 && result.correct*100>=result.questions*80) {
+       result.correct*100>=result.questions*80) {
       const started=(await enrollment.get(user.id,course.id)).started_at;
       await insertCertificate.run(randomUUID(),user.id,course.id,user.name,course.title,
         new Date(now()).toISOString(),result.watched,result.total,result.correct,result.questions,
@@ -182,6 +185,7 @@ function courseRoutes(db, auth, now = Date.now, published = catalog, billing = r
     const elapsed = Math.max(0, (time - session.sampled_at) / 1000);
     const delta = position - session.position;
     const state = await stateFor(user, course);
+    if(!state)return {status:403,error:'Course access required.'};
     const lesson = state[lecture.id] ||= { ranges: [], resume: 0 };
     // One active player per learner. Bound credit to elapsed server time at up
     // to 2x speed. A seek or a stale heartbeat establishes a fresh anchor.
@@ -190,9 +194,7 @@ function courseRoutes(db, auth, now = Date.now, published = catalog, billing = r
       if (position > start) lesson.ranges = mergeRange(lesson.ranges, start, position);
     }
     lesson.resume = Math.floor(position);
-    const last = lesson.ranges[lesson.ranges.length - 1];
-    if (req.body.event === 'ended' && position >= lecture.duration - 2 && last &&
-        last[1] >= lecture.duration - 2 && last[1] - last[0] >= 0.5) {
+    if (req.body.event === 'ended' && position >= lecture.duration - 0.05) {
       if(!lesson.ended)await req.activity?.(user.id,'Finished lecture',course.title+' · '+lecture.title);
       lesson.ended = true;
       lesson.resume = 0;
@@ -212,7 +214,7 @@ function courseRoutes(db, auth, now = Date.now, published = catalog, billing = r
   const grade = db.transaction(async req => {
     const { user, course, lecture } = req;
     const state = await stateFor(user, course);
-    const lesson = state[lecture.id];
+    const lesson = state?.[lecture.id];
     if (!lesson?.ended) return null;
     const score = lecture.questions.filter((q, i) => q.answer === req.body.answers[i]).length;
     await req.activity?.(user.id,'Submitted checkpoint',course.title+' · '+lecture.title+' · '+score+'/'+lecture.questions.length);
@@ -232,9 +234,9 @@ function courseRoutes(db, auth, now = Date.now, published = catalog, billing = r
   router.get('/certificates/:id', async (req, res) => {
     const record = await publicRecord.get(req.params.id);
     if (!record) return res.status(404).json({ error: 'No Margdarshak certificate matches this ID.' });
-    const {course:id,...result}=record;
+    const {course:id,learner,watched,...result}=record;
     const course=[...published,...legacy].find(c=>c.id===id);
-    res.json({...result,institute:result.institute||course?.institute||null,
+    res.json({...result,learnerId:learnerId(learner),courseId:publicId(id),institute:result.institute||course?.institute||null,
       topics:result.topics||(course?topicsFor(course):'')});
   });
   router.get('/certificates/:id/qr', async (req, res, next) => {

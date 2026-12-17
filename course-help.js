@@ -67,24 +67,31 @@ async function answer({message,user,courses,pass,pick,explain,here}) {
     return say('You can explore nine courses, track lectures and quizzes, earn verified certificates and build a learning plan. What would you like to do?',[explore],[recommend,'My progress','Course fees','Skill scan']);
   if (/\b(coupon|promo|discount|code lag|voucher|coupons)\b/.test(q))
     return say(pass.hasAccess || pass.hasPass ? 'Your access is already active.' : pass.pendingQuote ? 'An order is already open. Its price and coupon are fixed. Check payment status before continuing.' :
-      'Select a course or the all-course pass. Enter your code and choose Apply before paying. Check the reduced total in checkout.',[explore],['Payment status','Course fees']);
+      'Select a course or the all-course pass. Enter your code and choose Apply before paying. Check the reduced total. If it is ₹0, select Unlock for free.',[explore],['Payment status','Course fees']);
+  if (/coordinator|awaiting approval|payment approval/.test(q))
+    return say(pass.review?.status==='review'?'Your payment is awaiting verification. Check your course for updates. You can enroll once an admin approves it.':
+      'After you pay your class coordinator, choose Paid to class coordinator on the course page. Enter their name, confirm the amount and request approval. An admin will check the payment.',[explore],['Payment status','How do I enroll?']);
+  if (/qr/.test(q)&&/upi|pay|razorpay/.test(q))
+    return say(pass.methods?.gatewayQr?'Select Pay by UPI QR, scan with a UPI app and check the amount. Access updates automatically when Razorpay confirms payment.':'UPI QR payments are currently unavailable. Open the course to see available options.',[explore],['Payment status']);
   if (/certific|qr code|verify|प्रमाण/.test(q)) {
     const issued=active.filter(c=>c.certificateId);
-    return say('Finish every lecture and submit every checkpoint. Watch at least 80% of the total runtime and score at least 80% overall. Your certificate appears in the course automatically. Scan its QR code to verify it.'+
+    return say('Reach the end of every lecture, submit every checkpoint and score at least 80% overall. Each lecture counts once for its full duration. Your certificate appears in the course automatically. Scan its QR to confirm your name, learner ID, course and completion date.'+
       (issued.length ? '\nYou have '+issued.length+' verified certificate'+(issued.length===1?'':'s')+' here.' : ''),
       issued.length ? issued.map(c=>link('Verify '+c.title,'/verify/'+c.certificateId)) : active.length ? active.slice(0,3).map(courseLink) : [explore],['My progress','How do quizzes work?']);
   }
   if (/payment|paid|deduct|debit|checkout|refund|razorpay|upi|charged|kat gay|pay kar/.test(q)) {
     const state = pass.hasAccess && !pass.hasPass ? 'Your payment for this course is confirmed. Open it to enroll.' : pass.hasPass ? 'Your all-course pass is active. You can enroll in any course.' :
+      pass.review?.status==='review'?'Your coordinator payment is awaiting admin approval. Check payment status on your course page.':
+      pass.review?.status==='rejected'?'Your request was declined. Open your course for the reason and check with your coordinator.':
       pass.pendingQuote ? 'Your order is awaiting confirmation. Select Check payment status before trying to pay again.' :
-      'There is no confirmed pass for this account. '+(pass.ready ? 'Open Explore Courses and select Pay '+price+' to start checkout.' : 'Checkout is currently unavailable.');
+      'There is no confirmed pass for this account. '+(pass.ready ? 'Open Explore Courses and select Pay '+price+' to start checkout.' : pass.methods?.coordinator?'Choose Paid to class coordinator after paying your coordinator.':'Online checkout is currently unavailable.');
     return say(state+(/refund|deduct|debit|charged|kat gay/.test(q)?' If you were charged, keep your payment reference for support. Never share your PIN or OTP.':''),[explore],['How do I enroll?','Apply a coupon']);
   }
   if (/price|\bpass\b|cost|\bfees?\b|kitn[ae] (paise|rup|fees)|paisa|pese|599|free|buy|purchase|pay\b|charges|कीमत|फीस/.test(q))
-    return say('A single course costs ₹99. The one-time '+price+' pass covers all nine courses. Both include quizzes and a certificate for each course you complete. '+(pass.hasPass?'Your pass is active.':pass.ready?'Choose Pay in Explore Courses.':'Checkout is currently unavailable. You can browse the syllabi for free.'),[explore],['Apply a coupon','Payment status','Certificates']);
+    return say('A single course costs ₹99. The one-time '+price+' pass covers all nine courses. Both include quizzes and a certificate for each course you complete. '+(pass.hasPass?'Your pass is active.':pass.ready?'Choose Pay in Explore Courses.':pass.methods?.coordinator?'Choose Paid to class coordinator if you paid your coordinator.':'You can browse the syllabi for free.'),[explore],['Apply a coupon','Payment status','Certificates']);
   if (/progress|my courses|complete[d]? so far|resume|continue|next (step|lesson)|my score|watched/.test(q)) {
     if (!active.length) return say('You haven’t enrolled yet. Choose a course to start tracking your lectures, watch time and scores.',[explore],[recommend,'How do I enroll?']);
-    return say(active.map(c=>c.title+'\n'+c.ended+'/'+c.count+' lectures · '+hours(c.watched)+' of '+hours(c.total)+' watched · '+c.submitted+'/'+c.count+' checkpoints · '+c.correct+'/'+c.questions+' correct').join('\n\n'),active.map(courseLink),['Certificates','How do quizzes work?']);
+    return say(active.map(c=>c.title+'\n'+c.ended+'/'+c.count+' lectures · '+hours(c.credited??c.watched)+' of '+hours(c.total)+' completed · '+c.submitted+'/'+c.count+' checkpoints · '+c.correct+'/'+c.questions+' correct').join('\n\n'),active.map(courseLink),['Certificates','How do quizzes work?']);
   }
   if (/quiz|checkpoint questions?|lecture questions?|assignment|checkpoint|retake|\btest\b|marks|attempt/.test(q))
     return say('Watch each lecture to the end. A checkpoint opens with two questions. Select an answer for each and submit. You can try again to improve your score. Your best score counts.',focus?[courseLink(focus)]:[explore],['My progress','Certificates']);
