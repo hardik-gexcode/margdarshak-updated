@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script>if(localStorage.getItem('mg_theme')==='dark')document.documentElement.dataset.theme='dark';</script>
+<script>try{if(localStorage.getItem('mg_theme')==='dark')document.documentElement.dataset.theme='dark';}catch{}</script>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>MARGDARSHAK — India's AI Career Navigator</title>
@@ -846,8 +846,14 @@ new IntersectionObserver(es=>{
       const data=await res.json();
       if(!res.ok) throw new Error(data.error||'Something went wrong. Please try again.');
       if(staff){window.location.assign('/admin');return;}
-      localStorage.setItem('mg_tok',data.token);
-      localStorage.setItem('mg_usr',JSON.stringify(data.user));
+      try{
+        localStorage.removeItem('mg_usr');
+        localStorage.setItem('mg_tok',data.token);
+      }catch{
+        throw new Error('Allow site storage for Margdarshak in this browser, then sign in again.');
+      }
+      // If the profile is too large to cache, the app restores it from /api/me.
+      try{localStorage.setItem('mg_usr',JSON.stringify(data.user));}catch{}
       const next=qp.get('next') || '';
       window.location.href=/^\/courses(?:\/[a-z0-9-]+)?(?:\?pace=6)?$/.test(next)||['/chat','/analyze','/roadmap','/market'].includes(next)?next:'/dashboard';
     }catch(err){

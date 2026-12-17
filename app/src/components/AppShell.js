@@ -5,8 +5,8 @@ import{LayoutDashboard,Zap,Map,TrendingUp,MessageSquare,Award,LogOut,User,Sun,Mo
 const NAV=[{path:'/dashboard',icon:LayoutDashboard,label:'Overview',color:'#111111'},{path:'/courses',icon:BookOpen,label:'Explore Courses',color:'#268271'},{path:'/analyze',icon:Zap,label:'AI Skill Scan',color:'#111111'},{path:'/roadmap',icon:Map,label:'Roadmap Generator',color:'#111111'},{path:'/market',icon:TrendingUp,label:'Market Intel',color:'#111111'},{path:'/chat',icon:MessageSquare,label:'Margdarshak AI',color:'#111111'},{path:'/badges',icon:Award,label:'Achievements',color:'#111111'}];
 
 export default function AppShell({children}){
-  const{user,logout}=useAuth();const navigate=useNavigate();const{pathname}=useLocation();const[dark,setDark]=useState(()=>localStorage.getItem('mg_theme')==='dark');
-  useEffect(()=>{document.documentElement.dataset.theme=dark?'dark':'light';localStorage.setItem('mg_theme',dark?'dark':'light');},[dark]);
+  const{user,logout}=useAuth();const navigate=useNavigate();const{pathname}=useLocation();const[dark,setDark]=useState(()=>document.documentElement.dataset.theme==='dark');
+  useEffect(()=>{document.documentElement.dataset.theme=dark?'dark':'light';try{localStorage.setItem('mg_theme',dark?'dark':'light');}catch{/* Theme changes still apply to this tab. */}},[dark]);
   const xp=user?.xp||0;const level=Math.floor(xp/100)+1;const pct=xp%100;const init=(user?.name||'U')[0].toUpperCase();
   return<div style={{minHeight:'100vh',background:'var(--cream)'}}>
     <nav className="nav">

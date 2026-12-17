@@ -4,11 +4,18 @@ import './index.css';
 import App from './App';
 import District from './pages/District';
 
-class StaffBoundary extends React.Component {
+class AppBoundary extends React.Component {
   state={failed:false};
   static getDerivedStateFromError(){return {failed:true};}
   render(){
     if(!this.state.failed)return this.props.children;
+    if(!this.props.staff)return <main className="adm adm-access"><div>
+      <h1>Margdarshak</h1>
+      <p role="alert">We couldn’t display this page. Reload your dashboard or sign in again to refresh your profile.</p>
+      <a href="/dashboard?refresh=1">Reload dashboard</a>
+      <a href="/?auth=login">Sign in again</a>
+      <a href="/contact">Contact support</a>
+    </div></main>;
     return <main className="adm adm-access"><div>
       <h1>Staff access</h1>
       <p role="alert">The dashboard could not display this page.</p>
@@ -20,7 +27,10 @@ class StaffBoundary extends React.Component {
 // Staff sessions use an HttpOnly cookie. Never load learner data, themes
 // or the chat provider to display the staff sign-in form.
 const staff=/^\/admin(?:\.html)?\/?$/i.test(window.location.pathname);
-if(!staff)document.documentElement.dataset.theme = localStorage.getItem('mg_theme')==='dark' ? 'dark' : 'light';
+if(!staff){
+  try{document.documentElement.dataset.theme=localStorage.getItem('mg_theme')==='dark'?'dark':'light';}
+  catch{document.documentElement.dataset.theme='light';}
+}
 ReactDOM.createRoot(document.getElementById('root')).render(
-  <React.StrictMode>{staff?<StaffBoundary><District/></StaffBoundary>:<App/>}</React.StrictMode>
+  <React.StrictMode><AppBoundary staff={staff}>{staff?<District/>:<App/>}</AppBoundary></React.StrictMode>
 );
