@@ -1,18 +1,34 @@
 import {useCallback,useEffect,useRef,useState} from 'react';
-import {ArrowLeft,ArrowRight,ArrowUpRight,Award,Bell,Check,Clipboard,Compass,KeyRound,LogOut,MapPin,RefreshCw,Search,ShieldCheck,UsersRound} from 'lucide-react';
+import {ArrowLeft,ArrowRight,ArrowUpRight,Award,Bell,Check,Clipboard,Compass,Eye,EyeOff,KeyRound,LogOut,MapPin,RefreshCw,Search,ShieldCheck,UsersRound} from 'lucide-react';
 import {timeLabel} from '../components/CourseSyllabus';
 import './admin.css';
 
-async function request(path,body) {
-  const r=await fetch('/api/'+path,{
-    method:body?'POST':'GET',credentials:'same-origin',cache:'no-store',
-    ...(body && {headers:{'Content-Type':'application/json',...(path.startsWith('admin/payments/')&&{'X-Admin-Action':'review'}),...(path.endsWith('/reset')&&{'X-Admin-Action':'reset'})},body:JSON.stringify(body)})
-  });
-  const data=await r.json();
-  if(!r.ok)throw Object.assign(new Error(data.error||'Request failed.'),{status:r.status});
-  return data;
+async function request(path,body,signal) {
+  const controller=new AbortController();
+  const cancel=()=>controller.abort();
+  const timer=setTimeout(cancel,20000);
+  signal?.addEventListener('abort',cancel);
+  try {
+    const headers={'Content-Type':'application/json'};
+    if(path.endsWith('/reset'))headers['X-Admin-Action']='reset';
+    if(path.startsWith('admin/payments/'))headers['X-Admin-Action']='review';
+    const r=await fetch('/api/'+path,{
+      method:body?'POST':'GET',credentials:'same-origin',cache:'no-store',signal:controller.signal,
+      ...(body && {headers,body:JSON.stringify(body)})
+    });
+    const data=await r.json();
+    if(!r.ok)throw Object.assign(new Error(data.error||'Request failed.'),{status:r.status});
+    return data;
+  }catch(err){
+    if(err.status)throw err;
+    if(controller.signal.aborted)throw new Error('The server took too long. Check your connection and retry.');
+    throw new Error('Could not reach Margdarshak. Check your connection and try again.');
+  }finally{
+    clearTimeout(timer);
+    signal?.removeEventListener('abort',cancel);
+  }
 }
-const admin=(path,body)=>request('admin/'+path,body);
+const admin=(path,body,signal)=>request('admin/'+path,body,signal);
 function date(value){
   if(!value)return '—';
   const d=new Date(typeof value==='string'&&/^\d{4}-\d\d-\d\d /.test(value)?value.replace(' ','T')+'Z':value);
@@ -22,7 +38,7 @@ const money=new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR'});
 const Brand=()=> <a href="/" className="mg-brand"><img src="/assets/margdarshak-brand.png" alt="Margdarshak"/></a>;
 const Warning=({error})=>error?<p className="adm-error" role="alert">{error}</p>:null;
 function Identity({user}){
-  return <span className="adm-person"><span className="adm-avatar">{user.name.trim().slice(0,1).toUpperCase()}</span>
+  return <span className="adm-person"><span className="adm-avatar">{(user.name||'').trim().slice(0,1).toUpperCase()}</span>
     <span><strong>{user.name}</strong><small>{user.email}</small></span></span>;
 }
 
@@ -119,8 +135,11 @@ function PaymentInbox({login,refresh,onError,onDecided,open}){
         if(offset&&data.rows?.length===0){setOffset(Math.max(offset-20,0));return;}
         setPage(data);
         const key='mg_payments_'+data.mode+'_'+login;
-        const seen=Number(localStorage.getItem(key)||0);
-        if(tab&&data.newest)localStorage.setItem(key,String(data.newest));
+        let seen=0;
+        try {
+          seen=Number(localStorage.getItem(key)||0);
+          if(tab&&data.newest)localStorage.setItem(key,String(data.newest));
+        }catch{ /* Keep the queue usable when the browser disables site storage. */ }
         setUnread(!tab&&data.newest>seen);
       }catch(e){
         if(active){if(e.status===401)onError(e);else setError('Unable to refresh payment requests. Try Refresh.');}
@@ -251,29 +270,41 @@ function Learner({id,onError}){
 }
 
 export default function District(){
-  const [data,setData]=useState(null),[busy,setBusy]=useState(true),[error,setError]=useState('');
+  const [data,setData]=useState(null),[busy,setBusy]=useState(false),[error,setError]=useState('');
   const [learner,setLearner]=useState(''),[refresh,setRefresh]=useState(0);
   const handleError=useCallback(err=>{
     if(err.status===401){setData(null);setLearner('');}
     setError(err.message);
   },[]);
+  const pendingCheck=useRef(null);
+  const [showPassword,setShowPassword]=useState(false);
   useEffect(()=>{
-    let active=true;
-    admin('overview').then(d=>{if(active)setData(d);})
-      .catch(e=>{if(active && e.status!==401)handleError(e);})
-      .finally(()=>{if(active)setBusy(false);});
-    return ()=>{active=false;};
+    // A slow session lookup must never block sign-in or overwrite a newer session.
+    const check=new AbortController();
+    pendingCheck.current=check;
+    admin('overview',undefined,check.signal)
+      .then(d=>{if(!check.signal.aborted)setData(d);})
+      .catch(e=>{if(!check.signal.aborted&&(e.status!==401||refresh>0))handleError(e);});
+    return ()=>check.abort();
   },[handleError,refresh]);
   async function submit(e){
     e.preventDefault();
+    if(busy)return;
+    pendingCheck.current?.abort();
     const form=new FormData(e.currentTarget);
-    setBusy(true);setError('');
+    setBusy(true);setShowPassword(false);setError('');
+    let signedIn=false;
     try{
       await admin('login',{login:form.get('login'),password:form.get('password')});
+      signedIn=true;
       setData(await admin('overview'));
-    }catch(err){handleError(err);}finally{setBusy(false);}
+    }catch(err){
+      if(signedIn&&err.status===401)setError('Your browser did not keep the admin session. Allow cookies for this site and sign in again.');
+      else handleError(err);
+    }finally{setBusy(false);}
   }
   async function logout(){
+    pendingCheck.current?.abort();
     try{await admin('logout',{});setData(null);setLearner('');setError('');}
     catch(err){handleError(err);}
   }
@@ -283,9 +314,15 @@ export default function District(){
   if(!data)return <Access><div className="adm-kicker"><ShieldCheck size={17}/> Staff access</div>
     <h1>Admin sign-in</h1>
     <form onSubmit={submit}>
-      <label>Admin login ID<input name="login" required autoComplete="username" spellCheck={false}/></label>
-      <label>Password<input name="password" required type="password" autoComplete="current-password"/></label>
-      <Warning error={error}/><button disabled={busy} className="primary">Sign in <ArrowRight size={17}/></button>
+      <label>Admin login ID<input name="login" required autoComplete="username" autoCapitalize="none" autoCorrect="off" spellCheck={false} placeholder="Your staff ID"/></label>
+      <div className="adm-secret">
+        <label htmlFor="staff-password">Password</label>
+        <input id="staff-password" name="password" required type={showPassword?'text':'password'} autoComplete="current-password" spellCheck={false} autoCapitalize="none" autoCorrect="off"/>
+        <button type="button" aria-label={showPassword?'Hide password':'Show password'} onClick={()=>setShowPassword(v=>!v)}>
+          {showPassword?<EyeOff size={18}/>:<Eye size={18}/>}
+        </button>
+      </div>
+      <Warning error={error}/><button disabled={busy} className="primary">{busy?'Signing in…':'Sign in'} <ArrowRight size={17}/></button>
     </form><a href="/auth">Learner sign-in</a></Access>;
   const totals=[['Learners',data.totalLearners,UsersRound],['Skill scans',data.scansCompleted,Search],['Roadmaps',data.roadmapsCreated,Compass],
     ['Certificates',data.certificates,Award],['Cities',data.activeCities,MapPin]];

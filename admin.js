@@ -53,7 +53,9 @@ function adminRoutes(db, env = process.env) {
     res.clearCookie(cookie,options).json({ok:true});
   });
   router.use(async (req,res,next)=>{
-    const s=await db.prepare('SELECT * FROM admin_sessions WHERE token=? AND expires>?').get(digest(tokenOf(req)),Date.now());
+    const token=tokenOf(req);
+    if(!token)return res.status(401).json({error:'Admin sign-in required.'});
+    const s=await db.prepare('SELECT * FROM admin_sessions WHERE token=? AND expires>?').get(digest(token),Date.now());
     if(!s || typeof accounts[s.login]!=='string' || !Object.hasOwn(accounts,s.login) || s.credential!==digest(accounts[s.login]))
       return res.status(401).json({error:'Admin sign-in required.'});
     req.admin=s.login;

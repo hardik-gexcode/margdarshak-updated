@@ -13,7 +13,8 @@
   },
   "scripts": {
     "start": "react-scripts start",
-    "build": "react-scripts build"
+    "build": "react-scripts build",
+    "postbuild": "node scripts/admin-page.js"
   },
   "browserslist": {
     "production": [">0.2%", "not dead"],

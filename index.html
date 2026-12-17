@@ -788,24 +788,29 @@ new IntersectionObserver(es=>{
     submitBtn.disabled=true;
     const prevLabel=submitBtn.textContent;
     submitBtn.textContent='Please wait…';
+    const controller=new AbortController();
+    const timer=setTimeout(()=>controller.abort(),20000);
     try{
-      const endpoint=mode==='signup'?'/api/auth/register':'/api/auth/login';
-      const body=mode==='signup'
+      const login=emailEl.value.trim();
+      const staff=mode==='login'&&/^[^@\s]+\.admin$/i.test(login);
+      const endpoint=staff?'/api/admin/login':mode==='signup'?'/api/auth/register':'/api/auth/login';
+      const body=staff?{login,password:passEl.value}:mode==='signup'
         ?{name:nameEl.value,email:emailEl.value,password:passEl.value}
         :{email:emailEl.value,password:passEl.value};
-      const res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+      const res=await fetch(endpoint,{method:'POST',signal:controller.signal,credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
       const data=await res.json();
       if(!res.ok) throw new Error(data.error||'Something went wrong. Please try again.');
+      if(staff){window.location.assign('/admin');return;}
       localStorage.setItem('mg_tok',data.token);
       localStorage.setItem('mg_usr',JSON.stringify(data.user));
       const next=qp.get('next') || '';
       window.location.href=/^\/courses(?:\/[a-z0-9-]+)?(?:\?pace=6)?$/.test(next)||['/chat','/analyze','/roadmap','/market'].includes(next)?next:'/dashboard';
     }catch(err){
-      errorEl.textContent=err.message;
+      errorEl.textContent=controller.signal.aborted?'Sign-in timed out. Please try again.':err.message;
       errorEl.hidden=false;
       submitBtn.disabled=false;
       submitBtn.textContent=prevLabel;
-    }
+    }finally{clearTimeout(timer);}
   });
 
   // deep-link support: /?auth=login or /?auth=signup opens the modal automatically

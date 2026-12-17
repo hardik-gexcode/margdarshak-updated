@@ -1,0 +1,38 @@
+// Ship the staff entry as one response. A cached HTML page must never depend
+// on a previous deployment's hashed JS or CSS still being available.
+const fs=require('node:fs');
+const path=require('node:path');
+const build=path.join(__dirname,'..','build');
+const read=file=>fs.readFileSync(path.join(build,file),'utf8');
+const {entrypoints}=JSON.parse(read('asset-manifest.json'));
+// The staff UI uses system fonts. An external @import can block the first paint.
+const css=entrypoints.filter(name=>name.endsWith('.css')).map(read).join('\n')
+  .replace(/@import\s+url\([^)]*fonts\.googleapis\.com[^)]*\)\s*;/gi,'');
+const js=entrypoints.filter(name=>name.endsWith('.js')).map(read).join('\n;\n');
+if(!js||!css)throw Error('Admin entry assets are missing');
+const page=`<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Staff access · Margdarshak</title>
+<style>${css.replace(/<\/style/gi,'<\\/style')}</style>
+</head><body>
+<div id="root">
+  <main class="adm adm-access"><div>
+    <a href="/" class="mg-brand"><img src="/assets/margdarshak-brand.png" alt="Margdarshak"></a>
+    <h1>Admin sign-in</h1>
+    <p role="status" id="staff-status">Opening staff access…</p>
+    <noscript>Enable JavaScript to sign in and use the dashboard.</noscript>
+    <a href="/admin?refresh=1">Reload admin page</a>
+  </div></main>
+</div>
+<script>
+setTimeout(function(){
+  var message=document.getElementById('staff-status');
+  if(message)message.textContent='The admin page could not start. Reload or open this page in an updated browser.';
+},10000);
+</script>
+<script>
+${js.replace(/<\/script/gi,'<\\/script')}
+</script></body></html>`;
+fs.writeFileSync(path.join(build,'admin.html'),page);

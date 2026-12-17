@@ -357,11 +357,20 @@ app.get('/', (req, res) => {
   res.sendFile(path.join(BUILD, 'index.html'));
 });
 
+// Keep the admin shell and its code together across deployments.
+app.get(['/admin','/admin.html'],(req,res)=>{
+  res.set('Cache-Control','private, no-store');
+  res.set('X-Frame-Options','DENY');
+  const page=path.join(BUILD,'admin.html');
+  res.sendFile(fs.existsSync(page)?page:path.join(BUILD,'index.html'));
+});
+app.get('/district',(req,res)=>res.redirect('/admin'));
+
 // React static files (js/css/media) — only after landing route is registered
 app.use(express.static(BUILD));
 
 // React app routes — these serve React's index.html (NOT the landing page)
-['/learner.html', '/reset-password', '/admin', '/district', '/auth', '/dashboard', '/analyze', '/roadmap', '/market', '/chat', '/badges', '/profile', '/courses', '/courses/:course', '/verify/:id'].forEach(r =>
+['/learner.html', '/reset-password', '/auth', '/dashboard', '/analyze', '/roadmap', '/market', '/chat', '/badges', '/profile', '/courses', '/courses/:course', '/verify/:id'].forEach(r =>
   app.get(r, (req, res) => res.sendFile(path.join(BUILD, 'index.html')))
 );
 
