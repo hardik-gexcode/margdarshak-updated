@@ -1,3 +1,4 @@
+import SiteFooter from '../components/SiteFooter';
 import { useEffect, useState } from 'react';
 import { Link, Navigate, useLocation, useParams, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Award, BookOpen, Clock3, Code2, Database, TrendingUp, Braces, ExternalLink, ListVideo } from 'lucide-react';
@@ -156,6 +157,6 @@ export default function Courses() {
   if (!ready) return <p role="status">Loading courses…</p>;
   const content = <div className="cp"><CourseContent key={(user?.id || 'guest') + (courseId || 'library')} courseId={courseId}/></div>;
   if (user) return <AppShell>{content}</AppShell>;
-  return <main className="cp-public"><nav className="cp-public-nav"><a className="mg-brand" href="/"><img src="/assets/margdarshak-brand.png" alt="Margdarshak"/></a>
-    <a href={'/?auth=login&next=' + encodeURIComponent('/courses' + (courseId ? '/' + courseId : ''))}>Sign in</a></nav>{content}</main>;
+  return <><main className="cp-public"><nav className="cp-public-nav"><a className="mg-brand" href="/"><img src="/assets/margdarshak-brand.png" alt="Margdarshak"/></a>
+    <a href={'/?auth=login&next=' + encodeURIComponent('/courses' + (courseId ? '/' + courseId : ''))}>Sign in</a></nav>{content}</main><SiteFooter/></>;
 }

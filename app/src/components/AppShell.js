@@ -1,3 +1,4 @@
+import SiteFooter from './SiteFooter';
 import{useEffect,useState}from'react';import{useNavigate,useLocation}from'react-router-dom';
 import{useAuth}from'../context/AuthContext';
 import{LayoutDashboard,Zap,Map,TrendingUp,MessageSquare,Award,LogOut,User,Sun,Moon,BookOpen}from'lucide-react';
@@ -31,5 +32,6 @@ export default function AppShell({children}){
       </aside>
       <main className="main">{children}</main>
     </div>
+    <SiteFooter/>
   </div>;
 }

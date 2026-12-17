@@ -229,13 +229,26 @@ h1 .wa{color:#FFB37A}
 .cb{display:flex;gap:11px;justify-content:center;flex-wrap:wrap;position:relative}
 
 /* FOOTER */
-footer{padding:34px 5vw;border-top:1px solid var(--bdr);background:var(--w);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
-.fl{font-size:14px;font-weight:700;letter-spacing:-.02em;color:var(--mid)}
-.fl b{color:var(--org)}
-.fn{font-family:'DM Mono',monospace;font-size:9.5px;color:var(--light);letter-spacing:.07em}
-.fls{display:flex;gap:18px}
-.fls a{font-size:13px;color:var(--mid);text-decoration:none;font-weight:500;transition:color .2s}
-.fls a:hover{color:var(--ink)}
+.home-foot{padding:52px 5vw 26px;border-top:1px solid var(--bdr);background:#fff;color:#535858;font-size:14px;line-height:1.55}
+.hf-columns,.hf-base{max-width:1240px;margin:0 auto}
+.hf-columns{display:grid;grid-template-columns:1.65fr .85fr 1fr 1.2fr;gap:32px 28px}
+.hf-group,.hf-brand{display:flex;flex-direction:column;align-items:flex-start;gap:9px}
+.hf-group h2{font-size:15px;font-weight:740;letter-spacing:-.02em;color:#162d30;margin:0 0 6px}
+.hf-brand .mg-brand{margin:-6px 0 9px}
+.hf-brand strong{font-weight:650;color:#182f30}
+.hf-brand span{font-size:13px}
+.home-foot a{color:inherit;font-weight:500;text-decoration:none;text-underline-offset:4px}
+.home-foot .hf-mail{color:#116656;font-weight:650;display:inline-flex;gap:7px;align-items:center;overflow-wrap:anywhere}
+.hf-mail svg{flex:none}
+.home-foot a:hover,.home-foot a:focus-visible{color:#116656;text-decoration:underline}
+.hf-base{margin-top:38px;border-top:1px solid #dde4e1;padding-top:22px;display:flex;justify-content:space-between;gap:10px 30px;flex-wrap:wrap;font-size:12.5px}
+@media(max-width:980px){.hf-columns{grid-template-columns:1.25fr 1fr 1fr}.hf-support{grid-column:1/-1;display:flex;flex-direction:row;align-items:center;gap:12px 24px;flex-wrap:wrap}.hf-support h2{margin:0}}
+@media(max-width:640px){.home-foot{padding:38px 6vw 24px}.hf-columns{grid-template-columns:1fr 1.35fr;gap:26px 15px}.hf-brand{grid-column:1/-1}.hf-support{align-items:flex-start;flex-direction:column;gap:9px}.hf-base{margin-top:25px;display:grid}}
+.am-formwrap{max-height:94vh;overflow-y:auto}
+@media(min-width:861px) and (max-width:1040px){.nlinks{gap:18px}.nlinks a[href="#contact"]{display:none}}
+.am-help{font-size:.74em;line-height:1.4;text-align:center;margin-top:.8em;color:#4b6264}
+.am-help a{color:inherit;text-underline-offset:2px}
+[data-theme="dark"] .am-help{color:#c7d9eb}
 
 /* ANIMS */
 @keyframes fu{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
@@ -273,6 +286,7 @@ nav:not(.on-light) .mg-brand img {filter:url(#brand-clear) url(#brand-night) dro
     <a href="#features">Features</a>
     <a href="#how">How it works</a>
     <a href="#rec">Recognition</a>
+    <a href="#contact">Contact</a>
   </div>
   <div class="ncta">
     <a href="/courses" class="btn btn-g btn-sm explore-tab">Explore Courses</a>
@@ -462,10 +476,40 @@ nav:not(.on-light) .mg-brand img {filter:url(#brand-clear) url(#brand-night) dro
   </div>
 </section>
 
-<footer>
-  <div class="fl">MARG<b>DARSHAK</b></div>
-  <div class="fn">JECRC FOUNDATION, JAIPUR · AGNIBYTES</div>
-  <div class="fls"><a href="/auth" data-auth="signup">Sign Up</a><a href="/auth" data-auth="login">Log In</a><a href="#how">How It Works</a></div>
+<footer class="home-foot" id="contact">
+  <div class="hf-columns">
+    <div class="hf-brand">
+      <a href="/" class="mg-brand"><img src="/assets/margdarshak-brand.png" alt="Margdarshak home"></a>
+      <strong>Margdarshak Technologies Pvt Ltd</strong>
+      <span>JECRC Foundation, Jaipur · Agnibytes</span>
+    </div>
+    <div class="hf-group">
+      <h2>Explore</h2>
+      <a href="/courses">Explore courses</a>
+      <a href="#how">How it works</a>
+      <a href="/auth" data-auth="signup">Sign up</a>
+      <a href="/auth" data-auth="login">Log in</a>
+    </div>
+    <div class="hf-group">
+      <h2>Policies</h2>
+      <a href="/terms">Terms of Use</a>
+      <a href="/privacy">Privacy Policy</a>
+      <a href="/refunds">Payments &amp; refunds</a>
+    </div>
+    <div class="hf-group hf-support">
+      <h2>Contact &amp; support</h2>
+      <a class="hf-mail" href="mailto:support@marg-darshak.com">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>
+        support@marg-darshak.com
+      </a>
+      <a href="/contact">Contact us</a>
+      <a href="mailto:support@marg-darshak.com?subject=Margdarshak%20payment%20issue">Report a payment issue ↗</a>
+    </div>
+  </div>
+  <div class="hf-base">
+    <span>© 2026 Margdarshak Technologies Pvt Ltd. All rights reserved.</span>
+    <span>Margdarshak™ · <a href="/terms#jurisdiction">Rajasthan jurisdiction, subject to applicable law</a></span>
+  </div>
 </footer>
 
 <div id="authModal" class="am-overlay">
@@ -492,6 +536,7 @@ nav:not(.on-light) .mg-brand img {filter:url(#brand-clear) url(#brand-night) dro
       <button type="submit" class="am-submit" id="amSubmit">Log In</button>
     </form>
     <button type="button" class="am-toggle" id="amToggle">Create Account</button>
+    <p class="am-help"><a href="/terms" target="_blank" rel="noopener">Terms of Use</a> · <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a> · <a href="/contact" target="_blank" rel="noopener">Get help</a></p>
   </div>
 </div>
 

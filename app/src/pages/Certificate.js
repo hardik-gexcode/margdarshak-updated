@@ -1,3 +1,4 @@
+import SiteFooter from '../components/SiteFooter';
 import {useEffect,useState} from 'react';
 import {useParams} from 'react-router-dom';
 import {BadgeCheck,Printer} from 'lucide-react';
@@ -78,7 +79,7 @@ export default function Certificate(){
       }).catch(e=>{if(e.name!=='AbortError')setError(e.message);});
     return ()=>controller.abort();
   },[id]);
-  return <main className="cp-verification">
+  return <><main className="cp-verification">
     <div className="cp-verify-nav">
       <a className="mg-brand" href="/"><img src="/assets/margdarshak-brand.png" alt="Margdarshak"/></a>
       {record && <><span className="verified"><BadgeCheck size={19}/> Verified by Margdarshak</span>
@@ -94,5 +95,5 @@ export default function Certificate(){
           ['Certificate ID',record.id]].map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
         <button className="cp-btn" aria-expanded={expanded} onClick={()=>setExpanded(x=>!x)}>{expanded?'Hide full certificate':'View full certificate'}</button>
       </section><div className={expanded?'verify-full':'verify-collapsed'}><Award record={record}/></div><p className="award-caption">Margdarshak issued this certificate. The institution shown is the source of the lectures.</p></>}
-  </main>;
+  </main><SiteFooter/></>;
 }

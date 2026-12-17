@@ -43,7 +43,9 @@ function Identity({user}){
 }
 
 function Access({children}){
-  return <main className="adm adm-access"><div><Brand/>{children}</div></main>;
+  return <main className="adm adm-access"><div><Brand/>{children}
+    <small style={{textAlign:'center',marginTop:12}}>Need help? <a href="/contact" target="_blank" rel="noopener">Contact support</a></small>
+  </div></main>;
 }
 
 export function ResetPassword(){

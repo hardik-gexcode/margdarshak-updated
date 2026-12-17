@@ -1,3 +1,4 @@
+const {email:supportEmail}=require('./site-info');
 const catalog = require('./courses/catalog');
 const {topicsFor}=require('./courses/topics');
 const recommend = 'Recommend a course for me';
@@ -50,6 +51,14 @@ async function answer({message,user,courses,pass,pick,explain,here}) {
   const options = ['Course fees','How do I enroll?','Certificates'];
   const optionsFor=course=>['Explain '+topicsFor(course).split(' | ')[0], ...options.slice(0,2)];
   if (/ignore (all|previous|instructions)|system prompt|api key|reveal (your|the)|jailbreak/i.test(q)) return scope();
+  if (/refund|payment (?:failed|issue|problem)|deduct|debited|charged twice|payment complaint|double (?:payment|charge)|kat gay/.test(q))
+    return say('Check payment status before paying again. For a review, email '+supportEmail+' with the course, amount, date and transaction or coordinator reference. Never send a password, OTP, PIN or full card number.',[link('Payments and refunds','/refunds'),link('Contact support','/contact')],['Payment status','How do I enroll?']);
+  if (/pay online|online payment|online checkout|payment instructions/.test(q)&&!pass.ready)
+    return say('For online payment instructions, email '+supportEmail+' with the course or pass and the total shown at checkout. Choose Paid to class coordinator only if you already paid them.',[link('Payment help','/refunds'),explore]);
+  if (/contact (?:us|support|you|margdarshak)|customer (?:care|service)|support (?:team|email|mail|address)|(?:email|mail) (?:address|id)|grievance|complaint|^support[?.! ]*$/.test(q))
+    return say('Email '+supportEmail+' with a short description of your issue and the course name if relevant. Keep your password, OTP and PIN private.',[link('Contact support','/contact'),link('Payments and refunds','/refunds')],['Payment status','My progress']);
+  if (/privacy policy|terms of use|delete my (?:account|data)/.test(q))
+    return say('You can read our policies or email '+supportEmail+' about your data.',[link('Privacy Policy','/privacy'),link('Terms of Use','/terms')]);
   const asks=q.match(/^(?:explain|help me understand|what (?:is|are)|teach me) (?:the )?(.+?)[?.!]*$/);
   if(asks && explain){
     const phrase=asks[1].trim().replace(/^(?:an? )/,'');

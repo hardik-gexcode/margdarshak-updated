@@ -174,3 +174,10 @@
 .cp-review h3 {font-size:1.15rem}
 .cp-scan {text-align:center}
 .cp-scan img {display:block;background:white;padding:10px;margin:10px auto;max-width:100%;width:260px;border-radius:12px}
+
+.cp-pass .cp-payment-help{border-top:1px solid var(--cp-line);margin-top:16px;padding-top:9px;font-size:14px}
+.cp-pass .cp-payment-help a,.cp-pass .cp-online-help a{color:var(--cp-accent);font-weight:650;overflow-wrap:anywhere;text-underline-offset:3px;text-decoration:underline}
+
+.cp-online-help{border:1px solid var(--cp-line);background:var(--cp-paper);color:var(--cp-ink);padding:14px 16px;border-radius:12px;margin-bottom:5px;font-size:15px}
+.cp-pass .cp-online-help p{font-size:14px;line-height:1.6;margin:4px 0 0}
+.cp-pass-actions .cp-payment-hint{color:var(--cp-muted);font-size:13px}

@@ -1,8 +1,17 @@
+import {paymentEmail,supportEmail} from './SiteFooter';
 import { useEffect, useState } from 'react';
 import { Clock3, QrCode, Users } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
 const rupees = paise => new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',minimumFractionDigits:paise % 100 ? 2 : 0}).format(paise / 100);
+function OnlinePaymentHelp({plan,amount}){
+  const subject=encodeURIComponent('Online payment enquiry · '+plan);
+  const body=encodeURIComponent('Hello Margdarshak,\r\n\r\nPlease share online payment instructions for '+plan+'.\r\nTotal shown at checkout: '+rupees(amount));
+  return <div className="cp-online-help">
+    <strong>Want to pay online?</strong>
+    <p>Email <a href={'mailto:'+supportEmail+'?subject='+subject+'&body='+body}>{supportEmail}</a> for payment instructions.</p>
+  </div>;
+}
 let checkoutScript;
 function loadCheckout() {
   if (window.Razorpay) return Promise.resolve(window.Razorpay);
@@ -155,6 +164,10 @@ export default function CoursePass({course,onAccess, enrolling}) {
       </fieldset> : <><h2>₹599 <small>for all nine courses</small></h2>
         <p>Prefer a single course? Open its syllabus to buy it for ₹99.</p></>}
       <p>Includes lectures, checkpoints and a QR-verifiable certificate for each course you complete.</p>
+      <div className="cp-payment-help">
+        <p><a href="/refunds" target="_blank" rel="noopener">Payments &amp; refunds</a> · <a href="/terms" target="_blank" rel="noopener">Terms of Use</a></p>
+        <p><a href={paymentEmail}>Report a payment issue</a></p>
+      </div>
     </div>
     <div className="cp-pass-actions">
       {waiting?<div className="cp-review" role="status">
@@ -192,8 +205,9 @@ export default function CoursePass({course,onAccess, enrolling}) {
       </form>:<>
         {status.ready&&<button className="cp-btn" disabled={locked} onClick={buy}>{busy||confirming?'Please wait…':'Pay '+rupees(total)}</button>}
         {status.methods?.gatewayQr&&!status.pendingQuote&&<button className="cp-btn secondary" disabled={locked} onClick={()=>complete('gateway-qr')}><QrCode size={17}/>Pay by UPI QR</button>}
+        {!status.ready&&!status.pendingQuote&&<OnlinePaymentHelp plan={single?course.title:'All-course pass'} amount={total}/>}
         {status.methods?.coordinator&&!status.pendingQuote&&<button className={'cp-btn'+(status.ready?' secondary':'')} disabled={locked} onClick={()=>{setManual(true);setMessage('');setError('');}}><Users size={17}/>Paid to class coordinator</button>}
-        {!status.ready&&<small className="cp-payment-hint">Online payments and UPI QR are unavailable. {status.methods?.coordinator?'If you paid your coordinator, submit a request above.':'Please contact support.'}</small>}
+        {status.methods?.coordinator&&!status.pendingQuote&&<small className="cp-payment-hint">Use this option only if you’ve already paid your class coordinator.</small>}
         {unapplied&&<small>Apply or clear the coupon to continue.</small>}
       </>}
       </>}

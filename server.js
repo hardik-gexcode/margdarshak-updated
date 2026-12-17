@@ -24,6 +24,7 @@ app.use('/videos', express.static(VIDEOS, {
 
 const ASSETS = path.join(__dirname, 'assets');
 app.use('/assets', express.static(ASSETS));
+require('./site-info').registerInfoPages(app);
 
 // ─── SQLite (better-sqlite3 — synchronous, file-based, free, no cloud) ────────
 const hosted=!!process.env.VERCEL;
