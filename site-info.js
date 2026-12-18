@@ -1,12 +1,22 @@
 // Public support and policy pages remain available without a learner session or a database query.
-const operator='Margdarshak Technologies Pvt Ltd';
-const email='support@marg-darshak.com';
+const {operator,email,metadata}=require('./search');
 const paymentSubject='Margdarshak payment issue';
 const contact=(subject,label=email)=>`<a href="mailto:${email}?subject=${encodeURIComponent(subject)}">${label}</a>`;
 const safePayment='Never send your password, OTP, UPI PIN, CVV, full card number or bank login details. Hide unrelated transactions and account details in any screenshot.';
 const rights='© 2026 '+operator+'. All rights reserved.';
 const jurisdiction='Indian law governs these terms. Courts in Rajasthan, India will hear disputes where permitted by law. You retain the right to approach any consumer commission, court or other authority available to you under applicable law.';
 const pages={
+  about:{
+    label:'About Margdarshak',title:'About Margdarshak',
+    intro:'Margdarshak is a career guidance and vocational learning platform for students and job seekers in India, operated by Margdarshak Technologies Pvt Ltd.',
+    sections:[
+      ['Plan your next career step','Choose a role you want to explore and tell us about the skills you already have. The AI skill scan helps you identify gaps. The roadmap generator turns those gaps into a 90-day learning plan.'],
+      ['Learn at your own pace','Explore courses in programming, finance, databases and data science. You can read each syllabus, see the lecture list and compare study time before signing in.',
+        '<a href="/courses">Explore vocational courses</a>'],
+      ['Check a certificate','Margdarshak issues a certificate when you complete all lectures and checkpoints and score at least 80% overall. Scan its QR code to check the learner ID, course name and completion date on this website.'],
+      ['Reach our team','For questions about your account, courses or certificates, <a href="/contact">contact support</a>. For a payment issue, see <a href="/refunds">payments and refunds</a>.']
+    ]
+  },
   contact:{
     label:'Contact us',title:'How can we help?',
     intro:'Email our support team for help with your account, a payment or a certificate.',
@@ -71,17 +81,16 @@ function infoPage(slug){
   const subject=slug==='refunds'?paymentSubject:slug==='privacy'?'Margdarshak privacy request':'Margdarshak support';
   return `<!doctype html>
 <html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${page.label} · Margdarshak</title>
-<meta name="description" content="${page.intro}">
+${metadata('/'+slug,slug==='about'?page.label+' | Career Guidance in India':page.label+' | Margdarshak',page.intro)}
 <link rel="stylesheet" href="/assets/site-info.css"></head>
 <body><header><div class="info-wrap info-head">
   <a class="info-logo" href="/"><img src="/assets/margdarshak-brand.png" alt="Margdarshak home"></a>
   <a class="info-courses" href="/courses">Explore courses ${arrow}</a>
 </div></header>
 <main class="info-wrap">
-  <nav aria-label="Support and policies">${links}</nav>
+  <nav aria-label="Company, support and policies">${links}</nav>
   <div class="info-body"><article>
-    <p class="info-label">${slug==='contact'?'Learner support':'Updated 17 December 2026'}</p>
+    <p class="info-label">${slug==='about'?'Our company':slug==='contact'?'Learner support':'Updated 17 December 2026'}</p>
     <h1>${page.title}</h1><p class="info-lead">${page.intro}</p>
     ${slug==='contact'?`<a class="info-email" href="mailto:${email}">${email} ${arrow}</a>`:''}
     ${sections}
@@ -104,4 +113,4 @@ function registerInfoPages(app){
     app.get('/'+slug,(_req,res)=>res.type('html').send(html));
   }
 }
-module.exports={registerInfoPages,email};
+module.exports={registerInfoPages,email,infoSlugs:Object.keys(pages)};

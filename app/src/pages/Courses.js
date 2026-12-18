@@ -53,11 +53,11 @@ function Library({ courses, user }) {
           <CoverIcon className="cp-cover-icon" aria-hidden="true" strokeWidth={1.15}/>
           <span>{course.weeks ? (useStudyPlan ? '6-week study plan' : course.weeks + '-week course') : course.unit}</span>
         </div><div className="cp-card-body"><span className="cp-label">{course.subject}</span>
-          <h2><Link to={url}>{course.title}</Link></h2><p>{course.description}</p>
+          <h2><Link reloadDocument={!user} to={url}>{course.title}</Link></h2><p>{course.description}</p>
           <div className="cp-credit">Vocational course{useStudyPlan && course.weeks ? ' · ' + course.weeks + '-week syllabus' : ''}</div>
           <div className="cp-meta"><span><ListVideo size={15}/>{course.count} lectures</span><span><Clock3 size={15}/>{timeLabel(course.total)}</span></div>
           {course.enrolled && <div className="cp-enrolled">{course.certificateId ? 'Certificate earned' : percent(course.credited, course.total) + '% completed'}</div>}
-          <Link className="cp-card-link" to={url}>{course.enrolled ? 'Open my course' : course.unlocked ? 'Enroll in course' : 'View syllabus · ₹99'}<ArrowRight size={16}/></Link>
+          <Link reloadDocument={!user} className="cp-card-link" to={url}>{course.enrolled ? 'Open my course' : course.unlocked ? 'Enroll in course' : 'View syllabus · ₹99'}<ArrowRight size={16}/></Link>
         </div></article>;
     })}</div>
     {!visible.length && <section className="cp-empty"><h2>{mine && !enrolled.length ? 'Your courses will appear here' : 'No courses match these filters'}</h2>
@@ -101,7 +101,7 @@ function Classroom({ initial }) {
     setQuiz(l.ended && l.best === null);
   }
   return <>
-    <Link className="cp-back" to="/courses"><ArrowLeft size={15}/> Explore Courses</Link>
+    <Link reloadDocument={!user} className="cp-back" to="/courses"><ArrowLeft size={15}/> Explore Courses</Link>
     <header className="cp-heading detail"><span className="cp-label">{course.subject} · {course.weeks ? course.weeks + '-week syllabus' : course.unit}</span>
       <h1>{course.title}</h1><p>{course.description}</p>
       <div className="cp-credit">Vocational skill development course</div>

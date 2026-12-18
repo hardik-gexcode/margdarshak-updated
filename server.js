@@ -9,6 +9,10 @@ const crypto = require('crypto');
 require('express-async-errors');
 const app = express();
 app.use(cors());
+const search = require('./search');
+const catalog = require('./courses/catalog');
+const info = require('./site-info');
+search.discovery(app,catalog,info.infoSlugs);
 
 
 // ─── Upload directory ──────────────────────────────────────────────────────────
@@ -24,7 +28,7 @@ app.use('/videos', express.static(VIDEOS, {
 
 const ASSETS = path.join(__dirname, 'assets');
 app.use('/assets', express.static(ASSETS));
-require('./site-info').registerInfoPages(app);
+info.registerInfoPages(app);
 
 // ─── SQLite (better-sqlite3 — synchronous, file-based, free, no cloud) ────────
 const hosted=!!process.env.VERCEL;
@@ -353,9 +357,24 @@ const BUILD = path.join(__dirname, 'app', 'build');
 const LANDING = path.join(__dirname, 'index.html');
 
 // Landing page FIRST — before React static, so / always shows landing
-app.get('/', (req, res) => {
-  if (fs.existsSync(LANDING)) return res.sendFile(LANDING);
-  res.sendFile(path.join(BUILD, 'index.html'));
+const homepage = search.home(fs.readFileSync(LANDING, 'utf8'));
+app.get('/', (_req, res) => res.type('html').send(homepage));
+app.get('/index.html', (_req, res) => res.redirect(301, '/'));
+
+app.get(['/courses','/courses/:course'], (req,res) => {
+  const id = req.params.course;
+  const course = id && catalog.find(c => c.id === id || search.coursePath(c) === '/courses/'+id);
+  if (id && !course) {
+    // Older short courses are available to existing learners only.
+    const known = require('./courses/legacy-catalog').some(c=>c.id===id);
+    res.set('X-Robots-Tag','noindex');
+    return res.status(known ? 200 : 404).sendFile(path.join(BUILD,'index.html'));
+  }
+  if (course && course.id===id) {
+    return res.redirect(301,search.coursePath(course)+(req.query.pace==='6'?'?pace=6':''));
+  }
+  const shell = fs.readFileSync(path.join(BUILD,'index.html'),'utf8');
+  res.type('html').send(search.coursePage(shell,catalog,course));
 });
 
 // Both post-login routes carry their own styles and code across deployments.
@@ -384,7 +403,7 @@ app.get('/verify/:id', (req,res) => {
 });
 
 // React app routes — these serve React's index.html (NOT the landing page)
-['/learner.html', '/reset-password', '/auth', '/analyze', '/roadmap', '/market', '/chat', '/badges', '/profile', '/courses', '/courses/:course'].forEach(r =>
+['/learner.html', '/reset-password', '/auth', '/analyze', '/roadmap', '/market', '/chat', '/badges', '/profile'].forEach(r =>
   app.get(r, (req, res) => res.sendFile(path.join(BUILD, 'index.html')))
 );
 

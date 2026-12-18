@@ -8,6 +8,7 @@ export default function SiteFooter(){
   return <footer className="site-footer">
     <div className="site-footer-body">
       <div className="site-footer-links">
+        <a href="/about">About Margdarshak</a>
         <a href="/contact">Contact us</a>
         <a href="/refunds">Payments &amp; refunds</a>
         <a href="/privacy">Privacy Policy</a>

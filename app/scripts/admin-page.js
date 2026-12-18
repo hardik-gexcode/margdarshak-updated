@@ -15,6 +15,7 @@ const inlineJS=js.replace(/<\/script/gi,'<\\/script');
 const page=`<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" sizes="384x384" href="/assets/margdarshak-icon.png"><link rel="apple-touch-icon" href="/assets/margdarshak-icon.png">
 <meta name="robots" content="noindex,nofollow">
 <title>Staff access · Margdarshak</title>
 <style>${inlineCSS}</style>
@@ -44,6 +45,7 @@ fs.writeFileSync(path.join(build,'admin.html'),page);
 const dashboard=`<!doctype html>
 <html lang="en-IN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" sizes="384x384" href="/assets/margdarshak-icon.png"><link rel="apple-touch-icon" href="/assets/margdarshak-icon.png">
 <meta name="robots" content="noindex,nofollow">
 <title>Dashboard · Margdarshak</title>
 <style>${inlineCSS}</style>
