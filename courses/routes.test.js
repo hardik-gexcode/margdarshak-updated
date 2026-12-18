@@ -128,6 +128,7 @@ test('all endpoints and checkpoints plus 80% scores gate one immutable public ce
   assert.ok(record.started_at && record.started_at<=record.issued_at);
   assert.equal(typeof record.topics,'string');
   assert.equal(record.total, total); assert.equal(record.correct, 8);
+  assert.ok(!('institute' in record));
   assert.ok(!('learner' in record));
   assert.ok(!('watched' in record));
   assert.match(record.learnerId,/^MG-[A-F0-9]{4}-[A-F0-9]{4}-[A-F0-9]{4}$/);
@@ -138,7 +139,12 @@ test('all endpoints and checkpoints plus 80% scores gate one immutable public ce
   await api(route(final) + '/checkpoint', { answers: final.questions.map(q => q.answer) });
   assert.deepEqual((await api('/certificates/' + record.id, undefined, '')).data, record);
   const qr = await api('/certificates/' + record.id + '/qr', undefined, '');
-  assert.equal(qr.status, 200); assert.match(qr.data, /<svg/);
+  assert.equal(qr.status, 200);
+  // Even a localhost request must produce a QR that works outside this machine.
+  const expected=await require('qrcode').toString('https://marg-darshak.com/verify/'+record.id,
+    {type:'svg',margin:4,errorCorrectionLevel:'M'});
+  assert.ok(qr.data===expected, 'The QR must encode this record on the public verification domain');
+  assert.equal((await api('/certificates/missing/qr', undefined, '')).status,404);
 });
 
 test('full watch time and a passing score still require the final checkpoint', async t => {
@@ -170,6 +176,7 @@ test('the public catalog exposes every published syllabus without a learner sess
     assert.match(summary.id, /^\d{9}$/);
     const detail = await api('/catalog/' + summary.id, undefined, '');
     assert.equal(detail.status, 200);
+    assert.ok(!('institute' in detail.data) && !('institute' in summary));
     const { lectures, syllabus } = detail.data;
     assert.equal(lectures.length, summary.count);
     assert.equal(new Set(lectures.map(l => l.id)).size, lectures.length);
@@ -178,7 +185,7 @@ test('the public catalog exposes every published syllabus without a learner sess
     assert.equal(lectures.reduce((sum,l) => sum + l.duration, 0), summary.total);
     videos += summary.count; seconds += summary.total;
   }
-  assert.equal(videos, 406); assert.equal(seconds, 719459);
+  assert.equal(videos, 406); assert.equal(seconds, 711998);
   assert.ok(catalogResponse.data.some(c => c.subject === 'Finance' && c.weeks === 12));
   assert.ok(catalogResponse.data.some(c => c.subject === 'Programming'));
   assert.ok(catalogResponse.data.some(c => c.weeks === 4));
@@ -190,6 +197,7 @@ test('the public catalog exposes every published syllabus without a learner sess
   assert.equal((await api('/courses/' + enrolled.id)).data.enrolled, true);
   assert.ok(published.every(c => c.lectures.every(l => /^https:\/\/media\.dev\.nptel\.ac\.in\/content\/mp4\/.+\.mp4$/.test(l.mediaUrl))));
   assert.equal(enrolled.lectures[0].mediaUrl, published[0].lectures[0].mediaUrl);
+  assert.equal(enrolled.lectures[0].clipStart,13);
   assert.equal((await api('/catalog/' + published[0].id, undefined, '')).data.enrolled, false);
   assert.equal((await api('/catalog/unknown', undefined, '')).status, 404);
   for (const c of published) for (const l of c.lectures) for (const q of l.questions) {
@@ -211,4 +219,36 @@ test('a one-second seek to the endpoint credits the entire lecture once and open
   assert.equal(end.data.certificateId,null);
   token=await play(lecture,lecture.duration);
   assert.equal((await progress(lecture,token,lecture.duration,0,'ended')).data.credited,lecture.duration);
+});
+
+test('recording cuts keep saved progress aligned and preserve the end-of-lesson quiz',async t=>{
+  const {describe}=require('./routes');
+  const published=require('./catalog');
+  for(const course of published){
+    const source=require('./published/'+course.id.slice(6)+'.json');
+    const videos=source.units.flatMap(u=>u.lectures);
+    for(const [index,lesson] of course.lectures.entries()){
+      const media=videos[index];
+      assert.equal(lesson.duration+lesson.clipStart+(media.trimEnd||0),media.duration);
+      assert.ok(lesson.clipStart>0 || lesson.headerCrops?.[0][0]===0);
+      for(const [from,to] of lesson.headerCrops||[])assert.ok(from>=0 && to>from && to<=media.duration);
+      if(media.trimEnd||media.clipEnd)assert.ok(lesson.clipEnd);
+    }
+  }
+  const c=published.find(c=>c.id.endsWith('111104089')),l=c.lectures[0];
+  const {api,base,play,progress}=await fixture(t,c,published);
+  const saved=describe(c,{[l.id]:{resume:32,ranges:[[0,18],[l.duration+12,l.duration+100]]}},null,true).lectures[0];
+  assert.equal(saved.resume,18);
+  assert.equal(saved.watched,6);
+  assert.equal(saved.clipStart,14);
+  assert.equal(saved.clipEnd,true);
+  await api(base+'/enroll',{});
+  const token=await play(l,0);
+  await progress(l,token,5,5,'tick');
+  const resumed=(await api(base)).data.lectures[0];
+  assert.equal(resumed.resume,5);
+  assert.equal(resumed.watched,5);
+  const done=(await progress(l,token,l.duration,1,'ended')).data;
+  assert.equal(done.credited,l.duration);
+  assert.equal(done.lectures[0].questions.length,2);
 });

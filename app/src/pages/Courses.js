@@ -29,7 +29,7 @@ function Library({ courses, user }) {
   }
   const subjects = [...new Set(published.map(c => c.subject))].sort();
   return <>
-    <header className="cp-heading"><span className="cp-label"><BookOpen size={15}/> Margdarshak course library</span>
+    <header className="cp-heading"><span className="cp-label"><BookOpen size={15}/> Vocational Skill Development Courses</span>
       <h1>Explore Courses</h1><p>{user ? 'Choose a full course or resume one from My courses.' : 'Browse the full syllabus and video list. Sign in when you’re ready to enroll.'}</p>
       <div className="cp-library-stats"><strong>{published.length} full courses</strong><span>{published.reduce((s,c) => s + c.count, 0)} lectures</span>
         <span>{timeLabel(published.reduce((s,c) => s + c.total, 0))} of video</span></div>
@@ -54,7 +54,7 @@ function Library({ courses, user }) {
           <span>{course.weeks ? (useStudyPlan ? '6-week study plan' : course.weeks + '-week course') : course.unit}</span>
         </div><div className="cp-card-body"><span className="cp-label">{course.subject}</span>
           <h2><Link to={url}>{course.title}</Link></h2><p>{course.description}</p>
-          <div className="cp-credit">{course.institute}{useStudyPlan && course.weeks ? ' · ' + course.weeks + '-week syllabus' : ''}</div>
+          <div className="cp-credit">Vocational course{useStudyPlan && course.weeks ? ' · ' + course.weeks + '-week syllabus' : ''}</div>
           <div className="cp-meta"><span><ListVideo size={15}/>{course.count} lectures</span><span><Clock3 size={15}/>{timeLabel(course.total)}</span></div>
           {course.enrolled && <div className="cp-enrolled">{course.certificateId ? 'Certificate earned' : percent(course.credited, course.total) + '% completed'}</div>}
           <Link className="cp-card-link" to={url}>{course.enrolled ? 'Open my course' : course.unlocked ? 'Enroll in course' : 'View syllabus · ₹99'}<ArrowRight size={16}/></Link>
@@ -104,10 +104,10 @@ function Classroom({ initial }) {
     <Link className="cp-back" to="/courses"><ArrowLeft size={15}/> Explore Courses</Link>
     <header className="cp-heading detail"><span className="cp-label">{course.subject} · {course.weeks ? course.weeks + '-week syllabus' : course.unit}</span>
       <h1>{course.title}</h1><p>{course.description}</p>
-      <div className="cp-credit">{course.faculty} · {course.institute}</div>
+      <div className="cp-credit">Vocational skill development course</div>
       <details className="cp-credits"><summary>Recording credits</summary>
-      <a className="cp-source" href={course.source} target="_blank" rel="noreferrer">Lecture source and credits <ExternalLink size={12}/></a>
-      <small className="cp-attribution">Recordings by the National Programme on Technology Enhanced Learning · CC BY-NC-SA</small></details>
+      <a className="cp-source" href={course.source} target="_blank" rel="noreferrer">Original recording and credits <ExternalLink size={12}/></a>
+      <small className="cp-attribution">{course.faculty} · CC BY-NC-SA</small></details>
     </header>
     {!course.enrolled && (user ? <CoursePass course={course} onAccess={enroll} enrolling={busy}/> : <div className="cp-enroll">
       <div><strong>₹99 per course · ₹599 for all nine</strong><p>This course has {course.count} lectures and {timeLabel(course.total)} of video.</p></div>

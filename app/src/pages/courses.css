@@ -47,6 +47,11 @@
 .cp-lesson h2,.cp-outline h2,.cp-progress h2,.cp-empty h2 {font-size:20px; letter-spacing:-.03em}
 .cp-lesson h2 {margin-top:4px}
 .cp-player, .cp-paused {aspect-ratio:16/9; min-height:200px; width:100%; background:#102521}
+.cp-video-frame {background:#101714}
+.cp-title-crop {clip-path:inset(37% 0 0)}
+@supports (object-view-box:inset(37% 0 0)) {
+  .cp-title-crop {clip-path:none;object-view-box:inset(37% 0 0)}
+}
 .cp-native-video {display:block; object-fit:contain; background:#101714}
 .cp-attribution {display:block; margin-top:.45rem; color:#526761; font-size:.78rem}
 .cp-paused {display:grid; align-content:center; justify-items:center; gap:8px; color:#dbefe6}

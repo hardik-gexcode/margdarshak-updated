@@ -17,6 +17,8 @@
           "id": "tA42nHmmEKw",
           "title": "Introduction to Python for Data Science",
           "duration": 961,
+          "clipStart": 12,
+          "trimEnd": 22,
           "concepts": [
             "script",
             "frame"
@@ -27,6 +29,8 @@
           "id": "cj-tmt_U6j8",
           "title": "Introduction to Python",
           "duration": 778,
+          "clipStart": 12,
+          "trimEnd": 2,
           "concepts": [
             "console",
             "dtype"
@@ -37,6 +41,8 @@
           "id": "MuYlV9C1BHg",
           "title": "Introduction to Spyder - Part 1",
           "duration": 608,
+          "clipStart": 12,
+          "trimEnd": 22,
           "concepts": [
             "spyder",
             "console"
@@ -47,6 +53,8 @@
           "id": "LtvkYFRGqME",
           "title": "Introduction to Spyder - Part 2",
           "duration": 900,
+          "clipStart": 12,
+          "trimEnd": 22,
           "concepts": [
             "cwd",
             "script"
@@ -57,6 +65,8 @@
           "id": "9uh9LU5ZZbs",
           "title": "Variables and Datatypes",
           "duration": 744,
+          "clipStart": 12,
+          "trimEnd": 22,
           "concepts": [
             "name",
             "dtype"
@@ -67,6 +77,8 @@
           "id": "N8RADjBmIws",
           "title": "Operators",
           "duration": 1286,
+          "clipStart": 12,
+          "trimEnd": 22,
           "concepts": [
             "mod",
             "dtype"
@@ -83,6 +95,8 @@
           "id": "eG7T6HzL4LY",
           "title": "Jupyter setup",
           "duration": 427,
+          "clipStart": 12,
+          "trimEnd": 2,
           "concepts": [
             "notebook",
             "kernel"
@@ -93,6 +107,8 @@
           "id": "yLf-soNRNII",
           "title": "Sequence_data_part_1",
           "duration": 773,
+          "clipStart": 12,
+          "trimEnd": 2,
           "concepts": [
             "list",
             "slice"
@@ -103,6 +119,8 @@
           "id": "ApMSoHn1cM4",
           "title": "Sequence_data_part_2",
           "duration": 843,
+          "clipStart": 12,
+          "trimEnd": 2,
           "concepts": [
             "tuple",
             "list"
@@ -113,6 +131,8 @@
           "id": "eaXiOpnRYDE",
           "title": "Sequence_data_part_3",
           "duration": 1179,
+          "clipStart": 12,
+          "trimEnd": 2,
           "concepts": [
             "dict",
             "slice"
@@ -123,6 +143,8 @@
           "id": "RziNWUlBPPM",
           "title": "Sequence_data_part_4",
           "duration": 2130,
+          "clipStart": 12,
+          "trimEnd": 2,
           "concepts": [
             "list",
             "dict"
@@ -133,6 +155,8 @@
           "id": "rjY59WLMK2o",
           "title": "Numpy",
           "duration": 1203,
+          "clipStart": 12,
+          "trimEnd": 2,
           "concepts": [
             "array",
             "broadcast"
@@ -149,6 +173,8 @@
           "id": "On6rLc1l_MU",
           "title": "Reading data",
           "duration": 1227,
+          "clipStart": 12,
+          "trimEnd": 22,
           "concepts": [
             "csv",
             "cwd"
@@ -159,6 +185,8 @@
           "id": "6DTFIKF8QIg",
           "title": "Pandas Dataframes I",
           "duration": 1347,
+          "clipStart": 12,
+          "trimEnd": 22,
           "concepts": [
             "frame",
             "series"
@@ -169,6 +197,8 @@
           "id": "9RfDQgae_cs",
           "title": "Pandas Dataframes II",
           "duration": 1453,
+          "clipStart": 12,
+          "trimEnd": 22,
           "concepts": [
             "loc",
             "iloc"
@@ -179,6 +209,8 @@
           "id": "Oku_RUmWGj4",
           "title": "Pandas Dataframes III",
           "duration": 1096,
+          "clipStart": 12,
+          "trimEnd": 22,
           "concepts": [
             "group",
             "frame"
@@ -189,6 +221,8 @@
           "id": "1AErcVrLpyQ",
           "title": "Control structures & Functions",
           "duration": 1703,
+          "clipStart": 12,
+          "trimEnd": 22,
           "concepts": [
             "func",
             "if"
@@ -199,6 +233,8 @@
           "id": "q4pyaVZjqk0",
           "title": "Exploratory data analysis",
           "duration": 1775,
+          "clipStart": 12,
+          "trimEnd": 22,
           "concepts": [
             "median",
             "iqr"
@@ -209,6 +245,8 @@
           "id": "eFByJkA3ti4",
           "title": "Data Visualization-Part I",
           "duration": 1083,
+          "clipStart": 12,
+          "trimEnd": 22,
           "concepts": [
             "hist",
             "scatter"
@@ -219,6 +257,8 @@
           "id": "JhK2qVi5dC4",
           "title": "Data Visualization-Part II",
           "duration": 2090,
+          "clipStart": 12,
+          "trimEnd": 22,
           "concepts": [
             "box",
             "hist"
@@ -229,6 +269,8 @@
           "id": "wHuIuO__7wk",
           "title": "Dealing with missing data",
           "duration": 1940,
+          "clipStart": 12,
+          "trimEnd": 22,
           "concepts": [
             "impute",
             "missing"
@@ -245,6 +287,8 @@
           "id": "B2J1Gtyn02U",
           "title": "Introduction to Classification Case Study",
           "duration": 1587,
+          "clipStart": 12,
+          "trimEnd": 22,
           "concepts": [
             "class",
             "reg"
@@ -255,6 +299,8 @@
           "id": "V3iMVyNSK7c",
           "title": "Case Study on Classification Part I",
           "duration": 2088,
+          "clipStart": 12,
+          "trimEnd": 22,
           "concepts": [
             "train",
             "class"
@@ -265,6 +311,8 @@
           "id": "DoZ5OMhVVE0",
           "title": "Case Study on Classification Part II",
           "duration": 1596,
+          "clipStart": 12,
+          "trimEnd": 22,
           "concepts": [
             "conf",
             "recall"
@@ -275,6 +323,8 @@
           "id": "_S16sSmjV6w",
           "title": "Introduction to Regression Case Study",
           "duration": 1076,
+          "clipStart": 12,
+          "trimEnd": 22,
           "concepts": [
             "reg",
             "slope"
@@ -285,6 +335,8 @@
           "id": "g4NKNvUUPiE",
           "title": "Case Study on Regression Part I",
           "duration": 1369,
+          "clipStart": 12,
+          "trimEnd": 22,
           "concepts": [
             "resid",
             "reg"
@@ -295,6 +347,8 @@
           "id": "cUy_MmCcQr8",
           "title": "Case Study on Regression Part II",
           "duration": 1510,
+          "clipStart": 12,
+          "trimEnd": 22,
           "concepts": [
             "mse",
             "reg"
@@ -305,6 +359,8 @@
           "id": "Bsm2zKgAZvI",
           "title": "Case Study on Regression Part III",
           "duration": 1782,
+          "clipStart": 12,
+          "trimEnd": 22,
           "concepts": [
             "train",
             "held"
@@ -315,6 +371,8 @@
           "id": "_KNDrnLILFI",
           "title": "Module : Predictive Modelling",
           "duration": 1425,
+          "clipStart": 12,
+          "trimEnd": 31,
           "concepts": [
             "train",
             "held"
@@ -325,6 +383,8 @@
           "id": "sg_qvRl9gAI",
           "title": "Linear Regression",
           "duration": 2462,
+          "clipStart": 12,
+          "trimEnd": 31,
           "concepts": [
             "slope",
             "reg"
@@ -335,6 +395,8 @@
           "id": "KvhEifwVxrE",
           "title": "Model Assessment",
           "duration": 2142,
+          "clipStart": 12,
+          "trimEnd": 31,
           "concepts": [
             "mse",
             "resid"
@@ -345,6 +407,8 @@
           "id": "5fJjWU7ovac",
           "title": "Diagnostics to Improve Linear Model Fit",
           "duration": 1749,
+          "clipStart": 12,
+          "trimEnd": 31,
           "concepts": [
             "resid",
             "scatter"
@@ -355,6 +419,8 @@
           "id": "jtZfCpo0858",
           "title": "Cross Validation",
           "duration": 1388,
+          "clipStart": 12,
+          "trimEnd": 31,
           "concepts": [
             "cv",
             "held"
@@ -365,6 +431,8 @@
           "id": "32M5v9jJtJ0",
           "title": "Classification",
           "duration": 1159,
+          "clipStart": 12,
+          "trimEnd": 31,
           "concepts": [
             "class",
             "conf"
@@ -375,6 +443,8 @@
           "id": "H4986KDZkeI",
           "title": "Logistic Regression",
           "duration": 1762,
+          "clipStart": 12,
+          "trimEnd": 31,
           "concepts": [
             "logit",
             "class"
@@ -385,6 +455,8 @@
           "id": "2ATqoglcHus",
           "title": "K - Nearest Neighbors (kNN)",
           "duration": 1584,
+          "clipStart": 12,
+          "trimEnd": 31,
           "concepts": [
             "knn",
             "scale"
@@ -395,6 +467,8 @@
           "id": "ZTP6b3LaVGg",
           "title": "K - means Clustering",
           "duration": 1880,
+          "clipStart": 12,
+          "trimEnd": 31,
           "concepts": [
             "km",
             "scale"
@@ -405,6 +479,8 @@
           "id": "lIHDgiluhQ8",
           "title": "Logistic Regression ( Continued )",
           "duration": 1117,
+          "clipStart": 12,
+          "trimEnd": 31,
           "concepts": [
             "logit",
             "precision"
@@ -415,13 +491,14 @@
           "id": "UE4UQjn6SOM",
           "title": "Decision Trees",
           "duration": 1917,
+          "clipStart": 13,
           "concepts": [
             "tree",
             "class"
           ],
           "recordingCredit": {
             "title": "Lecture 8 : Decision Tree - I",
-            "by": "Prof. Pabitra Mitra · IIT Kharagpur",
+            "by": "Prof. Pabitra Mitra",
             "source": "https://nptel.ac.in/courses/106105174/lesson/32723"
           },
           "recording": "106105174/mod02lec08.mp4"
@@ -430,6 +507,8 @@
           "id": "I6AVFwkAMJc",
           "title": "Multiple Linear Regression",
           "duration": 2344,
+          "clipStart": 12,
+          "trimEnd": 31,
           "concepts": [
             "multi",
             "slope"

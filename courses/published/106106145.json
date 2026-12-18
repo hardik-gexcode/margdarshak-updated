@@ -17,6 +17,7 @@
           "id": "9MmC_uGjBsM",
           "title": "Lecture 1: Algorithms and programming: simple gcd",
           "duration": 1648,
+          "clipStart": 9,
           "concepts": [
             "gcd",
             "mod"
@@ -27,6 +28,7 @@
           "id": "Bc__4fV94lE",
           "title": "Lecture 2: Improving naive gcd",
           "duration": 832,
+          "clipStart": 14,
           "concepts": [
             "gcd",
             "loop"
@@ -37,6 +39,7 @@
           "id": "TURlDFwVeEs",
           "title": "Lecture 3: Euclid's algorithm for gcd",
           "duration": 1435,
+          "clipStart": 9,
           "concepts": [
             "euclid",
             "mod"
@@ -47,6 +50,7 @@
           "id": "Muzbm6FFS90",
           "title": "Lecture 4: Downloading and installing Python",
           "duration": 1282,
+          "clipStart": 11,
           "concepts": [
             "interp",
             "func"
@@ -63,6 +67,7 @@
           "id": "CeHWTBQpiFE",
           "title": "Lecture 1: Assignment statement, basic types - int, float, bool",
           "duration": 1318,
+          "clipStart": 17,
           "concepts": [
             "assign",
             "bool"
@@ -73,6 +78,7 @@
           "id": "I7zOYKF4AHc",
           "title": "Lecture 2: Strings",
           "duration": 1300,
+          "clipStart": 2,
           "concepts": [
             "immutable",
             "slice"
@@ -83,6 +89,7 @@
           "id": "ffMgNo17Ork",
           "title": "Lecture 3: Lists",
           "duration": 1734,
+          "clipStart": 2,
           "concepts": [
             "list",
             "index"
@@ -93,6 +100,7 @@
           "id": "oe6iF3yzMo8",
           "title": "Lecture 4: Control Flow",
           "duration": 1164,
+          "clipStart": 2,
           "concepts": [
             "branch",
             "loop"
@@ -103,6 +111,7 @@
           "id": "HGGdN94SvC8",
           "title": "Lecture 5: Functions",
           "duration": 1107,
+          "clipStart": 2,
           "concepts": [
             "func",
             "param"
@@ -113,6 +122,7 @@
           "id": "J_Cw3G5v460",
           "title": "Lecture 6: Examples",
           "duration": 695,
+          "clipStart": 2,
           "concepts": [
             "gcd",
             "func"
@@ -129,6 +139,7 @@
           "id": "ZgEB1oCzVnY",
           "title": "Lecture 1: More about range()",
           "duration": 624,
+          "clipStart": 2,
           "concepts": [
             "range",
             "counter"
@@ -139,6 +150,7 @@
           "id": "lOhshXnJAJw",
           "title": "Lecture 2: Manipulating lists",
           "duration": 1125,
+          "clipStart": 1,
           "concepts": [
             "list",
             "alias"
@@ -149,6 +161,7 @@
           "id": "ucjfYt6Q9Bo",
           "title": "Lecture 3: Breaking out of a loop",
           "duration": 745,
+          "clipStart": 2,
           "concepts": [
             "break",
             "loop"
@@ -159,6 +172,7 @@
           "id": "0y5HOotxpys",
           "title": "Lecture 4: Arrays vs lists, binary search",
           "duration": 1496,
+          "clipStart": 2,
           "concepts": [
             "binary",
             "index"
@@ -169,6 +183,7 @@
           "id": "a87JSpv4r44",
           "title": "Lecture 5: Efficiency",
           "duration": 673,
+          "clipStart": 2,
           "concepts": [
             "complex",
             "binary"
@@ -179,6 +194,7 @@
           "id": "BruMUw6mV1c",
           "title": "Lecture 6: Selection Sort",
           "duration": 749,
+          "clipStart": 2,
           "concepts": [
             "selectsort",
             "traverse"
@@ -189,6 +205,7 @@
           "id": "QnjToZfpi0E",
           "title": "Lecture 7: Insertion Sort",
           "duration": 654,
+          "clipStart": 2,
           "concepts": [
             "insert",
             "stable"
@@ -199,6 +216,7 @@
           "id": "TAOziHOk7iA",
           "title": "Lecture 8: Recursion",
           "duration": 1078,
+          "clipStart": 4,
           "concepts": [
             "recur",
             "base"
@@ -215,6 +233,7 @@
           "id": "V7fvTmhqokM",
           "title": "Lecture 1: Mergesort",
           "duration": 1444,
+          "clipStart": 2,
           "concepts": [
             "merge",
             "recur"
@@ -225,6 +244,7 @@
           "id": "JusPS-aLd04",
           "title": "Lecture 2: Mergesort, analysis",
           "duration": 642,
+          "clipStart": 2,
           "concepts": [
             "merge",
             "complex"
@@ -235,6 +255,7 @@
           "id": "zjqzrcljMlI",
           "title": "Lecture 3: Quicksort",
           "duration": 880,
+          "clipStart": 1,
           "concepts": [
             "partition",
             "recur"
@@ -245,6 +266,7 @@
           "id": "uRmg6Jl0mYk",
           "title": "Lecture 4: Quicksort analysis",
           "duration": 754,
+          "clipStart": 1,
           "concepts": [
             "partition",
             "complex"
@@ -255,6 +277,7 @@
           "id": "lR8DWx2fcbQ",
           "title": "Lecture 5: Tuples and dictionaries",
           "duration": 956,
+          "clipStart": 1,
           "concepts": [
             "tuple",
             "dict"
@@ -265,6 +288,7 @@
           "id": "2aidDiaEst0",
           "title": "Lecture 6: Function definitions",
           "duration": 744,
+          "clipStart": 2,
           "concepts": [
             "func",
             "param"
@@ -275,6 +299,7 @@
           "id": "Uu4PnnWlqsA",
           "title": "Lecture 7: List Comprehension",
           "duration": 1092,
+          "clipStart": 1,
           "concepts": [
             "comp",
             "list"
@@ -291,6 +316,7 @@
           "id": "RcTb2kpqTsg",
           "title": "Lecture 1: Exception Handling",
           "duration": 1045,
+          "clipStart": 3,
           "concepts": [
             "exception",
             "branch"
@@ -301,6 +327,7 @@
           "id": "2DAYQeWS7Mw",
           "title": "Lecture 2: Standard input and output",
           "duration": 966,
+          "clipStart": 2,
           "concepts": [
             "stdin",
             "format"
@@ -311,6 +338,7 @@
           "id": "FWB0t6TcH3E",
           "title": "Lecture 3: Handling files",
           "duration": 1412,
+          "clipStart": 2,
           "concepts": [
             "file",
             "with"
@@ -321,6 +349,7 @@
           "id": "naRMZBvRLhg",
           "title": "Lecture 4: String functions",
           "duration": 992,
+          "clipStart": 2,
           "concepts": [
             "split",
             "slice"
@@ -331,6 +360,7 @@
           "id": "LdEEkFL1Kvg",
           "title": "Lecture 5: Formatting printed output",
           "duration": 459,
+          "clipStart": 2,
           "concepts": [
             "fmt",
             "type"
@@ -341,6 +371,7 @@
           "id": "7IwCDrIasps",
           "title": "Lecture 6: pass, del() and None",
           "duration": 467,
+          "clipStart": 2,
           "concepts": [
             "none",
             "pass"
@@ -357,6 +388,7 @@
           "id": "kdBzkxdJ7bI",
           "title": "Lecture 1: Backtracking, N queens",
           "duration": 2151,
+          "clipStart": 2,
           "concepts": [
             "back",
             "recur"
@@ -367,6 +399,7 @@
           "id": "v2MUlo-JuT4",
           "title": "Lecture 2: Global scope, nested functions",
           "duration": 620,
+          "clipStart": 2,
           "concepts": [
             "scope",
             "func"
@@ -377,6 +410,7 @@
           "id": "rP9XZRGPvdQ",
           "title": "Lecture 3: Generating permutations",
           "duration": 444,
+          "clipStart": 2,
           "concepts": [
             "perm",
             "back"
@@ -387,6 +421,7 @@
           "id": "l_5bPOV7qB8",
           "title": "Lecture 4: Sets, stacks, queues",
           "duration": 1100,
+          "clipStart": 1,
           "concepts": [
             "stack",
             "queue"
@@ -397,6 +432,7 @@
           "id": "Npjk0qMfOM8",
           "title": "Lecture 5: Priority queues and heaps",
           "duration": 1287,
+          "clipStart": 2,
           "concepts": [
             "priority",
             "heap"
@@ -413,6 +449,7 @@
           "id": "D__znhgteJ0",
           "title": "Lecture 1: Abstract datatypes, classes and objects",
           "duration": 953,
+          "clipStart": 2,
           "concepts": [
             "adt",
             "class"
@@ -423,6 +460,7 @@
           "id": "KhvV7EEEq4I",
           "title": "Lecture 2: Classes and objects in Python",
           "duration": 1181,
+          "clipStart": 2,
           "concepts": [
             "class",
             "object"
@@ -433,6 +471,7 @@
           "id": "mK7u8wf6pMs",
           "title": "Lecture 3: User defined lists",
           "duration": 1406,
+          "clipStart": 2,
           "concepts": [
             "linked",
             "traverse"
@@ -443,6 +482,7 @@
           "id": "JEqF-kIzYl8",
           "title": "Lecture 4: Search trees",
           "duration": 1403,
+          "clipStart": 2,
           "concepts": [
             "bst",
             "recur"
@@ -459,6 +499,7 @@
           "id": "h_YCj6CeutA",
           "title": "Lecture 1: Memoization and dynamic programming",
           "duration": 1130,
+          "clipStart": 2,
           "concepts": [
             "memo",
             "dp"
@@ -469,6 +510,7 @@
           "id": "SD-hwfZykDM",
           "title": "Lecture 2: Grid paths",
           "duration": 1113,
+          "clipStart": 2,
           "concepts": [
             "dp",
             "base"
@@ -479,6 +521,7 @@
           "id": "P-oDU7AQ8Mo",
           "title": "Lesson 3: Longest common subsequence",
           "duration": 1464,
+          "clipStart": 4,
           "concepts": [
             "lcs",
             "dp"
@@ -489,6 +532,7 @@
           "id": "1iaItgJ3zLg",
           "title": "Lecture 4: Matrix multiplication",
           "duration": 988,
+          "clipStart": 2,
           "concepts": [
             "dot",
             "matrix"
@@ -499,6 +543,7 @@
           "id": "dXVzBXhyMxY",
           "title": "Lecture 5: Wrap-up, Python vs other languages",
           "duration": 1656,
+          "clipStart": 3,
           "concepts": [
             "type",
             "interp"

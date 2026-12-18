@@ -17,6 +17,8 @@
           "id": "SkT7jhPAQOE",
           "title": "Lecture 1 : Course Overview",
           "duration": 1701,
+          "clipStart": 13,
+          "trimEnd": 5,
           "concepts": [
             "schema",
             "row"
@@ -27,6 +29,8 @@
           "id": "OWX4RvijwLw",
           "title": "Lecture 2 : Introduction to DBMS/1",
           "duration": 1770,
+          "clipStart": 13,
+          "trimEnd": 5,
           "concepts": [
             "schema",
             "unit"
@@ -37,6 +41,8 @@
           "id": "rrG7azSlyWI",
           "title": "Lecture 3 : Introduction to DBMS/2",
           "duration": 1922,
+          "clipStart": 13,
+          "trimEnd": 5,
           "concepts": [
             "row",
             "attr"
@@ -47,6 +53,8 @@
           "id": "DRSog3SA4-Y",
           "title": "Lecture 4 : Introduction to Relational Model/1",
           "duration": 2037,
+          "clipStart": 13,
+          "trimEnd": 5,
           "concepts": [
             "row",
             "attr"
@@ -57,6 +65,8 @@
           "id": "UodHyVywy5c",
           "title": "Lecture 5 : Introduction to Relational Model/2",
           "duration": 1751,
+          "clipStart": 13,
+          "trimEnd": 5,
           "concepts": [
             "key",
             "fk"
@@ -73,6 +83,7 @@
           "id": "w1XdPholzWY",
           "title": "Lecture 6 : Introduction to SQL/1",
           "duration": 1782,
+          "clipStart": 13,
           "concepts": [
             "schema",
             "proj"
@@ -83,6 +94,7 @@
           "id": "ywUn5qNmxNo",
           "title": "Lecture 7 : Introduction to SQL/2",
           "duration": 1986,
+          "clipStart": 13,
           "concepts": [
             "where",
             "proj"
@@ -93,6 +105,7 @@
           "id": "fsDBUDKC_iM",
           "title": "Lecture 8 : Introduction to SQL/3",
           "duration": 1907,
+          "clipStart": 13,
           "concepts": [
             "group",
             "having"
@@ -103,6 +116,7 @@
           "id": "A0h9DFU0xEc",
           "title": "Lecture 9 : Intermediate SQL/1",
           "duration": 1985,
+          "clipStart": 13,
           "concepts": [
             "join",
             "null"
@@ -113,6 +127,8 @@
           "id": "xACa5cEeUBg",
           "title": "Lecture 10 : Intermediate SQL/2",
           "duration": 1972,
+          "clipStart": 13,
+          "trimEnd": 3,
           "concepts": [
             "view",
             "fk"
@@ -129,6 +145,7 @@
           "id": "B9tS_JNbW00",
           "title": "Lecture 11 : Advanced SQL",
           "duration": 2276,
+          "clipStart": 13,
           "concepts": [
             "view",
             "bind"
@@ -139,6 +156,7 @@
           "id": "iHrvzgQxybY",
           "title": "Lecture 12 : Formal Relational Query Languages",
           "duration": 2543,
+          "clipStart": 13,
           "concepts": [
             "proj",
             "join"
@@ -149,6 +167,7 @@
           "id": "cx7rBTS2dBM",
           "title": "Lecture 13 : Entity-Relationship Model/1",
           "duration": 1774,
+          "clipStart": 13,
           "concepts": [
             "entity",
             "attr"
@@ -159,6 +178,7 @@
           "id": "pm_Tr3eZAac",
           "title": "Lecture 14 : Entity-Relationship Model/2",
           "duration": 1837,
+          "clipStart": 13,
           "concepts": [
             "card",
             "entity"
@@ -169,6 +189,7 @@
           "id": "LMAELfNAGF4",
           "title": "Lecture 15 : Entity-Relationship Model/3",
           "duration": 2162,
+          "clipStart": 13,
           "concepts": [
             "weak",
             "key"
@@ -185,6 +206,7 @@
           "id": "K5jqNjnE-pE",
           "title": "Lecture 16 : Relational Database Design",
           "duration": 1919,
+          "clipStart": 13,
           "concepts": [
             "fd",
             "key"
@@ -195,6 +217,7 @@
           "id": "9-uqoJK6KPc",
           "title": "Lecture 17 : Relational Database Design (Contd.)",
           "duration": 1875,
+          "clipStart": 13,
           "concepts": [
             "normal",
             "fd"
@@ -205,6 +228,7 @@
           "id": "vdd-fDCypTc",
           "title": "Lecture 18 : Relational Database Design (Contd.)",
           "duration": 2078,
+          "clipStart": 13,
           "concepts": [
             "decomp",
             "fd"
@@ -215,6 +239,7 @@
           "id": "EnTIVJi4bW4",
           "title": "Lecture 19 : Relational Database Design (Contd.)",
           "duration": 2015,
+          "clipStart": 13,
           "concepts": [
             "bcnf",
             "key"
@@ -225,6 +250,7 @@
           "id": "qz0bimEpdQo",
           "title": "Lecture 20 : Relational Database Design (Contd.)",
           "duration": 2236,
+          "clipStart": 13,
           "concepts": [
             "preserve",
             "decomp"
@@ -241,6 +267,7 @@
           "id": "Uu8tzXL1UZI",
           "title": "Lecture 21 : Application Design and Development",
           "duration": 1991,
+          "clipStart": 13,
           "concepts": [
             "tier",
             "bind"
@@ -251,6 +278,7 @@
           "id": "opewcCTXgcw",
           "title": "Lecture 22 : Application Design and Development (contd.)",
           "duration": 2102,
+          "clipStart": 13,
           "concepts": [
             "bind",
             "unit"
@@ -261,6 +289,7 @@
           "id": "tg9pOGbAYZE",
           "title": "Lecture 23 : Application Design and Development (contd.)",
           "duration": 1979,
+          "clipStart": 13,
           "concepts": [
             "tier",
             "view"
@@ -271,6 +300,7 @@
           "id": "1IWtpmIniHQ",
           "title": "Lecture 24 : Storage and File Structure : Storage",
           "duration": 1837,
+          "clipStart": 13,
           "concepts": [
             "block",
             "buffer"
@@ -282,6 +312,7 @@
           "id": "QX2AfS5TDB4",
           "title": "Lecture 25 : Storage and File Structure : File Structure",
           "duration": 1458,
+          "clipStart": 13,
           "concepts": [
             "heapfile",
             "block"
@@ -298,6 +329,7 @@
           "id": "PYsA4xTL3e4",
           "title": "Lecture 26: Indexing and Hashing/1 : Indexing/1",
           "duration": 1340,
+          "clipStart": 13,
           "concepts": [
             "dense",
             "bplus"
@@ -308,6 +340,7 @@
           "id": "zbklACER8pU",
           "title": "Lecture 27: Indexing and Hashing/2 : Indexing/2",
           "duration": 2060,
+          "clipStart": 13,
           "concepts": [
             "sparse",
             "dense"
@@ -318,6 +351,7 @@
           "id": "xWXfAFr2k3U",
           "title": "Lecture 28: Indexing and Hashing/3 : Indexing/3",
           "duration": 1490,
+          "clipStart": 13,
           "concepts": [
             "bplus",
             "selectivity"
@@ -328,6 +362,7 @@
           "id": "Wo6_yxO9kPk",
           "title": "Lecture 29: Indexing and Hashing/4 : Hashing",
           "duration": 2108,
+          "clipStart": 13,
           "concepts": [
             "hash",
             "selectivity"
@@ -338,6 +373,7 @@
           "id": "9TCj_f0TVQM",
           "title": "Lecture 30: Indexing and Hashing/5 : Index Design",
           "duration": 1548,
+          "clipStart": 13,
           "concepts": [
             "selectivity",
             "bplus"
@@ -354,6 +390,7 @@
           "id": "IwkLWVBkC74",
           "title": "Lecture 31: Transactions/1 : Serializability",
           "duration": 1756,
+          "clipStart": 13,
           "concepts": [
             "serial",
             "graph"
@@ -364,6 +401,7 @@
           "id": "h3LekjFg2uY",
           "title": "Lecture 32: Transactions/2 : Serializability",
           "duration": 2158,
+          "clipStart": 13,
           "concepts": [
             "graph",
             "serial"
@@ -374,6 +412,7 @@
           "id": "1d4BFaIQDIA",
           "title": "Lecture 33: Transactions/3 : Recoverability",
           "duration": 2070,
+          "clipStart": 13,
           "concepts": [
             "recover",
             "unit"
@@ -384,6 +423,7 @@
           "id": "L0m4k1ApZtA",
           "title": "Lecture 34: Concurrency Control/1",
           "duration": 2004,
+          "clipStart": 13,
           "concepts": [
             "twophase",
             "serial"
@@ -394,6 +434,7 @@
           "id": "TVPSuTgfaSk",
           "title": "Lecture 35: Concurrency Control/2",
           "duration": 1497,
+          "clipStart": 13,
           "concepts": [
             "deadlock",
             "twophase"
@@ -410,6 +451,7 @@
           "id": "rjcM9_r656g",
           "title": "Lecture 36 : Recovery/1",
           "duration": 2472,
+          "clipStart": 13,
           "concepts": [
             "wal",
             "recover"
@@ -420,6 +462,7 @@
           "id": "AouTGmRqa3E",
           "title": "Lecture 37 : Recovery/2",
           "duration": 1749,
+          "clipStart": 13,
           "concepts": [
             "checkpoint",
             "wal"
@@ -430,6 +473,7 @@
           "id": "Sn_Wkf9KNEg",
           "title": "Lecture 38 : Query Processing and Optimization/1 : Processing",
           "duration": 2230,
+          "clipStart": 13,
           "concepts": [
             "plan",
             "join"
@@ -440,6 +484,7 @@
           "id": "uGMnOgOSmmI",
           "title": "Lecture 39 : Query Processing and Optimization/2 : Optimization",
           "duration": 1857,
+          "clipStart": 13,
           "concepts": [
             "cost",
             "selectivity"
@@ -450,6 +495,7 @@
           "id": "ZI4bwd1njjI",
           "title": "Lecture 40 : Course Summarization",
           "duration": 2242,
+          "clipStart": 13,
           "concepts": [
             "unit",
             "normal"

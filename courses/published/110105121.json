@@ -17,6 +17,8 @@
           "id": "p1KD-Y1e2Hg",
           "title": "Lecture 01 : Introduction to Financial System",
           "duration": 1924,
+          "clipStart": 15,
+          "headerCrops": [[0,50.9],[1921.7,1923.3]],
           "concepts": [
             "intermed",
             "allocation"
@@ -27,6 +29,8 @@
           "id": "oEfjWGQFvLk",
           "title": "Lecture 02 : Equilibrium in Financial Markets",
           "duration": 1782,
+          "clipStart": 15,
+          "headerCrops": [[33.5,35.9]],
           "concepts": [
             "clearing",
             "liquid"
@@ -37,6 +41,8 @@
           "id": "Yr31G7f0UmA",
           "title": "Lecture 03 : Efficiency of Financial Markets",
           "duration": 1798,
+          "clipStart": 15,
+          "headerCrops": [[41,43.4]],
           "concepts": [
             "efficiency",
             "weak"
@@ -47,6 +53,8 @@
           "id": "oUMMPARe6dU",
           "title": "Lecture 04 : Measures of Financial Development",
           "duration": 1779,
+          "clipStart": 15,
+          "headerCrops": [[24.8,27],[1771.1,1777.9]],
           "concepts": [
             "depth",
             "intermed"
@@ -57,6 +65,8 @@
           "id": "epg4R7J-3Fg",
           "title": "Lecture 05 : Financial Development and Economic Growth",
           "duration": 2017,
+          "clipStart": 15,
+          "headerCrops": [[0,50.4],[2014.7,2017]],
           "concepts": [
             "allocation",
             "depth"
@@ -73,6 +83,8 @@
           "id": "5DGwoLGI12Q",
           "title": "Lecture 06: Systematic risks in financial system",
           "duration": 1874,
+          "clipStart": 15,
+          "headerCrops": [[0,118.6]],
           "concepts": [
             "system",
             "contagion"
@@ -83,6 +95,8 @@
           "id": "gXuS9Frn1WM",
           "title": "Lecture 07:Unsystematic risks in financial system",
           "duration": 1850,
+          "clipStart": 15,
+          "headerCrops": [[0,138],[1847.3,1850]],
           "concepts": [
             "specific",
             "diversify"
@@ -93,6 +107,8 @@
           "id": "Kc4kaAKzyr4",
           "title": "Lecture 08: Return concepts in financial system",
           "duration": 1947,
+          "clipStart": 0,
+          "headerCrops": [[0,37.6],[1944.4,1947]],
           "concepts": [
             "hpr",
             "real"
@@ -103,6 +119,8 @@
           "id": "gns8IAmum0w",
           "title": "Lecture 09: Fundamental analysis of financial assets",
           "duration": 1906,
+          "clipStart": 15,
+          "headerCrops": [[0,72.9],[1900.7,1903.7]],
           "concepts": [
             "fundamental",
             "pe"
@@ -113,6 +131,8 @@
           "id": "Mw4Jkhd5_so",
           "title": "Lecture 10: Technical analysis of financial assets",
           "duration": 2032,
+          "clipStart": 15,
+          "headerCrops": [[21,26.7]],
           "concepts": [
             "technical",
             "index"
@@ -129,6 +149,7 @@
           "id": "vJjjNVKSkgg",
           "title": "Lecture 11 : Theories of interest rate determination-I",
           "duration": 1862,
+          "clipStart": 15,
           "concepts": [
             "loanable",
             "interest"
@@ -139,6 +160,7 @@
           "id": "WH9FE8W_XKk",
           "title": "Lecture 12 : Theories of interest rate determination-II",
           "duration": 1969,
+          "clipStart": 15,
           "concepts": [
             "liqpref",
             "interest"
@@ -149,6 +171,8 @@
           "id": "kSAkTTcUYTI",
           "title": "Lecture 13 : Term structure theories of interest rate-I",
           "duration": 1632,
+          "clipStart": 15,
+          "headerCrops": [[0,48.4]],
           "concepts": [
             "curve",
             "term"
@@ -159,6 +183,8 @@
           "id": "Ik6noFdu9dg",
           "title": "Lecture 14 : Term structure theories of interest rate-II",
           "duration": 1729,
+          "clipStart": 15,
+          "headerCrops": [[0,48.9],[1724.1,1727.6]],
           "concepts": [
             "forwardrate",
             "curve"
@@ -169,6 +195,8 @@
           "id": "1iF8Jb9OfQI",
           "title": "Lecture 15 : Term structure theories of interest rate-III",
           "duration": 1752,
+          "clipStart": 15,
+          "headerCrops": [[0,111.6]],
           "concepts": [
             "segment",
             "term"
@@ -185,6 +213,7 @@
           "id": "M29GTtraLVI",
           "title": "Lecture 16 : Financial market regulation",
           "duration": 1862,
+          "clipStart": 15,
           "concepts": [
             "sebi",
             "rbi"
@@ -195,6 +224,7 @@
           "id": "GJdj_6B7sBk",
           "title": "Lecture 17 : RBI- structure and objective functions",
           "duration": 1900,
+          "clipStart": 15,
           "concepts": [
             "rbi",
             "reserve"
@@ -205,6 +235,8 @@
           "id": "Z9_4KTSl380",
           "title": "Lecture 18 : Monetary policy instruments",
           "duration": 2015,
+          "clipStart": 15,
+          "headerCrops": [[2013.4,2015]],
           "concepts": [
             "omop",
             "policy"
@@ -215,6 +247,8 @@
           "id": "1wmtrgEJCYg",
           "title": "Lecture 19 : Challenges and reforms in monetary policy and central bank autonomy",
           "duration": 1883,
+          "clipStart": 15,
+          "headerCrops": [[0,47.1],[1873.9,1883]],
           "concepts": [
             "autonomy",
             "policy"
@@ -225,6 +259,8 @@
           "id": "Ac9j4NGuf2w",
           "title": "Lecture 20 : SEBI, IROA and PFRDA: structure and function",
           "duration": 1843,
+          "clipStart": 15,
+          "headerCrops": [[44.6,47.5]],
           "concepts": [
             "sebi",
             "pension"
@@ -241,6 +277,8 @@
           "id": "snvBHzrP4Fg",
           "title": "Lecture 21: Commercial banks: Role and Services",
           "duration": 1853,
+          "clipStart": 15,
+          "headerCrops": [[0,83.6]],
           "concepts": [
             "bank",
             "intermed"
@@ -251,6 +289,8 @@
           "id": "KEd_JeEH4_4",
           "title": "Lecture 22: Commercial banks: Financial statements",
           "duration": 1758,
+          "clipStart": 15,
+          "headerCrops": [[26.1,30.2]],
           "concepts": [
             "bs",
             "nim"
@@ -261,6 +301,8 @@
           "id": "jqCfhCb5fZI",
           "title": "Lecture 23: Commercial bank performance",
           "duration": 1781,
+          "clipStart": 15,
+          "headerCrops": [[25.7,31.5],[1779.1,1781]],
           "concepts": [
             "nim",
             "npl"
@@ -271,6 +313,8 @@
           "id": "tDv4Z7eaXa0",
           "title": "Lecture 24: Basel Accords",
           "duration": 1879,
+          "clipStart": 15,
+          "headerCrops": [[0,67.8]],
           "concepts": [
             "capital",
             "issuerisk"
@@ -281,6 +325,8 @@
           "id": "aHoIwjCMWgQ",
           "title": "Lecture 25: Measure of risk in commercial banks",
           "duration": 2033,
+          "clipStart": 15,
+          "headerCrops": [[27.8,29.5],[2030.1,2033]],
           "concepts": [
             "npl",
             "issuerisk"
@@ -297,6 +343,8 @@
           "id": "_Ex2ncPqYVE",
           "title": "Lecture 26 : Provident fund and pension fund",
           "duration": 1985,
+          "clipStart": 15,
+          "headerCrops": [[0,69.7]],
           "concepts": [
             "pension",
             "horizon"
@@ -307,6 +355,8 @@
           "id": "tVm1mnqSQrU",
           "title": "Lecture 27 : Insurance companies",
           "duration": 2005,
+          "clipStart": 15,
+          "headerCrops": [[0,82.4],[2003.2,2004.6]],
           "concepts": [
             "insurance",
             "risk"
@@ -317,6 +367,8 @@
           "id": "aoGXKUr5RT8",
           "title": "Lecture 28 : Mutual funds-I",
           "duration": 1828,
+          "clipStart": 15,
+          "headerCrops": [[19.4,145.3],[1825.6,1828]],
           "concepts": [
             "fund",
             "nav"
@@ -327,6 +379,8 @@
           "id": "Q1TRM1YOdmE",
           "title": "Lecture 29 : Mutual funds-II",
           "duration": 1911,
+          "clipStart": 15,
+          "headerCrops": [[23.8,54.6],[1908.3,1911]],
           "concepts": [
             "expense",
             "nav"
@@ -337,6 +391,8 @@
           "id": "9lbB-vCV8lU",
           "title": "Lecture 30 : NBFCs-I",
           "duration": 1933,
+          "clipStart": 15,
+          "headerCrops": [[28.5,31],[1926.6,1932.6]],
           "concepts": [
             "nbfc",
             "intermed"
@@ -353,6 +409,8 @@
           "id": "gWhAyko5ASo",
           "title": "Lecture 31: NBFCs-II",
           "duration": 1997,
+          "clipStart": 15,
+          "headerCrops": [[0,89.1],[1995.9,1996.5]],
           "concepts": [
             "nbfc",
             "issuerisk"
@@ -363,6 +421,8 @@
           "id": "5hWkJAcc6LQ",
           "title": "Lecture 32: Venture capital",
           "duration": 1833,
+          "clipStart": 15,
+          "headerCrops": [[22.8,101.4],[1830.6,1831]],
           "concepts": [
             "venture",
             "equity"
@@ -373,6 +433,8 @@
           "id": "Ht81MWEzu5E",
           "title": "Lecture 33: Merchant banks",
           "duration": 1884,
+          "clipStart": 15,
+          "headerCrops": [[0,68.6]],
           "concepts": [
             "underwrite",
             "primary"
@@ -383,6 +445,8 @@
           "id": "rJJzC9DTsGY",
           "title": "Lecture 34: Credit Rating Agencies",
           "duration": 1816,
+          "clipStart": 15,
+          "headerCrops": [[1813.3,1816]],
           "concepts": [
             "rating",
             "issuerisk"
@@ -393,6 +457,8 @@
           "id": "ItEGCYtJyf4",
           "title": "Lecture 35: Non-banking statutory financial organization",
           "duration": 1915,
+          "clipStart": 15,
+          "headerCrops": [[31.9,52.4],[1912.8,1915]],
           "concepts": [
             "intermed",
             "debt"
@@ -409,6 +475,8 @@
           "id": "JkYXW2NiF_c",
           "title": "Lecture 36: Call Money Market-I",
           "duration": 1881,
+          "clipStart": 15,
+          "headerCrops": [[0,151.5]],
           "concepts": [
             "call",
             "repo"
@@ -419,6 +487,8 @@
           "id": "--6plJnLuTs",
           "title": "Lecture 37: Call Money Market-II",
           "duration": 1935,
+          "clipStart": 15,
+          "headerCrops": [[20.4,28.9],[1932.6,1934.2]],
           "concepts": [
             "call",
             "liquid"
@@ -429,6 +499,8 @@
           "id": "6Xw5llFLnH0",
           "title": "Lecture 38: Treasury Bills Market",
           "duration": 1953,
+          "clipStart": 15,
+          "headerCrops": [[0,123.4]],
           "concepts": [
             "bill",
             "ytm"
@@ -439,6 +511,8 @@
           "id": "txLgd_qUWVk",
           "title": "Lecture 39: Miscellaneous short-term money market-I",
           "duration": 1887,
+          "clipStart": 15,
+          "headerCrops": [[0,151.7],[1884.8,1887]],
           "concepts": [
             "cp",
             "bill"
@@ -449,6 +523,8 @@
           "id": "oZga-EwQ0bg",
           "title": "Lecture 40: Miscellaneous short-term money market-II",
           "duration": 1855,
+          "clipStart": 15,
+          "headerCrops": [[0,22.2]],
           "concepts": [
             "cd",
             "cp"
@@ -465,6 +541,8 @@
           "id": "v8doOlynIbo",
           "title": "Lecture 41 : Bond Analysis-I",
           "duration": 1797,
+          "clipStart": 15,
+          "headerCrops": [[1787.8,1789.4]],
           "concepts": [
             "coupon",
             "pv"
@@ -475,6 +553,8 @@
           "id": "9Whbi40US7I",
           "title": "Lecture 42 : Bond Analysis-II",
           "duration": 1935,
+          "clipStart": 15,
+          "headerCrops": [[0,58]],
           "concepts": [
             "ytm",
             "coupon"
@@ -485,6 +565,8 @@
           "id": "A5IR1MXWyGk",
           "title": "Lecture 43 : Bond Analysis-III",
           "duration": 1845,
+          "clipStart": 15,
+          "headerCrops": [[27.1,29.7],[1837.2,1842]],
           "concepts": [
             "duration",
             "moddur"
@@ -495,6 +577,8 @@
           "id": "aESODj5mvU0",
           "title": "Lecture 44 : Bond Analysis-IV",
           "duration": 1902,
+          "clipStart": 15,
+          "headerCrops": [[1900.6,1902]],
           "concepts": [
             "convex",
             "moddur"
@@ -505,6 +589,8 @@
           "id": "v4IChOw2XB8",
           "title": "Lecture 45 : Bond market in India",
           "duration": 1928,
+          "clipStart": 15,
+          "headerCrops": [[34.5,36.9],[1922.1,1928]],
           "concepts": [
             "bill",
             "primary"
@@ -521,6 +607,8 @@
           "id": "JLEHMTkIhGg",
           "title": "Lecture 46 : Stock market-I",
           "duration": 1819,
+          "clipStart": 15,
+          "headerCrops": [[41.3,50.3]],
           "concepts": [
             "equity",
             "primary"
@@ -531,6 +619,8 @@
           "id": "Y--ncHK8cP8",
           "title": "Lecture 47 : Stock market-II",
           "duration": 1832,
+          "clipStart": 15,
+          "headerCrops": [[23.6,28.1],[1828.7,1832]],
           "concepts": [
             "secondary",
             "primary"
@@ -541,6 +631,8 @@
           "id": "HeX_dlmN1Bo",
           "title": "Lecture 48 : Stock market-III",
           "duration": 1872,
+          "clipStart": 15,
+          "headerCrops": [[0,66.2]],
           "concepts": [
             "index",
             "spread"
@@ -551,6 +643,8 @@
           "id": "gYh1ZxVN-iE",
           "title": "Lecture 49 : Stock market-IV",
           "duration": 1788,
+          "clipStart": 15,
+          "headerCrops": [[41.8,52.2]],
           "concepts": [
             "limit",
             "liquid"
@@ -561,6 +655,8 @@
           "id": "7ZLcUgmqoRw",
           "title": "Lecture 50 : Stock market-V",
           "duration": 1945,
+          "clipStart": 15,
+          "headerCrops": [[42.8,45],[1942.9,1944.5]],
           "concepts": [
             "spread",
             "secondary"
@@ -577,6 +673,8 @@
           "id": "CFs9txOytkU",
           "title": "Lecture 51: Derivatives Market-I",
           "duration": 1864,
+          "clipStart": 15,
+          "headerCrops": [[24.4,26.1],[1861.1,1864]],
           "concepts": [
             "forward",
             "futures"
@@ -587,6 +685,8 @@
           "id": "AVt_IDlvApI",
           "title": "Lecture 52: Derivatives Market-II",
           "duration": 1939,
+          "clipStart": 15,
+          "headerCrops": [[31.9,33.8]],
           "concepts": [
             "futures",
             "hedge"
@@ -597,6 +697,7 @@
           "id": "eeZC9CioMJI",
           "title": "Lecture 53: Derivatives Market-III",
           "duration": 1809,
+          "clipStart": 15,
           "concepts": [
             "put",
             "callopt"
@@ -607,6 +708,8 @@
           "id": "hKKAerhl2ms",
           "title": "Lecture 54: Derivatives Market-IV",
           "duration": 1871,
+          "clipStart": 15,
+          "headerCrops": [[1868.5,1869.5]],
           "concepts": [
             "swap",
             "forward"
@@ -617,6 +720,8 @@
           "id": "hxR_tXIgmm8",
           "title": "Lecture 55: Derivatives Market-V",
           "duration": 1784,
+          "clipStart": 15,
+          "headerCrops": [[29.7,34.4],[1780.5,1783]],
           "concepts": [
             "hedge",
             "put"
@@ -633,6 +738,8 @@
           "id": "QCXb3Ypx3oY",
           "title": "Lecture 56: Foreign Exchange Market-I",
           "duration": 1868,
+          "clipStart": 15,
+          "headerCrops": [[35.2,45.1],[1865.6,1867.2]],
           "concepts": [
             "fx",
             "fxrisk"
@@ -643,6 +750,8 @@
           "id": "g-1GhlxgJCU",
           "title": "Lecture 57: Foreign Exchange Market-II",
           "duration": 1843,
+          "clipStart": 15,
+          "headerCrops": [[44.7,49.4],[1840.4,1841.9]],
           "concepts": [
             "fxf",
             "fx"
@@ -653,6 +762,7 @@
           "id": "Czymq3b_skU",
           "title": "Lecture 58: Foreign Exchange Market-III",
           "duration": 1898,
+          "clipStart": 15,
           "concepts": [
             "fxrisk",
             "hedge"
@@ -663,6 +773,8 @@
           "id": "vgGJ7IfeIPk",
           "title": "Lecture 59: Foreign Exchange Market-IV",
           "duration": 1968,
+          "clipStart": 15,
+          "headerCrops": [[42.3,44.3]],
           "concepts": [
             "ppp",
             "fx"
@@ -673,6 +785,8 @@
           "id": "9Vl98TXwCgs",
           "title": "Lecture 60: Foreign Exchange Market-V",
           "duration": 2014,
+          "clipStart": 15,
+          "headerCrops": [[31.1,34.7],[2008.8,2009.1]],
           "concepts": [
             "irp",
             "fxf"

@@ -4,7 +4,7 @@ import AppShell from '../components/AppShell';
 import {ArrowRight,BookOpen,BrainCircuit,ChevronRight,Compass,MessageCircle,Map,ScanSearch,Sparkles} from 'lucide-react';
 
 const actions=[
-  {icon:BookOpen,label:'Explore Courses',desc:'Browse Margdarshak courses and syllabi',path:'/courses',tone:'blue'},
+  {icon:BookOpen,label:'Explore Courses',desc:'Browse vocational courses and syllabi',path:'/courses',tone:'blue'},
   {icon:ScanSearch,label:'AI Skill Scan',desc:'Understand your strengths and gaps',path:'/analyze',tone:'violet'},
   {icon:Map,label:'Roadmap generator',desc:'Get your personal 90-day plan',path:'/roadmap',tone:'blue'},
   {icon:MessageCircle,label:'Margdarshak AI',desc:'Get course and account help',path:'/chat',tone:'dark'}

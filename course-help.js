@@ -9,7 +9,7 @@ const hours = seconds => Math.floor(seconds/3600)+'h '+Math.floor(seconds%3600/6
 const terms = input => new Set(input.toLowerCase().match(/[a-z]{3,}/g)?.filter(t =>
   !/^(the|how|and|for|what|with|this|from|into|are|can|you|course|courses|about|learn|intro|introduction|want|which|will|help|should|use|job|role|work|first|time|through|have|when|get|your|more|where|best|does|using|start|give|study|that|week|weeks|class|video|videos|lecture|lectures)$/.test(t)));
 const index = catalog.map(c => ({
-  title: terms(c.title+' '+c.subject+' '+c.institute),
+  title: terms(c.title+' '+c.subject),
   topics: terms(c.description+' '+c.syllabus.map(w=>w.topic).join(' ')),
   lessons:c.lectures.map(l=>terms(l.title)),
 }));
@@ -137,19 +137,19 @@ async function answer({message,user,courses,pass,pick,explain,here}) {
   const topic=inCatalog ? matches(q.replace(/which margdarshak courses? (helps me practise|could help with a) /,'')) : [];
   const relevant=topic.length ? topic : personal ? matches(user.goal || '') : [];
   if (focus && /this course|this class|this lecture|syllabus|how long|duration|how many|hours/.test(q))
-    return say(focus.title+' · '+focus.institute+'\n'+focus.description+' '+focus.count+' lectures over '+focus.weeks+' weeks ('+hours(focus.total)+').',[courseLink(focus)],optionsFor(focus));
+    return say(focus.title+' · Vocational skill development'+'\n'+focus.description+' '+focus.count+' lectures over '+focus.weeks+' weeks ('+hours(focus.total)+').',[courseLink(focus)],optionsFor(focus));
   if (relevant.length) {
     const first=relevant[0], c=first.course;
     const duration=c.lectures.reduce((n,l)=>n+l.duration,0);
     const syllabus=/syllabus|curriculum|topics|contents/.test(q) ? '\n'+c.syllabus.slice(0,3).map(w=>w.name+' · '+w.topic).join('\n')+'\nOpen the course for the full syllabus.' : '';
-    return say(c.title+' · '+c.institute+' · '+c.weeks+' weeks · '+hours(duration)+'\n'+c.description+syllabus+
+    return say(c.title+' · Vocational skill development · '+c.weeks+' weeks · '+hours(duration)+'\n'+c.description+syllabus+
       (!syllabus && first.lesson ? '\nTry the lecture “'+first.lesson.title+'”.':''),
       relevant.slice(0,3).map(item=>courseLink(item.course)),optionsFor(c));
   }
   if (/margdarshak course.*(practise|role)/.test(q)) return say('I couldn’t find a close course match. Try a skill in the syllabus or use Skill Scan to identify your learning priorities.',[link('Open skill scan','/analyze'), explore],['Finance','Programming','Python']);
   if (personal) return say('Which subject interests you? I can match a topic to our course syllabi. You can also save a career goal in Profile.',[link('Edit profile','/profile')],['Finance','Programming','Python','Databases']);
   if (/courses?|week|syllabus|hours|lectures?|videos?|duration|offerings|classes|पाठ्यक्रम/.test(q))
-    return say('Explore nine courses in programming, data science, databases and finance. The catalog lists every lecture and total watch time. Filter by 4, 8 or 12 weeks, or choose a six-week study pace.',[explore],['Finance courses','Programming courses',recommend]);
+    return say('Explore nine vocational skill development courses in programming, data science, databases and finance. The catalog lists every lecture and total watch time. Filter by 4, 8 or 12 weeks, or choose a six-week study pace.',[explore],['Finance courses','Programming courses',recommend]);
   return scope();
 }
 module.exports={answer,courseGuide,recommend};

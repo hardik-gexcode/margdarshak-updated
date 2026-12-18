@@ -2,9 +2,17 @@ const express = require('express');
 const { randomUUID } = require('crypto');
 const QRCode = require('qrcode');
 const catalog = require('./catalog');
-const legacy = require('./legacy-catalog');
-
-const nativeByLecture = new Map(catalog.flatMap(c => c.lectures.map(l => [l.id, l.mediaUrl])));
+// Earlier short courses use the same recordings and cuts as the full catalog.
+const nativeByLecture = new Map(catalog.flatMap(c => c.lectures.map(l => [l.id, l])));
+const legacy = require('./legacy-catalog').map(course => ({
+  ...course,
+  lectures: course.lectures.map(lesson => {
+    const recording = nativeByLecture.get(lesson.id);
+    if (!recording) return lesson;
+    const { mediaUrl, duration, clipStart, clipEnd } = recording;
+    return { ...lesson, mediaUrl, duration, clipStart, clipEnd };
+  }),
+}));
 const publicId = id => id.replace(/^nptel-(?=\d{9}$)/, '');
 const matchesId = (course, id) => course.id === id || publicId(course.id) === id;
 
@@ -22,11 +30,15 @@ function mergeRange(ranges, start, end) {
 }
 
 function describe(course, state, certificateId, detail = false) {
-  const { lectures, syllabus, ...info } = course;
+  const { lectures, syllabus, institute, source, ...info } = course;
   let watched = 0, credited = 0, total = 0, correct = 0, questions = 0, submitted = 0, ended = 0;
   const lessons = lectures.map(lecture => {
     const progress = state?.[lecture.id] || {};
-    const seconds = (progress.ranges || []).reduce((sum, [a, b]) => sum + Math.max(0, Math.min(b, lecture.duration) - a), 0);
+    // Keep stored ranges and resume points in the original MP4 timeline. This
+    // preserves existing learners' positions when a title card is skipped.
+    const offset = lecture.clipStart || 0;
+    const seconds = (progress.ranges || []).reduce((sum, [a, b]) =>
+      sum + Math.max(0, Math.min(b, offset + lecture.duration) - Math.max(a, offset)), 0);
     watched += seconds;
     // Completion credit is the full runtime of each finished lecture, once.
     if (progress.ended) credited += lecture.duration;
@@ -37,19 +49,23 @@ function describe(course, state, certificateId, detail = false) {
     if (progress.ended) ended++;
     const lesson = {
       id: lecture.id, title: lecture.title, duration: lecture.duration, section: lecture.section ?? 0,
-      watched: Math.floor(seconds), resume: Math.min(progress.resume || 0, lecture.duration), ended: !!progress.ended,
+      watched: Math.floor(seconds), resume: Math.min(Math.max(0, (progress.resume || 0) - offset), lecture.duration), ended: !!progress.ended,
       best: progress.best ?? null, questionCount: lecture.questions.length,
     };
     if (detail && lecture.recordingCredit) lesson.recordingCredit = lecture.recordingCredit;
-    if (detail && state != null && lecture.clipEnd) lesson.clipEnd = true;
-    if (detail && state != null) lesson.mediaUrl = lecture.mediaUrl || nativeByLecture.get(lecture.id) || null;
+    if (detail && state != null) {
+      lesson.mediaUrl = lecture.mediaUrl || nativeByLecture.get(lecture.id)?.mediaUrl || null;
+      lesson.clipStart = offset;
+      if (lecture.clipEnd) lesson.clipEnd = true;
+      if (lecture.headerCrops) lesson.headerCrops = lecture.headerCrops;
+    }
     if (detail && progress.ended) lesson.questions = lecture.questions.map(({ prompt, options }) => ({ prompt, options }));
     return lesson;
   });
   return {
     ...info, id: publicId(course.id), count: lectures.length, enrolled: state != null, certificateId: certificateId || null,
     watched: Math.round(watched * 1000) / 1000, credited, total, correct, questions, submitted, ended,
-    ...(detail && { lectures: lessons, syllabus: syllabus || [{ name: course.unit, topic: course.description }] }),
+    ...(detail && { source, lectures: lessons, syllabus: syllabus || [{ name: course.unit, topic: course.description }] }),
   };
 }
 
@@ -97,7 +113,7 @@ function courseRoutes(db, auth, now = Date.now, published = catalog, billing = r
   const insertCertificate = db.prepare(`INSERT OR IGNORE INTO course_certificates
     (id, learner, course, recipient, title, issued_at, watched, total, correct, questions, started_at, institute, topics)
     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`);
-  const publicRecord = db.prepare('SELECT id, learner, course, recipient, title, issued_at, watched, total, correct, questions, started_at, institute, topics FROM course_certificates WHERE id = ?');
+  const publicRecord = db.prepare('SELECT id, learner, course, recipient, title, issued_at, watched, total, correct, questions, started_at, topics FROM course_certificates WHERE id = ?');
   const lease = db.prepare('SELECT * FROM course_playback WHERE learner = ?');
   const startLease = db.prepare('INSERT OR REPLACE INTO course_playback (learner, token, course, lecture, position, sampled_at) VALUES (?, ?, ?, ?, ?, ?)');
   const advance = db.prepare('UPDATE course_playback SET position = ?, sampled_at = ? WHERE learner = ?');
@@ -187,13 +203,14 @@ function courseRoutes(db, auth, now = Date.now, published = catalog, billing = r
     const state = await stateFor(user, course);
     if(!state)return {status:403,error:'Course access required.'};
     const lesson = state[lecture.id] ||= { ranges: [], resume: 0 };
+    const offset = lecture.clipStart || 0;
     // One active player per learner. Bound credit to elapsed server time at up
     // to 2x speed. A seek or a stale heartbeat establishes a fresh anchor.
     if (elapsed <= 25 && delta > 0 && delta <= elapsed * 2 + 0.6) {
       const start = Math.max(session.position, position - elapsed * 2);
-      if (position > start) lesson.ranges = mergeRange(lesson.ranges, start, position);
+      if (position > start) lesson.ranges = mergeRange(lesson.ranges, offset + start, offset + position);
     }
-    lesson.resume = Math.floor(position);
+    lesson.resume = offset + Math.floor(position);
     if (req.body.event === 'ended' && position >= lecture.duration - 0.05) {
       if(!lesson.ended)await req.activity?.(user.id,'Finished lecture',course.title+' · '+lecture.title);
       lesson.ended = true;
@@ -236,16 +253,16 @@ function courseRoutes(db, auth, now = Date.now, published = catalog, billing = r
     if (!record) return res.status(404).json({ error: 'No Margdarshak certificate matches this ID.' });
     const {course:id,learner,watched,...result}=record;
     const course=[...published,...legacy].find(c=>c.id===id);
-    res.json({...result,learnerId:learnerId(learner),courseId:publicId(id),institute:result.institute||course?.institute||null,
+    res.json({...result,learnerId:learnerId(learner),courseId:publicId(id),
       topics:result.topics||(course?topicsFor(course):'')});
   });
   router.get('/certificates/:id/qr', async (req, res, next) => {
     const record = await publicRecord.get(req.params.id);
     if (!record) return res.status(404).end();
     try {
-      const protocol = ['localhost', '127.0.0.1', '[::1]'].includes(req.hostname) ? req.protocol : 'https';
-      const url = new URL('/verify/' + record.id, process.env.PUBLIC_BASE_URL || protocol + '://' + req.get('host'));
-      const svg = await QRCode.toString(url.href, { type: 'svg', margin: 4, errorCorrectionLevel: 'M' });
+      // A printed certificate must remain verifiable across deployments and host aliases.
+      const url = 'https://marg-darshak.com/verify/' + encodeURIComponent(record.id);
+      const svg = await QRCode.toString(url, { type: 'svg', margin: 4, errorCorrectionLevel: 'M' });
       res.type('image/svg+xml').send(svg);
     } catch (error) { next(error); }
   });

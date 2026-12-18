@@ -17,6 +17,7 @@
           "id": "isL13JrrmZE",
           "title": "lecture 01 : Investment Management as a Process",
           "duration": 1664,
+          "clipStart": 24,
           "concepts": [
             "ips",
             "horizon"
@@ -27,6 +28,7 @@
           "id": "VxYMOeOCzso",
           "title": "Lecture 02: Role of Financial Markets and Institutions",
           "duration": 2060,
+          "clipStart": 24,
           "concepts": [
             "intermed",
             "primary"
@@ -37,6 +39,7 @@
           "id": "Py9SMVWEYic",
           "title": "Lecture 03: Types of Investments",
           "duration": 1991,
+          "clipStart": 24,
           "concepts": [
             "debt",
             "equity"
@@ -47,6 +50,7 @@
           "id": "cbbsowQujas",
           "title": "Lecture 04: Ecology of Financial Markets",
           "duration": 2069,
+          "clipStart": 24,
           "concepts": [
             "liquid",
             "clearing"
@@ -57,6 +61,7 @@
           "id": "h54O4yW4RiQ",
           "title": "Lecture 05: Investment Philosophies",
           "duration": 1607,
+          "clipStart": 24,
           "concepts": [
             "value",
             "growth"
@@ -73,6 +78,7 @@
           "id": "rcoonhOqtH8",
           "title": "Lecture 06 : Present and Future Values of Investments",
           "duration": 1989,
+          "clipStart": 24,
           "concepts": [
             "pv",
             "fv"
@@ -83,6 +89,7 @@
           "id": "1Uu5Q4Z5hek",
           "title": "Lecture 07 : Bonds as an Investment",
           "duration": 1845,
+          "clipStart": 24,
           "concepts": [
             "coupon",
             "issuerisk"
@@ -93,6 +100,7 @@
           "id": "IiLP5Ypjt_k",
           "title": "Lecture 08 : Pricing and Valuation of Bonds",
           "duration": 2096,
+          "clipStart": 24,
           "concepts": [
             "ytm",
             "coupon"
@@ -103,6 +111,7 @@
           "id": "ZbtI5zhTA18",
           "title": "Lecture 09 : Pricing and Valuation of Bonds (cont.)",
           "duration": 1733,
+          "clipStart": 24,
           "concepts": [
             "duration",
             "pv"
@@ -113,6 +122,7 @@
           "id": "ixPW3empXDY",
           "title": "Lecture 10 : Prices, Yields, and Duration of Bonds",
           "duration": 1854,
+          "clipStart": 24,
           "concepts": [
             "moddur",
             "convex"
@@ -129,6 +139,7 @@
           "id": "T7gtNq8obuQ",
           "title": "Lecture 11 : Equity as an Asset Class",
           "duration": 2008,
+          "clipStart": 24,
           "concepts": [
             "equity",
             "debt"
@@ -139,6 +150,7 @@
           "id": "2Uesc2TpAyY",
           "title": "Lecture 12 : Equity Valuation Models",
           "duration": 2005,
+          "clipStart": 24,
           "concepts": [
             "ddm",
             "pv"
@@ -149,6 +161,7 @@
           "id": "99iIhNmMsDc",
           "title": "Lecture 13 : Equity Valuation Models (contd.)",
           "duration": 2458,
+          "clipStart": 24,
           "concepts": [
             "ddm",
             "retain"
@@ -159,6 +172,7 @@
           "id": "ZEhYGvvEdfg",
           "title": "Lecture 14 : Equity Valuation Ratios",
           "duration": 1789,
+          "clipStart": 24,
           "concepts": [
             "pe",
             "book"
@@ -169,6 +183,7 @@
           "id": "pqbvT7SrUP8",
           "title": "Lecture 15 : Equity Investment Strategies",
           "duration": 2082,
+          "clipStart": 24,
           "concepts": [
             "growth",
             "value"
@@ -185,6 +200,7 @@
           "id": "vZ4fi-jWwS0",
           "title": "Lecture 16 : Portfolio Theory - Primer",
           "duration": 1887,
+          "clipStart": 24,
           "concepts": [
             "frontier",
             "diversify"
@@ -195,6 +211,7 @@
           "id": "B5Q07ymXAJ0",
           "title": "Lecture 17 : Capital Asset Pricing Model",
           "duration": 2058,
+          "clipStart": 24,
           "concepts": [
             "capm",
             "beta"
@@ -205,6 +222,7 @@
           "id": "2tPFWzgdDJc",
           "title": "Lecture 18 : The CAPM and Index Models",
           "duration": 1839,
+          "clipStart": 24,
           "concepts": [
             "indexmod",
             "market"
@@ -215,6 +233,7 @@
           "id": "kk_3VmXNXWg",
           "title": "Lecture 19 : The CAPM and Index Models (Contd.)",
           "duration": 1982,
+          "clipStart": 24,
           "concepts": [
             "beta",
             "specific"
@@ -225,6 +244,7 @@
           "id": "bAFVyPhsGEY",
           "title": "Lecture 20 : Consumption-Based Asset Pricing",
           "duration": 1679,
+          "clipStart": 24,
           "concepts": [
             "consump",
             "risk"
@@ -241,6 +261,7 @@
           "id": "6fqeklNa5FM",
           "title": "Lecture 21 : Two-fund Theorem",
           "duration": 1876,
+          "clipStart": 24,
           "concepts": [
             "twofund",
             "frontier"
@@ -251,6 +272,7 @@
           "id": "tKzabZJYhS0",
           "title": "Lecture 22 : Mutual Fund Basics",
           "duration": 1792,
+          "clipStart": 24,
           "concepts": [
             "nav",
             "fund"
@@ -261,6 +283,7 @@
           "id": "1DwNq63ao_w",
           "title": "Lecture 23 : Mutual Fund Basics (cont.)",
           "duration": 1738,
+          "clipStart": 24,
           "concepts": [
             "expense",
             "nav"
@@ -271,6 +294,7 @@
           "id": "fVWAACoKEx8",
           "title": "Lecture 24 : Risk Indicator of a Mutual Fund",
           "duration": 1829,
+          "clipStart": 24,
           "concepts": [
             "sharpe",
             "risk"
@@ -281,6 +305,7 @@
           "id": "FnGDHAM6IaE",
           "title": "Lecture 25 : Risk Indicator of a Mutual Fund (cont.)",
           "duration": 1785,
+          "clipStart": 24,
           "concepts": [
             "track",
             "beta"
@@ -297,6 +322,7 @@
           "id": "GwDIQURRyMI",
           "title": "Lecture 26 : Market Efficiency",
           "duration": 1681,
+          "clipStart": 24,
           "concepts": [
             "weak",
             "efficiency"
@@ -307,6 +333,7 @@
           "id": "9b7hnVwi1sA",
           "title": "Lecture 27 : Market Efficiency (contd.)",
           "duration": 1831,
+          "clipStart": 24,
           "concepts": [
             "semi",
             "weak"
@@ -317,6 +344,7 @@
           "id": "OY4I6CC-FJM",
           "title": "Lecture 28 : Fundamental Analysis of Securities",
           "duration": 1862,
+          "clipStart": 24,
           "concepts": [
             "fundamental",
             "pe"
@@ -327,6 +355,7 @@
           "id": "3_IgUYwxyX8",
           "title": "Lecture 29 : Value Investing using PV Models",
           "duration": 1834,
+          "clipStart": 24,
           "concepts": [
             "value",
             "ddm"
@@ -337,6 +366,7 @@
           "id": "o8tEah7oZUw",
           "title": "Lecture 30 : Asset Allocation and Portfolio Strategies",
           "duration": 1741,
+          "clipStart": 24,
           "concepts": [
             "assetalloc",
             "rebalance"
@@ -353,6 +383,7 @@
           "id": "WDPtQMoBbI8",
           "title": "Lecture 31 : Exchange Traded Funds (ETFs)",
           "duration": 1697,
+          "clipStart": 24,
           "concepts": [
             "etf",
             "nav"
@@ -363,6 +394,7 @@
           "id": "Ls68pyYCfQk",
           "title": "Lecture 32 : Forming Portfolio with ETFs",
           "duration": 1804,
+          "clipStart": 24,
           "concepts": [
             "etf",
             "assetalloc"
@@ -373,6 +405,7 @@
           "id": "_Z5A_KW-OnQ",
           "title": "Lecture 33 : Forming Portfolio with ETFs (contd.)",
           "duration": 1596,
+          "clipStart": 24,
           "concepts": [
             "track",
             "rebalance"
@@ -383,6 +416,7 @@
           "id": "7LzHwkLYyJ4",
           "title": "Lecture 34 : Cryptocurrencies",
           "duration": 1627,
+          "clipStart": 24,
           "concepts": [
             "crypto",
             "key"
@@ -393,6 +427,7 @@
           "id": "JURcVaBPhHQ",
           "title": "Lecture 35 : Cryptocurrencies (contd.)",
           "duration": 1650,
+          "clipStart": 24,
           "concepts": [
             "key",
             "crypto"
@@ -409,6 +444,7 @@
           "id": "LaS5ZGT37jA",
           "title": "Lecture 36: Behavioral Anomalies in Investments",
           "duration": 1372,
+          "clipStart": 24,
           "concepts": [
             "loss",
             "anchor"
@@ -419,6 +455,7 @@
           "id": "o9it1NseESw",
           "title": "Lecture 37: Behavioral Anomalies in Investments (contd.)",
           "duration": 1854,
+          "clipStart": 24,
           "concepts": [
             "anchor",
             "loss"
@@ -429,6 +466,7 @@
           "id": "z7bQgCJBkqQ",
           "title": "Lecture 38: Portfolio Evaluation",
           "duration": 1753,
+          "clipStart": 24,
           "concepts": [
             "sharpe",
             "treynor"
@@ -439,6 +477,7 @@
           "id": "tC6iOa_V10s",
           "title": "Lecture 39: Portfolio Evaluation (contd.",
           "duration": 1792,
+          "clipStart": 24,
           "concepts": [
             "alpha",
             "track"
@@ -449,6 +488,7 @@
           "id": "DNUooi-JUqI",
           "title": "Lecture 40: Wrapping up.",
           "duration": 1284,
+          "clipStart": 24,
           "concepts": [
             "ips",
             "assetalloc"

@@ -6,12 +6,6 @@ import {timeLabel} from '../components/CourseSyllabus';
 import './courses.css';
 import './certificate.css';
 
-const institutes={
-  'IIT Madras':'madras',
-  'IIT Kharagpur':'kharagpur',
-  'IIT Kanpur':'kanpur',
-  'Chennai Mathematical Institute':'cmi',
-};
 const formatDate=iso=>new Intl.DateTimeFormat('en-GB',{day:'2-digit',month:'short',year:'numeric',timeZone:'Asia/Kolkata'}).format(new Date(iso));
 
 function Waves(){
@@ -30,15 +24,11 @@ function Waves(){
 }
 
 function Award({record}){
-  const logo=institutes[record.institute];
   const name=record.recipient.trim();
   const day=formatDate(record.issued_at);
   return <article className="award" aria-label="Certificate of Achievement">
     <div className="award-brand mg-brand"><img src="/assets/margdarshak-brand.png" alt="Margdarshak"/></div>
-    {record.institute && <div className="award-host">
-      {logo && <span className={'host-logo '+logo}><img src={'/assets/institutes/'+logo+'.png'} alt=""/></span>}
-      <div><span>Lecture source</span><strong>{record.institute}</strong></div>
-    </div>}
+    <div className="award-category">Vocational Skill Development</div>
     <div className="award-copy">
       <h1>Certificate of Achievement</h1>
       <p>This certificate is proudly presented to</p>
@@ -89,11 +79,11 @@ export default function Certificate(){
       : !record ? <p role="status">Checking the certificate record…</p>
       : <><section className="verify-summary">
         <BadgeCheck size={33} aria-hidden="true"/><h1>Course completion verified</h1>
-        <p>Issued by Margdarshak</p>
+        <p>Vocational skill development course · Issued by Margdarshak</p>
         <dl>{[['Learner',record.recipient],['Learner ID',record.learnerId],['Course',record.title],
           ['Course ID',record.courseId],['Completed',formatDate(record.issued_at)],['Quiz score',Math.floor(record.correct*100/record.questions)+'%'],
           ['Certificate ID',record.id]].map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
         <button className="cp-btn" aria-expanded={expanded} onClick={()=>setExpanded(x=>!x)}>{expanded?'Hide full certificate':'View full certificate'}</button>
-      </section><div className={expanded?'verify-full':'verify-collapsed'}><Award record={record}/></div><p className="award-caption">Margdarshak issued this certificate. The institution shown is the source of the lectures.</p></>}
+      </section><div className={expanded?'verify-full':'verify-collapsed'}><Award record={record}/></div><p className="award-caption">Scan the QR code to verify this certificate at marg-darshak.com.</p></>}
   </main><SiteFooter/></>;
 }

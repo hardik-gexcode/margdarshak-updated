@@ -55,9 +55,13 @@ module.exports = sources.map(({ bank, units, ...course }) => {
     ...course,
     syllabus: units.map(({ name, topic }) => ({ name, topic })),
     lectures: units.flatMap((unit, section) => unit.lectures.map(lecture => ({
-      id: lecture.id, title: lecture.title, duration: lecture.duration, section,
+      id: lecture.id, title: lecture.title, section,
+      // Public durations are lesson time. The media element seeks on the original clock.
+      duration: lecture.duration - (lecture.clipStart || 0) - (lecture.trimEnd || 0),
+      clipStart: lecture.clipStart || 0,
       mediaUrl: mediaUrl(course.source, lecture.recording),
-      ...(lecture.clipEnd && { clipEnd: true }),
+      ...((lecture.clipEnd || lecture.trimEnd) && { clipEnd: true }),
+      ...(lecture.headerCrops && { headerCrops: lecture.headerCrops }),
       ...(lecture.recordingCredit && { recordingCredit: lecture.recordingCredit }),
       questions: makeCheckpoint(lecture, banks[bank], vocabulary),
     }))),

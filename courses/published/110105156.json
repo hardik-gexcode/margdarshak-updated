@@ -17,6 +17,7 @@
           "id": "ghuj_EkrJgk",
           "title": "Lecture-01 : Introduction to Corporate Finance",
           "duration": 2160,
+          "clipStart": 27,
           "concepts": [
             "allocation",
             "wc"
@@ -27,6 +28,7 @@
           "id": "BIRZ5SEsoiA",
           "title": "Lecture-02 : Corporate Finance and Corporate Governance",
           "duration": 1530,
+          "clipStart": 27,
           "concepts": [
             "agency",
             "board"
@@ -37,6 +39,7 @@
           "id": "kDukuzwxx_I",
           "title": "Lecture-03 : Sources of Finance for a Firm",
           "duration": 1670,
+          "clipStart": 27,
           "concepts": [
             "debt",
             "equity"
@@ -47,6 +50,7 @@
           "id": "mTzrVZip5iY",
           "title": "Lecture-04 : Return and Risk",
           "duration": 2276,
+          "clipStart": 27,
           "concepts": [
             "hpr",
             "risk"
@@ -57,6 +61,7 @@
           "id": "yrLuCiFHHy0",
           "title": "Lecture-05 : Return, Risk and Portfolio Theory",
           "duration": 2734,
+          "clipStart": 27,
           "concepts": [
             "diversify",
             "system"
@@ -73,6 +78,7 @@
           "id": "d4VSp8XvhLI",
           "title": "Lecture-06 :Time Value of Money",
           "duration": 2487,
+          "clipStart": 27,
           "concepts": [
             "pv",
             "fv"
@@ -83,6 +89,7 @@
           "id": "DN7BTXPpibI",
           "title": "Lecture-07 : Valuation of Future Cash Flows",
           "duration": 2741,
+          "clipStart": 27,
           "concepts": [
             "pv",
             "annuity"
@@ -93,6 +100,7 @@
           "id": "14hWTlQiMSM",
           "title": "Lecture-08 : Valuation of Future Cash Flows (Cont.)",
           "duration": 1827,
+          "clipStart": 27,
           "concepts": [
             "fv",
             "pv"
@@ -103,6 +111,7 @@
           "id": "Ab1tOpe89nc",
           "title": "Lecture-09 : Valuation of Bonds",
           "duration": 1874,
+          "clipStart": 27,
           "concepts": [
             "coupon",
             "ytm"
@@ -113,6 +122,7 @@
           "id": "B8TZU9IitFY",
           "title": "Lecture-10 : Valuation of Stocks",
           "duration": 2238,
+          "clipStart": 27,
           "concepts": [
             "ddm",
             "equity"
@@ -129,6 +139,7 @@
           "id": "xy951WSRjsI",
           "title": "Lecture-11 : Capital Budgeting Decisions",
           "duration": 1861,
+          "clipStart": 27,
           "concepts": [
             "npv",
             "increment"
@@ -139,6 +150,7 @@
           "id": "Jr7BzRAMIRw",
           "title": "Lecture-12 : Capital Budgeting Decisions (Contd.)",
           "duration": 1656,
+          "clipStart": 27,
           "concepts": [
             "sunk",
             "increment"
@@ -149,6 +161,7 @@
           "id": "AVWMd-FCp1E",
           "title": "Lecture-13 : Capital Budgeting Techniques - I",
           "duration": 2147,
+          "clipStart": 27,
           "concepts": [
             "payback",
             "npv"
@@ -159,6 +172,7 @@
           "id": "RE-UhSX_laU",
           "title": "Lecture-14 : Capital Budgeting Techniques - II",
           "duration": 2031,
+          "clipStart": 27,
           "concepts": [
             "irr",
             "npv"
@@ -169,6 +183,7 @@
           "id": "kTeI6txhNzk",
           "title": "Lecture-15 : Capital Budgeting Techniques - III",
           "duration": 1850,
+          "clipStart": 27,
           "concepts": [
             "irr",
             "payback"
@@ -185,6 +200,7 @@
           "id": "FKieG_q_31w",
           "title": "Lecture-16 : Introduction to Cost of Capital",
           "duration": 2095,
+          "clipStart": 27,
           "concepts": [
             "wacc",
             "costeq"
@@ -195,6 +211,7 @@
           "id": "IF4Q502E4C4",
           "title": "Lecture-17 : Cost of Capital - I",
           "duration": 1929,
+          "clipStart": 27,
           "concepts": [
             "costeq",
             "beta"
@@ -205,6 +222,7 @@
           "id": "fxZ76AJjyhg",
           "title": "Lecture-18 : Cost of Capital - II",
           "duration": 1995,
+          "clipStart": 27,
           "concepts": [
             "taxshield",
             "wacc"
@@ -215,6 +233,7 @@
           "id": "sTCUZCtlUlA",
           "title": "Lecture-19 : Cost of Capital and Firm Value - I",
           "duration": 2475,
+          "clipStart": 27,
           "concepts": [
             "costeq",
             "capm"
@@ -225,6 +244,7 @@
           "id": "TjrI9Gc4YsE",
           "title": "Lecture-20 : Cost of Capital and Firm Value - II",
           "duration": 2146,
+          "clipStart": 27,
           "concepts": [
             "wacc",
             "npv"
@@ -241,6 +261,7 @@
           "id": "mWQh9izyUJg",
           "title": "Lecture-21 : Measures of Leverage",
           "duration": 2064,
+          "clipStart": 27,
           "concepts": [
             "opLev",
             "finLev"
@@ -251,6 +272,7 @@
           "id": "vsKmKNtoviw",
           "title": "Lecture-22 : Measures of Leverage (Contd.)",
           "duration": 2119,
+          "clipStart": 27,
           "concepts": [
             "finLev",
             "opLev"
@@ -261,6 +283,7 @@
           "id": "EvxU1UCUdCg",
           "title": "Lecture-23 : Theories of Capital Structure - I",
           "duration": 2110,
+          "clipStart": 27,
           "concepts": [
             "tradeoff",
             "taxshield"
@@ -271,6 +294,7 @@
           "id": "17GdwYf-nS4",
           "title": "Lecture-24 : Theories of Capital Structure - II",
           "duration": 1471,
+          "clipStart": 27,
           "concepts": [
             "peck",
             "tradeoff"
@@ -281,6 +305,7 @@
           "id": "UCNFra0MuTE",
           "title": "Lecture-25 : Practical Issues in Capital Structure",
           "duration": 1874,
+          "clipStart": 27,
           "concepts": [
             "debt",
             "agency"
@@ -297,6 +322,7 @@
           "id": "atMheylHIzg",
           "title": "Lecture-26 : Working Capital Management - I",
           "duration": 1852,
+          "clipStart": 27,
           "concepts": [
             "wc",
             "cycle"
@@ -307,6 +333,7 @@
           "id": "HeBn3aEuZ2I",
           "title": "Lecture-27 : Working Capital Management - II",
           "duration": 1753,
+          "clipStart": 27,
           "concepts": [
             "cycle",
             "receiv"
@@ -317,6 +344,7 @@
           "id": "2hjlZ7qy37Q",
           "title": "Lecture-28 : Measuring Liquidity - I",
           "duration": 2242,
+          "clipStart": 27,
           "concepts": [
             "current",
             "quick"
@@ -327,6 +355,7 @@
           "id": "63tZ7IM-FD0",
           "title": "Lecture-29 : Measuring Liquidity - II",
           "duration": 2152,
+          "clipStart": 27,
           "concepts": [
             "quick",
             "wc"
@@ -337,6 +366,7 @@
           "id": "CSzyJ7-iI-M",
           "title": "Lecture-30 : Inventory Management - I",
           "duration": 1911,
+          "clipStart": 27,
           "concepts": [
             "eoq",
             "reorder"
@@ -353,6 +383,7 @@
           "id": "EvGgxmG4jac",
           "title": "Lecture-31 : Inventory Management - II",
           "duration": 2187,
+          "clipStart": 27,
           "concepts": [
             "reorder",
             "eoq"
@@ -363,6 +394,7 @@
           "id": "ObJaabqWR3I",
           "title": "Lecture-32 : Inventory Management - III",
           "duration": 1725,
+          "clipStart": 27,
           "concepts": [
             "eoq",
             "cycle"
@@ -373,6 +405,7 @@
           "id": "4IsUciMpCMo",
           "title": "Lecture-33 : Credit Management - I",
           "duration": 2350,
+          "clipStart": 27,
           "concepts": [
             "terms",
             "receiv"
@@ -383,6 +416,7 @@
           "id": "LlUTtBQ576U",
           "title": "Lecture-34 : Credit Management - II",
           "duration": 1823,
+          "clipStart": 27,
           "concepts": [
             "bad",
             "receiv"
@@ -393,6 +427,7 @@
           "id": "q8F04HUtoZ4",
           "title": "Lecture-35 : Credit Management - III",
           "duration": 2202,
+          "clipStart": 27,
           "concepts": [
             "bad",
             "terms"
@@ -409,6 +444,7 @@
           "id": "a3Zo6whDuy0",
           "title": "Lecture-36 : Dividend Decisions - I",
           "duration": 2050,
+          "clipStart": 27,
           "concepts": [
             "payout",
             "retain"
@@ -419,6 +455,7 @@
           "id": "guz9houDUlQ",
           "title": "Lecture-37 : Dividend Decisions - II",
           "duration": 1975,
+          "clipStart": 27,
           "concepts": [
             "retain",
             "residual"
@@ -429,6 +466,7 @@
           "id": "D8cq9yEZZI0",
           "title": "Lecture-38 : Applications of Dividend Theories - I",
           "duration": 1912,
+          "clipStart": 27,
           "concepts": [
             "residual",
             "payout"
@@ -439,6 +477,7 @@
           "id": "cJ0wda04YbM",
           "title": "Lecture-39 : Applications of Dividend Theories - II",
           "duration": 1911,
+          "clipStart": 27,
           "concepts": [
             "ddm",
             "payout"
@@ -449,6 +488,7 @@
           "id": "zRDiZ7YAfl8",
           "title": "Lecture-40 : Some Issues in Corporate Finance",
           "duration": 1675,
+          "clipStart": 27,
           "concepts": [
             "buyback",
             "agency"

@@ -17,6 +17,7 @@
           "id": "YfOdBx4WY7E",
           "title": "Lecture 1 : Introduction",
           "duration": 1707,
+          "clipStart": 13,
           "concepts": [
             "alg",
             "pseudo"
@@ -27,6 +28,7 @@
           "id": "5AHRXOtn9bY",
           "title": "Lecture 2: Idea of Algorithms",
           "duration": 1667,
+          "clipStart": 13,
           "concepts": [
             "alg",
             "base"
@@ -37,6 +39,7 @@
           "id": "O8vPR3zh5go",
           "title": "Lecture 3: Flow Chart and Pseudocode",
           "duration": 1936,
+          "clipStart": 13,
           "concepts": [
             "flow",
             "pseudo"
@@ -47,6 +50,7 @@
           "id": "IdXrCPzNnkU",
           "title": "Lecture 4 : Introduction to Programming Language Concepts",
           "duration": 2080,
+          "clipStart": 13,
           "concepts": [
             "compiler",
             "interp"
@@ -57,6 +61,7 @@
           "id": "PwWuOFYH92U",
           "title": "Lecture 5 : Variables and Memory",
           "duration": 2012,
+          "clipStart": 13,
           "concepts": [
             "var",
             "type"
@@ -73,6 +78,7 @@
           "id": "vzkcKq1e_yw",
           "title": "Lecture 6 : Types of Software and Compilers",
           "duration": 1916,
+          "clipStart": 13,
           "concepts": [
             "compiler",
             "include"
@@ -83,6 +89,7 @@
           "id": "IoT0zP4YlMk",
           "title": "Lecture 7: Introduction to C Programming Language",
           "duration": 1850,
+          "clipStart": 13,
           "concepts": [
             "type",
             "compiler"
@@ -93,6 +100,7 @@
           "id": "TZ_FrgbHqGk",
           "title": "Lecture 8 : Variables and Variable Types in C",
           "duration": 1775,
+          "clipStart": 13,
           "concepts": [
             "var",
             "type"
@@ -103,6 +111,7 @@
           "id": "r0TLaa3KIvI",
           "title": "Lecture 9 : Introducing Functions",
           "duration": 1717,
+          "clipStart": 13,
           "concepts": [
             "func",
             "param"
@@ -113,6 +122,7 @@
           "id": "icRUk3s4RWY",
           "title": "Lecture 10 : Address and Content of Variables and Types",
           "duration": 1971,
+          "clipStart": 13,
           "concepts": [
             "addr",
             "deref"
@@ -129,6 +139,7 @@
           "id": "L2oataK7F10",
           "title": "Lecture 11 : Assignment Statement and Operators in C",
           "duration": 1823,
+          "clipStart": 13,
           "concepts": [
             "assign",
             "mod"
@@ -139,6 +150,7 @@
           "id": "s4EiG4RXwyU",
           "title": "Lecture 12 : Arithmetic Expressions and Relational Expressions",
           "duration": 1867,
+          "clipStart": 13,
           "concepts": [
             "cmp",
             "type"
@@ -149,6 +161,7 @@
           "id": "EdSNJzpViYU",
           "title": "Lecture 13 : Logical Operators and Change in Control Flow",
           "duration": 1648,
+          "clipStart": 13,
           "concepts": [
             "short",
             "bool"
@@ -159,6 +172,7 @@
           "id": "K538VFFmFGc",
           "title": "Lecture 14 : Use of Logical Operators in Branching",
           "duration": 1929,
+          "clipStart": 13,
           "concepts": [
             "branch",
             "short"
@@ -169,6 +183,7 @@
           "id": "HyDpW7Al6_E",
           "title": "Lecture 15 : Branching : IF - ELSE Statement",
           "duration": 1713,
+          "clipStart": 13,
           "concepts": [
             "else",
             "branch"
@@ -185,6 +200,7 @@
           "id": "wy5lKE2MO3E",
           "title": "Lecture 16: IF-ELSE Statement (Contd.)",
           "duration": 2004,
+          "clipStart": 13,
           "concepts": [
             "branch",
             "else"
@@ -195,6 +211,7 @@
           "id": "0g82dDC-mtc",
           "title": "Lecture 17: Switch statement",
           "duration": 1573,
+          "clipStart": 13,
           "concepts": [
             "switch",
             "break"
@@ -205,6 +222,7 @@
           "id": "pU2Nvsa_9zc",
           "title": "Lecture 18: Switch Statement (Contd.) and Introduction to Loops",
           "duration": 1607,
+          "clipStart": 13,
           "concepts": [
             "switch",
             "loop"
@@ -215,6 +233,7 @@
           "id": "d1EHD8RoLDQ",
           "title": "Lecture 19: Implementing Repetitions (Loops)",
           "duration": 1878,
+          "clipStart": 13,
           "concepts": [
             "loop",
             "counter"
@@ -225,6 +244,7 @@
           "id": "bvyoggXub2Y",
           "title": "Lecture 20: Implementation of Loops with for Statement (Contd.)",
           "duration": 1860,
+          "clipStart": 13,
           "concepts": [
             "counter",
             "invariant"
@@ -241,6 +261,7 @@
           "id": "5xJ1GXTa7IU",
           "title": "Lecture 21: For Statement (Contd.)",
           "duration": 1646,
+          "clipStart": 13,
           "concepts": [
             "loop",
             "counter"
@@ -251,6 +272,7 @@
           "id": "AhW0HMY-VsI",
           "title": "Lecture 22: Example of If-Else",
           "duration": 2080,
+          "clipStart": 13,
           "concepts": [
             "cmp",
             "branch"
@@ -261,6 +283,7 @@
           "id": "dC-b_yT0kRE",
           "title": "Lecture 23 : Example of Loops",
           "duration": 1672,
+          "clipStart": 13,
           "concepts": [
             "accum",
             "counter"
@@ -271,6 +294,7 @@
           "id": "CBZQcJstwkM",
           "title": "Lecture 24 : Example of Loops (Contd.)",
           "duration": 1913,
+          "clipStart": 13,
           "concepts": [
             "loop",
             "invariant"
@@ -281,6 +305,7 @@
           "id": "VwkGHFYU6Y0",
           "title": "Lecture 25 : Example of Loops (Contd.), Use of FOR Loops",
           "duration": 1824,
+          "clipStart": 13,
           "concepts": [
             "counter",
             "accum"
@@ -297,6 +322,7 @@
           "id": "I9828WOCEMg",
           "title": "Lecture 26: Introduction to Arrays",
           "duration": 1653,
+          "clipStart": 13,
           "concepts": [
             "array",
             "index"
@@ -307,6 +333,7 @@
           "id": "K92Nl2WT_AU",
           "title": "Lecture 27: Arrays (Contd.)",
           "duration": 1727,
+          "clipStart": 13,
           "concepts": [
             "index",
             "bound"
@@ -317,6 +344,7 @@
           "id": "TV88Pkjt8yo",
           "title": "Lecture 28: Arrays (Contd.)",
           "duration": 1872,
+          "clipStart": 13,
           "concepts": [
             "bound",
             "array"
@@ -327,6 +355,7 @@
           "id": "50kKQUQc1Qs",
           "title": "Lecture 29: Program using Arrays",
           "duration": 1812,
+          "clipStart": 13,
           "concepts": [
             "traverse",
             "counter"
@@ -337,6 +366,7 @@
           "id": "kFGoxwThL4k",
           "title": "Lecture 30: Array Problem",
           "duration": 1703,
+          "clipStart": 13,
           "concepts": [
             "array",
             "accum"
@@ -353,6 +383,7 @@
           "id": "MJEUNhG7nKM",
           "title": "Lecture 31 : Linear Search",
           "duration": 2051,
+          "clipStart": 13,
           "concepts": [
             "linear",
             "traverse"
@@ -363,6 +394,7 @@
           "id": "V7AZuMuJmXY",
           "title": "Lecture 32 : Character Array and Strings",
           "duration": 2366,
+          "clipStart": 13,
           "concepts": [
             "stringC",
             "array"
@@ -373,6 +405,7 @@
           "id": "rcGeNl95Gv4",
           "title": "Lecture 33 : String Operations",
           "duration": 1968,
+          "clipStart": 13,
           "concepts": [
             "stringC",
             "bound"
@@ -383,6 +416,7 @@
           "id": "TXcz8FTulzY",
           "title": "Lecture 34 : 2-D Array Operation",
           "duration": 1592,
+          "clipStart": 13,
           "concepts": [
             "matrix",
             "index"
@@ -393,6 +427,7 @@
           "id": "JenkXelhImM",
           "title": "Lecture 35 : Introducing Functions",
           "duration": 2006,
+          "clipStart": 13,
           "concepts": [
             "func",
             "param"
@@ -409,6 +444,7 @@
           "id": "zUzEbLdt8zU",
           "title": "Lecture 36: More on Functions",
           "duration": 1928,
+          "clipStart": 13,
           "concepts": [
             "func",
             "proto"
@@ -419,6 +455,7 @@
           "id": "AJvCmpt1UU8",
           "title": "Lecture 37: Function (Contd.)",
           "duration": 2091,
+          "clipStart": 13,
           "concepts": [
             "param",
             "value"
@@ -429,6 +466,7 @@
           "id": "KA9_qTv-_mU",
           "title": "Lecture 38: Scanf and Printf Functions; Function Prototype",
           "duration": 1800,
+          "clipStart": 13,
           "concepts": [
             "format",
             "proto"
@@ -439,6 +477,7 @@
           "id": "1iwmwEJhcMw",
           "title": "Lecture 39 : Parameter Passing in Function Revision",
           "duration": 2317,
+          "clipStart": 13,
           "concepts": [
             "value",
             "pointer"
@@ -449,6 +488,7 @@
           "id": "Zh6bljd5IZU",
           "title": "Lecture 40: Parameter Passing in Function Revision (Contd.)",
           "duration": 2241,
+          "clipStart": 13,
           "concepts": [
             "deref",
             "addr"
@@ -465,6 +505,7 @@
           "id": "i4SXFn4Ra-g",
           "title": "Lecture 41: Substitution of # include and Macro",
           "duration": 1886,
+          "clipStart": 13,
           "concepts": [
             "macro",
             "include"
@@ -475,6 +516,7 @@
           "id": "Gb7p_ztmfac",
           "title": "Lecture 42: \"search\" as a function",
           "duration": 1782,
+          "clipStart": 13,
           "concepts": [
             "linear",
             "func"
@@ -485,6 +527,7 @@
           "id": "FTYgwvFpfP8",
           "title": "Lecture 43: Binary Search",
           "duration": 1643,
+          "clipStart": 13,
           "concepts": [
             "binary",
             "bound"
@@ -495,13 +538,15 @@
           "id": "SSYiEDSUTGM",
           "title": "Lecture 44: Binary Search (Contd.)",
           "duration": 1975,
+          "clipStart": 7,
+          "trimEnd": 3,
           "concepts": [
             "binary",
             "invariant"
           ],
           "recordingCredit": {
             "title": "Linear and Binary Search Analysis",
-            "by": "IIT Madras · Programming, Data Structures and Algorithms using C",
+            "by": "Programming, Data Structures and Algorithms using C",
             "source": "https://nptel.ac.in/courses/106106127/lesson/35133"
           },
           "recording": "106106127/mod01lec30.mp4"
@@ -510,6 +555,7 @@
           "id": "K4qXMLItABI",
           "title": "Lecture 45: Sorting Methods",
           "duration": 1868,
+          "clipStart": 13,
           "concepts": [
             "stable",
             "selectsort"
@@ -526,6 +572,7 @@
           "id": "CATsie6bnfI",
           "title": "Lecture 46: Bubble Sort (Contd.)",
           "duration": 1855,
+          "clipStart": 13,
           "concepts": [
             "bubble",
             "stable"
@@ -536,6 +583,7 @@
           "id": "R0dYN6dhceo",
           "title": "Lecture 47: Use of Pointer in Function : Context Bubble Sort",
           "duration": 1346,
+          "clipStart": 13,
           "concepts": [
             "pointer",
             "deref"
@@ -546,6 +594,7 @@
           "id": "B4FssFvhTxk",
           "title": "Lecture 48: Arrays at Strings",
           "duration": 2188,
+          "clipStart": 13,
           "concepts": [
             "stringC",
             "index"
@@ -556,6 +605,7 @@
           "id": "u76TKIMeMg0",
           "title": "Lecture 49: Data Representation",
           "duration": 1788,
+          "clipStart": 13,
           "concepts": [
             "bit",
             "type"
@@ -566,6 +616,7 @@
           "id": "vEJW98rD-Ok",
           "title": "Lecture 50: Bisection Method",
           "duration": 2144,
+          "clipStart": 13,
           "concepts": [
             "bisect",
             "invariant"
@@ -582,6 +633,7 @@
           "id": "GPShB3gFuy8",
           "title": "Lecture 51 : Interpolation",
           "duration": 1580,
+          "clipStart": 13,
           "concepts": [
             "interpol",
             "bisect"
@@ -592,6 +644,7 @@
           "id": "AthLVbMeRLI",
           "title": "Lecture 52 : Trapezoidal Rule and Runge-Kutta Method",
           "duration": 1838,
+          "clipStart": 13,
           "concepts": [
             "trap",
             "rk"
@@ -602,6 +655,7 @@
           "id": "LoIe_9cTtPE",
           "title": "Lecture 53 : Recursion",
           "duration": 1641,
+          "clipStart": 13,
           "concepts": [
             "recur",
             "base"
@@ -612,6 +666,7 @@
           "id": "6ZAitmMODIE",
           "title": "Lecture 54 : Recursion(Contd.)",
           "duration": 1118,
+          "clipStart": 13,
           "concepts": [
             "base",
             "stack"
@@ -622,6 +677,7 @@
           "id": "kDDd7AmXq1w",
           "title": "Lecture 55 : Structure",
           "duration": 1638,
+          "clipStart": 13,
           "concepts": [
             "struct",
             "type"
@@ -638,6 +694,7 @@
           "id": "PFebR3CbftE",
           "title": "Lecture 56 : Structure (Contd.)",
           "duration": 1586,
+          "clipStart": 13,
           "concepts": [
             "struct",
             "array"
@@ -648,6 +705,7 @@
           "id": "nC_egkQnbJE",
           "title": "Lecture 57 : Structure with typedef",
           "duration": 1549,
+          "clipStart": 13,
           "concepts": [
             "typedef",
             "struct"
@@ -658,6 +716,7 @@
           "id": "Z_0xXmOgYtY",
           "title": "Lecture 58 : Pointer",
           "duration": 1677,
+          "clipStart": 13,
           "concepts": [
             "pointer",
             "addr"
@@ -668,6 +727,7 @@
           "id": "nAGjoysNM4s",
           "title": "Lecture 59 : Pointer (Contd.)",
           "duration": 1538,
+          "clipStart": 13,
           "concepts": [
             "deref",
             "pointer"
@@ -678,6 +738,7 @@
           "id": "j5oy2Lwo9Ug",
           "title": "Lecture 60 : Pointer in Structures",
           "duration": 1464,
+          "clipStart": 13,
           "concepts": [
             "struct",
             "pointer"
@@ -688,6 +749,7 @@
           "id": "u60YRSB2isQ",
           "title": "Lecture 61 : Dynamic Allocation and File",
           "duration": 2193,
+          "clipStart": 13,
           "concepts": [
             "malloc",
             "file"

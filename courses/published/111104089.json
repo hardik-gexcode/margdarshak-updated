@@ -17,6 +17,8 @@
           "id": "732bzOEhQpM",
           "title": "Basic Probability",
           "duration": 2289,
+          "clipStart": 14,
+          "trimEnd": 32,
           "concepts": [
             "event",
             "cond"
@@ -27,6 +29,8 @@
           "id": "olYxcBhR9yM",
           "title": "Interesting Problems In Probability",
           "duration": 2291,
+          "clipStart": 14,
+          "trimEnd": 32,
           "concepts": [
             "bayes",
             "cond"
@@ -37,6 +41,8 @@
           "id": "MLsDzBx1LB4",
           "title": "Random variables,distribution function and independence",
           "duration": 2730,
+          "clipStart": 14,
+          "trimEnd": 32,
           "concepts": [
             "rv",
             "cdf"
@@ -47,6 +53,8 @@
           "id": "xR6dz1MVWUs",
           "title": "Chebyshev inequality, Borel-Cantelli Lemmas and related issues",
           "duration": 2205,
+          "clipStart": 14,
+          "trimEnd": 32,
           "concepts": [
             "cheb",
             "borel"
@@ -57,6 +65,8 @@
           "id": "fzj23m241m0",
           "title": "Law of Large Number and Central Limit Theorem",
           "duration": 2078,
+          "clipStart": 14,
+          "trimEnd": 32,
           "concepts": [
             "lln",
             "clt"
@@ -73,6 +83,8 @@
           "id": "jD0EYKJ9mig",
           "title": "Conditional Expectation-I",
           "duration": 2077,
+          "clipStart": 14,
+          "trimEnd": 32,
           "concepts": [
             "ce",
             "cond"
@@ -83,6 +95,8 @@
           "id": "WV_Iz5o1qGQ",
           "title": "Conditional Expectation-II",
           "duration": 1873,
+          "clipStart": 14,
+          "trimEnd": 32,
           "concepts": [
             "tower",
             "fil"
@@ -93,6 +107,8 @@
           "id": "qTg0mqxuGeA",
           "title": "Martingales",
           "duration": 2147,
+          "clipStart": 14,
+          "trimEnd": 32,
           "concepts": [
             "mart",
             "ce"
@@ -103,6 +119,8 @@
           "id": "4-Tas6Uw_OQ",
           "title": "Brownian Motion-I",
           "duration": 1893,
+          "clipStart": 14,
+          "trimEnd": 32,
           "concepts": [
             "brown",
             "inc"
@@ -113,6 +131,8 @@
           "id": "8aesZvl_P_k",
           "title": "Brownian Motion-II",
           "duration": 2296,
+          "clipStart": 14,
+          "trimEnd": 32,
           "concepts": [
             "inc",
             "fil"
@@ -129,6 +149,8 @@
           "id": "-MMnSlhGGTg",
           "title": "Brownian Motion-III",
           "duration": 1652,
+          "clipStart": 14,
+          "trimEnd": 32,
           "concepts": [
             "quad",
             "brown"
@@ -139,6 +161,8 @@
           "id": "jwCJHvY13X8",
           "title": "Ito Integral-I",
           "duration": 2025,
+          "clipStart": 14,
+          "trimEnd": 32,
           "concepts": [
             "ito",
             "adapt"
@@ -149,6 +173,8 @@
           "id": "tRAI_2NAZ_A",
           "title": "Ito Integral-II",
           "duration": 2416,
+          "clipStart": 14,
+          "trimEnd": 32,
           "concepts": [
             "iso",
             "ito"
@@ -159,6 +185,8 @@
           "id": "6Ao6uGACt3w",
           "title": "Ito Calculus-I",
           "duration": 1625,
+          "clipStart": 14,
+          "trimEnd": 32,
           "concepts": [
             "formula",
             "quad"
@@ -169,6 +197,8 @@
           "id": "twEcP-Honvs",
           "title": "Ito Calculus-II",
           "duration": 1717,
+          "clipStart": 14,
+          "trimEnd": 32,
           "concepts": [
             "drift",
             "diff"
@@ -185,6 +215,8 @@
           "id": "cE-oiSelriU",
           "title": "Ito Integral In Higher Dimension",
           "duration": 1725,
+          "clipStart": 14,
+          "trimEnd": 32,
           "concepts": [
             "cov",
             "ito"
@@ -195,6 +227,8 @@
           "id": "FnVdQoSK9AI",
           "title": "Application to Ito Integral I",
           "duration": 1623,
+          "clipStart": 14,
+          "trimEnd": 32,
           "concepts": [
             "iso",
             "adapt"
@@ -205,6 +239,8 @@
           "id": "17EzaTzgLPI",
           "title": "Application to Ito Integral II",
           "duration": 2009,
+          "clipStart": 14,
+          "trimEnd": 32,
           "concepts": [
             "gbm",
             "formula"
@@ -215,6 +251,8 @@
           "id": "mPXBbQDWJWg",
           "title": "Black Scholes Formula I",
           "duration": 1953,
+          "clipStart": 14,
+          "trimEnd": 32,
           "concepts": [
             "rep",
             "delta"
@@ -225,6 +263,8 @@
           "id": "ywp0kQJHY2E",
           "title": "Black Scholes Formula II",
           "duration": 2546,
+          "clipStart": 14,
+          "trimEnd": 32,
           "concepts": [
             "discount",
             "call"

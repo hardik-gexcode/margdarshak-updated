@@ -375,8 +375,16 @@ app.get('/district',(req,res)=>res.redirect('/admin'));
 // React static files (js/css/media) — only after landing route is registered
 app.use(express.static(BUILD));
 
+// Printed QR codes from the original production hostname still resolve to the same record.
+app.get('/verify/:id', (req,res) => {
+  if (req.hostname === 'margdarshak-updated.vercel.app') {
+    return res.redirect(302,'https://marg-darshak.com/verify/'+encodeURIComponent(req.params.id));
+  }
+  res.sendFile(path.join(BUILD,'index.html'));
+});
+
 // React app routes — these serve React's index.html (NOT the landing page)
-['/learner.html', '/reset-password', '/auth', '/analyze', '/roadmap', '/market', '/chat', '/badges', '/profile', '/courses', '/courses/:course', '/verify/:id'].forEach(r =>
+['/learner.html', '/reset-password', '/auth', '/analyze', '/roadmap', '/market', '/chat', '/badges', '/profile', '/courses', '/courses/:course'].forEach(r =>
   app.get(r, (req, res) => res.sendFile(path.join(BUILD, 'index.html')))
 );
 
