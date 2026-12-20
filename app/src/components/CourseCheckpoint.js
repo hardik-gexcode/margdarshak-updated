@@ -43,7 +43,7 @@ export default function CourseCheckpoint({ courseId, lecture, onProgress, onClos
       <button className="cp-btn" disabled={busy}>{busy ? 'Saving…' : 'Submit answers'}</button>
     </form> : <div className="cp-result" role="status"><CheckCircle2 size={34}/><h3>{result} of {lecture.questionCount} correct</h3>
       <p>Your best attempt counts toward your course score.</p>
-      <div className="cp-buttons">{certificate && <Link className="cp-btn" to={'/verify/'+certificate}>View your certificate</Link>}<button className={certificate ? 'cp-btn secondary' : 'cp-btn'} onClick={onNext || onClose}>{onNext ? 'Next lecture' : 'Back to course'}</button>
+      <div className="cp-buttons">{certificate && <Link reloadDocument className="cp-btn" to={'/verify/'+certificate}>View your certificate</Link>}<button className={certificate ? 'cp-btn secondary' : 'cp-btn'} onClick={onNext || onClose}>{onNext ? 'Next lecture' : 'Back to course'}</button>
       {result < lecture.questionCount && <button className="cp-btn secondary" onClick={() => { setResult(null); setAnswers({}); }}>Try again</button>}</div>
     </div>}
   </dialog>;

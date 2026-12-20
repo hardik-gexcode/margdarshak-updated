@@ -75,7 +75,7 @@ function CourseProgress({ course }) {
       <div><span>Quiz score <b>{percent(correct, questions)}%</b></span><progress max={questions} value={correct}/><small>{correct} of {questions} questions correct</small></div>
       <div><span>Checkpoints <b>{submitted}/{count}</b></span><progress max={count} value={submitted}/><small>{course.ended} of {count} lectures finished</small></div>
     </div>
-    {certificateId ? <Link className="cp-btn" to={'/verify/' + certificateId}>View certificate <ArrowRight size={15}/></Link>
+    {certificateId ? <Link reloadDocument className="cp-btn" to={'/verify/' + certificateId}>View certificate <ArrowRight size={15}/></Link>
       : <p>Reach the end of each lecture, submit every checkpoint and score at least 80% overall. Each completed lecture counts once for its full duration.</p>}
   </section>;
 }

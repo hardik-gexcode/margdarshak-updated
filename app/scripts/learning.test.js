@@ -41,23 +41,61 @@ async function open(t,route,api,session=false){
   return {w,wait};
 }
 
-test('public certificate shows the right learner, course and QR without an institute badge',async t=>{
+async function verificationServer(t, lookup, timeoutMs){
+  const app=require('express')();
+  const {registerVerification}=require('../../courses/verification');
+  registerVerification(app,lookup,timeoutMs);
+  const server=app.listen(0,'127.0.0.1');
+  await new Promise(resolve=>server.once('listening',resolve));
+  t.after(()=>new Promise(resolve=>server.close(resolve)));
+  return (route,options)=>fetch('http://127.0.0.1:'+server.address().port+route,options);
+}
+
+test('QR scan shows a verified learner, course and QR without loading the app or running scripts',async t=>{
   const id='12345678-1234-1234-1234-123456789012';
-  const {w,wait}=await open(t,'/verify/'+id,url=>{
-    assert.equal(url,'/api/certificates/'+id);
-    return {id,learnerId:'MG-1234-1234-1234',recipient:'Example Learner',courseId:'106105171',
-      title:catalog[0].title,correct:93,questions:100,total:20000,issued_at:'2026-10-20',
-      institute:'IIT Kharagpur'};
-  });
-  const summary=await wait('.verify-summary');
+  const record={id,learnerId:'MG-1234-1234-1234',recipient:'Example Learner <img onerror=alert(1)>',courseId:'106105171',
+    title:catalog[0].title,correct:93,questions:100,total:20000,issued_at:'2026-10-20',
+    started_at:'invalid',topics:'A & B <script>alert(1)</script>',institute:'IIT Kharagpur'};
+  const get=await verificationServer(t,async key=>key===id?record:null);
+  const result=await get('/verify/'+id+'/?scan=1');
+  assert.equal(result.status,200);
+  assert.match(result.headers.get('cache-control'),/no-store/);
+  assert.match(result.headers.get('x-robots-tag'),/noindex/);
+  const html=await result.text();
+  const {window:w}=new JSDOM(html);
+  t.after(()=>w.close());
+  const summary=w.document.querySelector('.verify-summary');
   assert.match(summary.textContent,/Example Learner.*MG-1234-1234-1234/);
-  summary.querySelector('button').click();
-  const award=await wait('.verify-full .award');
+  assert.ok(summary.textContent.includes(record.title));
+  assert.ok(summary.textContent.includes('93%'));
+  assert.equal(summary.querySelector('a').getAttribute('href'),'#certificate');
+  assert.equal(w.document.querySelectorAll('script[src],link[rel=stylesheet],[onerror],#root').length,0);
+  const award=w.document.querySelector('#certificate .award');
   assert.ok(award.textContent.includes(catalog[0].title));
   assert.ok(award.querySelector('.award-brand img'));
-  assert.equal(award.querySelector('.award-qr').getAttribute('src'),'/api/certificates/'+id+'/qr');
+  const qr=award.querySelector('.award-qr').getAttribute('src');
+  const expected=await require('qrcode').toString('https://marg-darshak.com/verify/'+id,
+    {type:'svg',margin:4,errorCorrectionLevel:'M'});
+  assert.equal(qr,'data:image/svg+xml;base64,'+Buffer.from(expected).toString('base64'));
   assert.equal(award.querySelectorAll('img').length,2);
+  assert.equal(award.querySelectorAll('script').length,0);
   assert.doesNotMatch(w.document.body.textContent,/\bIIT\b|NPTEL|Lecture source|institution shown/i);
+});
+
+test('unknown or incomplete QR codes and storage failures always give readable, distinct responses',async t=>{
+  const get=await verificationServer(t,async id=>{
+    if(id==='down')throw Error('private error');
+    if(id==='slow')return new Promise(()=>{});
+    return null;
+  },30);
+  for(const [id,status] of [['',404],['unknown',404],['down',503],['slow',503]]){
+    const result=await get('/verify/'+id);
+    assert.equal(result.status,status);
+    const html=await result.text();
+    assert.match(html,/role="alert"/);
+    assert.match(html,status===404?/No Margdarshak certificate/:/Try again/);
+    assert.doesNotMatch(html,/Course completion verified|private error|id="root"/);
+  }
 });
 
 test('all nine cards are vocational courses with no institutional claims',async t=>{

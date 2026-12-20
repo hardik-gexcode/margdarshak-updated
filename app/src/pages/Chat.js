@@ -99,7 +99,7 @@ function Panel({compact=false}) {
       </div>}
       {messages.map((m,i)=><div key={i} className={m.question?'mg-question':'mg-answer'}>
         {m.question || m.reply}
-        {m.links?.map(a=><Link key={a.to} to={a.to} reloadDocument={['/contact','/terms','/refunds','/privacy'].includes(a.to)} onClick={close}>{a.label}<ArrowRight size={14}/></Link>)}
+        {m.links?.map(a=><Link key={a.to} to={a.to} reloadDocument={a.to.startsWith('/verify/')||['/contact','/terms','/refunds','/privacy'].includes(a.to)} onClick={close}>{a.label}<ArrowRight size={14}/></Link>)}
       </div>)}
       {busy && <div role="status" className="mg-thinking">Checking…</div>}
       {!busy && last?.suggestions && <div className="mg-follow">{last.suggestions.map(q=><button key={q} onClick={()=>ask(q)}>{q}</button>)}</div>}

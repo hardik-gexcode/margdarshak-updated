@@ -402,13 +402,8 @@ app.get('/district',(req,res)=>res.redirect('/admin'));
 // React static files (js/css/media) — only after landing route is registered
 app.use(express.static(BUILD));
 
-// Printed QR codes from the original production hostname still resolve to the same record.
-app.get('/verify/:id', (req,res) => {
-  if (req.hostname === 'margdarshak-updated.vercel.app') {
-    return res.redirect(302,'https://marg-darshak.com/verify/'+encodeURIComponent(req.params.id));
-  }
-  res.sendFile(path.join(BUILD,'index.html'));
-});
+// Scanners may block scripts, cookies and the learner app's secondary requests.
+require('./courses/verification').registerVerification(app, courses.findCertificate);
 
 // React app routes — these serve React's index.html (NOT the landing page)
 ['/learner.html', '/reset-password', '/auth', '/analyze', '/roadmap', '/market', '/chat', '/badges', '/profile','/agni-lab','/agni-meter'].forEach(r =>

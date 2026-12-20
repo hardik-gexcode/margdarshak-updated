@@ -1,6 +1,6 @@
 const express = require('express');
 const { randomUUID } = require('crypto');
-const QRCode = require('qrcode');
+const {certificateQR} = require('./verification');
 const catalog = require('./catalog');
 // Earlier short courses use the same recordings and cuts as the full catalog.
 const nativeByLecture = new Map(catalog.flatMap(c => c.lectures.map(l => [l.id, l])));
@@ -248,21 +248,26 @@ function courseRoutes(db, auth, now = Date.now, published = catalog, billing = r
     if (!result) return res.status(403).json({ error: 'Finish the video to open its checkpoint.' });
     res.json(result);
   });
-  router.get('/certificates/:id', async (req, res) => {
-    const record = await publicRecord.get(req.params.id);
-    if (!record) return res.status(404).json({ error: 'No Margdarshak certificate matches this ID.' });
+  // The API and QR landing page both expose only the public certificate fields.
+  router.findCertificate = async certificateId => {
+    const record = await publicRecord.get(certificateId);
+    if (!record) return null;
     const {course:id,learner,watched,...result}=record;
     const course=[...published,...legacy].find(c=>c.id===id);
-    res.json({...result,learnerId:learnerId(learner),courseId:publicId(id),
-      topics:result.topics||(course?topicsFor(course):'')});
+    return {...result,learnerId:learnerId(learner),courseId:publicId(id),
+      topics:result.topics||(course?topicsFor(course):'')};
+  };
+  router.get('/certificates/:id', async (req, res) => {
+    const record = await router.findCertificate(req.params.id);
+    if (!record) return res.status(404).json({ error: 'No Margdarshak certificate matches this ID.' });
+    res.json(record);
   });
   router.get('/certificates/:id/qr', async (req, res, next) => {
     const record = await publicRecord.get(req.params.id);
     if (!record) return res.status(404).end();
     try {
       // A printed certificate must remain verifiable across deployments and host aliases.
-      const url = 'https://marg-darshak.com/verify/' + encodeURIComponent(record.id);
-      const svg = await QRCode.toString(url, { type: 'svg', margin: 4, errorCorrectionLevel: 'M' });
+      const svg = await certificateQR(record.id);
       res.type('image/svg+xml').send(svg);
     } catch (error) { next(error); }
   });
