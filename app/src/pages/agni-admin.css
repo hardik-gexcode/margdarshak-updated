@@ -1,0 +1,11 @@
+.adm .aga-panel{margin-bottom:18px;padding:14px 20px}
+.adm .aga-panel>button{width:100%;text-align:left;justify-content:flex-start}.aga-panel>button span{margin-left:auto;font-size:22px}
+.aga-controls,.aga-edit,.aga-result{display:flex;flex-wrap:wrap;align-items:end;gap:12px;margin:16px 0}
+.aga select,.aga textarea{background:white;border:1px solid #d6dce4;font:inherit;color:#1d3246;padding:11px;border-radius:9px;width:100%;min-width:0}
+.aga-controls select{max-width:480px}
+.aga label{display:grid;gap:5px;font-size:13px;font-weight:650}
+.aga-edit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.aga-edit label:nth-child(n+5){grid-column:1/-1}
+.aga-result{border-top:1px solid #e1e5ed;padding-top:16px}.aga-result>div{flex:1 1 210px;overflow-wrap:anywhere}
+.aga-result label:first-of-type{width:95px}.aga-result small{display:block}.aga p{margin:10px 0}
+@media(max-width:650px){.aga-edit{grid-template-columns:1fr}.aga-result>div{flex-basis:100%}}

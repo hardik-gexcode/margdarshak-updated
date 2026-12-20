@@ -31,8 +31,11 @@ async function checkStorage(file,phase){
   const client=createClient({url:pathToFileURL(file).href});
   try {
     const db=storage(client),auth=()=>{};
+    db.exec("CREATE TABLE IF NOT EXISTS users (id TEXT PRIMARY KEY, xp INTEGER DEFAULT 0, level INTEGER DEFAULT 1, badges TEXT DEFAULT '[]'); INSERT OR IGNORE INTO users(id) VALUES('learner');");
     const billing=payments(db,auth,{});
     const courses=courseRoutes(db,auth,Date.now,undefined,billing);
+    require('./courses/rewards').install(db);
+    require('./agni').publicRoutes(db,auth);
     const budget=dailyBudget(db,{AI_DAILY_PER_LEARNER:1},()=>123456);
     await db.ready();
     if(phase==='write') {
@@ -48,6 +51,9 @@ async function checkStorage(file,phase){
     } else {
       assert.equal(await billing.hasAccess('learner','106106212'),true);
       assert.equal(await billing.hasAccess('learner','110105156'),false);
+      const progress=await db.prepare("SELECT xp,badges FROM users WHERE id='learner'").get();
+      assert.equal(progress.xp,20);
+      assert.deepEqual(JSON.parse(progress.badges),['course_enrolled']);
       const list=await courses.forLearner({id:'learner'});
       assert.deepEqual(list.filter(c=>c.enrolled).map(c=>c.id),['106106212']);
       assert.deepEqual((await budget('learner','pick','goal',()=>assert.fail('cache miss'))).value,{index:2});

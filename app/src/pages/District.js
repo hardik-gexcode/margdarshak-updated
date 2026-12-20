@@ -1,3 +1,4 @@
+import AgniAdmin from './AgniAdmin';
 import {useCallback,useEffect,useRef,useState} from 'react';
 import {ArrowLeft,ArrowRight,ArrowUpRight,Award,Bell,Check,Clipboard,Compass,Eye,EyeOff,KeyRound,LogOut,MapPin,RefreshCw,Search,ShieldCheck,UsersRound} from 'lucide-react';
 import {timeLabel} from '../components/CourseSyllabus';
@@ -11,6 +12,7 @@ async function request(path,body,signal) {
   try {
     const headers={'Content-Type':'application/json'};
     if(path.endsWith('/reset'))headers['X-Admin-Action']='reset';
+    if(path.startsWith('admin/agni/'))headers['X-Admin-Action']='competition';
     if(path.startsWith('admin/payments/'))headers['X-Admin-Action']='review';
     const r=await fetch('/api/'+path,{
       method:body?'POST':'GET',credentials:'same-origin',cache:'no-store',signal:controller.signal,
@@ -338,6 +340,7 @@ export default function District(){
         <button onClick={()=>{setError('');setRefresh(r=>r+1);}}><RefreshCw size={15}/>Refresh</button>
       </div>
       <Warning error={error}/>
+      {!learner&&<AgniAdmin api={admin} onError={handleError}/>}
       <PaymentInbox key={data.login} login={data.login} refresh={refresh} onError={handleError} onDecided={()=>setRefresh(r=>r+1)} open={open}/>
       {learner?<Learner key={learner+refresh} id={learner} onError={handleError}/>:<>
         <section className="adm-totals">{totals.map(([name,value,Icon])=><article key={name}>

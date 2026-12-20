@@ -65,6 +65,7 @@ function adminRoutes(db, env = process.env) {
   const {describe}=require('./courses/routes');
   const courseName=id=>id==='all'?'All courses':catalog.find(c=>c.id===id || c.id==='nptel-'+id)?.title||id;
   require('./courses/reviews').reviewRoutes(router,db,env,courseName);
+  require('./agni').adminRoutes(router,db);
   const pageSize=20;
   const offsetOf=req=>Math.min(10000000,Math.max(0,parseInt(req.query.offset,10)||0));
   router.get('/overview',async (req,res)=>{

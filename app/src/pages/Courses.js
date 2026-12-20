@@ -1,3 +1,4 @@
+import toast from 'react-hot-toast';
 import SiteFooter from '../components/SiteFooter';
 import { useEffect, useState } from 'react';
 import { Link, Navigate, useLocation, useParams, useSearchParams } from 'react-router-dom';
@@ -80,7 +81,7 @@ function CourseProgress({ course }) {
 }
 
 function Classroom({ initial }) {
-  const { api, user } = useAuth();
+  const { api, user, updateUser } = useAuth();
   const [params] = useSearchParams();
   const [course, setCourse] = useState(initial);
   const first = initial.lectures.find(l => l.best === null) ||
@@ -90,9 +91,22 @@ function Classroom({ initial }) {
   const [busy, setBusy] = useState(false), [error, setError] = useState('');
   const lesson = course.lectures.find(l => l.id === active);
   const index = course.lectures.indexOf(lesson);
+  async function onCourseChange(next) {
+    setCourse(next);
+    if ((!course.enrolled && next.enrolled) || (!course.certificateId && next.certificateId)) {
+      try {
+        const fresh=await api('/me');
+        if(fresh.id===user.id){
+          updateUser(fresh);
+          const added=fresh.xp-user.xp;
+          if(added>0)toast.success((next.certificateId?'Certificate earned':'Course enrollment')+' · +'+added+' XP');
+        }
+      } catch { /* The next profile load will pick up the server award. */ }
+    }
+  }
   async function enroll() {
     setBusy(true); setError('');
-    try { setCourse(await api('/courses/' + course.id + '/enroll', { method: 'POST' })); }
+    try { await onCourseChange(await api('/courses/' + course.id + '/enroll', { method: 'POST' })); }
     catch (e) { setError(e.message); }
     finally { setBusy(false); }
   }
@@ -117,7 +131,7 @@ function Classroom({ initial }) {
       {course.enrolled && <section className="cp-lesson"><div className="cp-lesson-head"><span className="cp-label">Lecture {index + 1} of {course.count}</span><h2>{lesson.title}</h2>
           {lesson.recordingCredit && <p>Companion lecture · <a href={lesson.recordingCredit.source} target="_blank" rel="noreferrer">{lesson.recordingCredit.title}</a> · {lesson.recordingCredit.by}</p>}</div>
         {quiz && lesson.questions ? <div className="cp-paused"><BookOpen size={30}/><p>Lecture checkpoint</p></div>
-          : <CoursePlayer key={lesson.id} courseId={course.id} lecture={lesson} onProgress={setCourse} onEnded={() => setQuiz(true)}/>}
+          : <CoursePlayer key={lesson.id} courseId={course.id} lecture={lesson} onProgress={onCourseChange} onEnded={() => setQuiz(true)}/>}
         <div className="cp-lesson-footer"><span><Clock3 size={15}/>{lesson.ended ? timeLabel(lesson.duration)+' completed' : timeLabel(lesson.watched)+' of '+timeLabel(lesson.duration)+' played'}</span>
           {lesson.ended ? <button className="cp-text-btn" onClick={() => setQuiz(true)}>{lesson.best === null ? 'Open checkpoint' : 'Retake checkpoint'}</button>
             : <small>The checkpoint opens when the video ends.</small>}</div>
@@ -125,7 +139,7 @@ function Classroom({ initial }) {
       <CourseSyllabus course={course} active={active} select={select}/>
     </div>
     {course.enrolled && <CourseProgress course={course}/>}
-    {quiz && lesson.questions && <CourseCheckpoint key={lesson.id} courseId={course.id} lecture={lesson} onProgress={setCourse}
+    {quiz && lesson.questions && <CourseCheckpoint key={lesson.id} courseId={course.id} lecture={lesson} onProgress={onCourseChange}
       onClose={() => setQuiz(false)} onNext={index + 1 < course.count ? () => select(course.lectures[index + 1]) : null}/>}
   </>;
 }

@@ -34,7 +34,7 @@ export function AuthProvider({ children }) {
     let saved;
     try{saved=profile(JSON.parse(cached));}catch{/* Recover a partial write using the saved session. */}
     if(saved){
-      setToken(t);setUser(saved);setReady(true);return;
+      setToken(t);setUser(saved);setReady(true);
     }
     const controller=new AbortController();
     let active=true;
@@ -44,7 +44,7 @@ export function AuthProvider({ children }) {
         const r=await fetch('/api/me',{headers:{Authorization:'Bearer '+t},cache:'no-store',signal:controller.signal});
         if(!active || localStorage.getItem('mg_tok')!==t)return;
         if(r.status===401){
-          localStorage.removeItem('mg_tok');localStorage.removeItem('mg_usr');return;
+          localStorage.removeItem('mg_tok');localStorage.removeItem('mg_usr');setUser(null);setToken(null);return;
         }
         if(!r.ok)throw new Error();
         const recovered=profile(await r.json());
@@ -53,7 +53,7 @@ export function AuthProvider({ children }) {
         setToken(t);setUser(recovered);
         try{localStorage.setItem('mg_usr',JSON.stringify(recovered));}catch{/* Use the in-memory profile. */}
       }catch{
-        if(active)setSessionError('We couldn’t load your profile. Check your connection and try again.');
+        if(active&&!saved)setSessionError('We couldn’t load your profile. Check your connection and try again.');
       }finally{
         clearTimeout(timer);
         if(active)setReady(true);
@@ -98,7 +98,7 @@ export function AuthProvider({ children }) {
       ...o,
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': 'Bearer ' + tok,
+        ...(tok ? {'Authorization':'Bearer '+tok} : {}),
         ...o.headers,
       },
       body: o.body ? JSON.stringify(o.body) : undefined,

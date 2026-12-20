@@ -30,7 +30,9 @@ nav.on-light{background:rgba(255,255,255,0.84);backdrop-filter:blur(24px) satura
 nav.on-light .nl{color:var(--ink)}
 .nlm{width:26px;height:29px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .nlm img{width:100%;height:100%;object-fit:contain}
-.nlinks{display:flex;align-items:center;gap:30px}
+.nlinks{display:flex;align-items:center;gap:clamp(14px,1.6vw,26px)}
+@media(max-width:1230px){.nlinks a[href="#rec"],.nlinks a[href="#contact"]{display:none}}
+@media(max-width:1080px){.nlinks a[href^="#"]{display:none}}
 .nlinks a{font-size:13.5px;font-weight:500;color:rgba(255,255,255,0.78);text-decoration:none;letter-spacing:-.01em;transition:color .35s ease}
 .nlinks a:hover{color:#fff}
 nav.on-light .nlinks a{color:var(--mid)}
@@ -283,6 +285,8 @@ nav:not(.on-light) .mg-brand img {filter:url(#brand-clear) url(#brand-night) dro
 <nav>
   <a href="/" class="nl mg-brand"><img src="/assets/margdarshak-brand.png" alt="Margdarshak"/></a>
   <div class="nlinks">
+    <a href="/agni-lab">Agni Lab</a>
+    <a href="/agni-meter">Agni Meter</a>
     <a href="#features">Features</a>
     <a href="#how">How it works</a>
     <a href="#rec">Recognition</a>
@@ -487,6 +491,8 @@ nav:not(.on-light) .mg-brand img {filter:url(#brand-clear) url(#brand-night) dro
       <h2>Explore</h2>
       <a href="/about">About Margdarshak</a>
       <a href="/courses">Explore courses</a>
+      <a href="/agni-lab">Agni Lab</a>
+      <a href="/agni-meter">Agni Meter</a>
       <a href="#how">How it works</a>
       <a href="/auth" data-auth="signup">Sign up</a>
       <a href="/auth" data-auth="login">Log in</a>
@@ -856,7 +862,7 @@ new IntersectionObserver(es=>{
       // If the profile is too large to cache, the app restores it from /api/me.
       try{localStorage.setItem('mg_usr',JSON.stringify(data.user));}catch{}
       const next=qp.get('next') || '';
-      window.location.href=/^\/courses(?:\/[a-z0-9-]+)?(?:\?pace=6)?$/.test(next)||['/chat','/analyze','/roadmap','/market'].includes(next)?next:'/dashboard';
+      window.location.href=/^\/courses(?:\/[a-z0-9-]+)?(?:\?pace=6)?$/.test(next)||['/chat','/analyze','/roadmap','/market','/agni-lab','/agni-meter'].includes(next)?next:'/dashboard';
     }catch(err){
       errorEl.textContent=controller.signal.aborted?'Sign-in timed out. Please try again.':err.message;
       errorEl.hidden=false;

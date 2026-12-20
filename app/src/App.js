@@ -1,3 +1,4 @@
+import {AgniLab,AgniMeter} from './pages/Agni';
 import{BrowserRouter,Routes,Route,Navigate,useLocation}from'react-router-dom';
 import{Toaster}from'react-hot-toast';
 import{AuthProvider,useAuth}from'./context/AuthContext';
@@ -24,8 +25,8 @@ function Guard({children}){
     <a href="/?auth=login">Sign in again</a>
     <a href="/contact">Contact support</a>
   </div></main>;
-  const resume=pathname.startsWith('/courses')||['/chat','/analyze','/roadmap','/market'].includes(pathname);
+  const resume=pathname.startsWith('/courses')||['/chat','/analyze','/roadmap','/market','/agni-meter'].includes(pathname);
   return user?children:<Navigate to={resume?'/auth?next='+encodeURIComponent(pathname):'/auth'} replace/>;
 }
-function AppRoutes(){const{user}=useAuth();return<Routes><Route path="/" element={<Navigate to={user?'/dashboard':'/auth'} replace/>}/><Route path="/auth" element={user?<Navigate to="/dashboard"/>:<Auth/>}/><Route path="/dashboard" element={<Guard><Dashboard/></Guard>}/><Route path="/courses" element={<Courses/>}/><Route path="/courses/:courseId" element={<Courses/>}/><Route path="/verify/:id" element={<Certificate/>}/><Route path="/reset-password" element={<ResetPassword/>}/><Route path="/admin" element={<District/>}/><Route path="/district" element={<Navigate to="/admin" replace/>}/><Route path="/analyze" element={<Guard><Analyze/></Guard>}/><Route path="/roadmap" element={<Guard><Roadmap/></Guard>}/><Route path="/market" element={<Guard><Market/></Guard>}/><Route path="/chat" element={<Guard><Chat/></Guard>}/><Route path="/badges" element={<Guard><Badges/></Guard>}/><Route path="/profile" element={<Guard><Profile/></Guard>}/></Routes>;}
+function AppRoutes(){const{user}=useAuth();return<Routes><Route path="/" element={<Navigate to={user?'/dashboard':'/auth'} replace/>}/><Route path="/auth" element={user?<Navigate to="/dashboard"/>:<Auth/>}/><Route path="/dashboard" element={<Guard><Dashboard/></Guard>}/><Route path="/agni-lab" element={<AgniLab/>}/><Route path="/agni-meter" element={<Guard><AgniMeter/></Guard>}/><Route path="/courses" element={<Courses/>}/><Route path="/courses/:courseId" element={<Courses/>}/><Route path="/verify/:id" element={<Certificate/>}/><Route path="/reset-password" element={<ResetPassword/>}/><Route path="/admin" element={<District/>}/><Route path="/district" element={<Navigate to="/admin" replace/>}/><Route path="/analyze" element={<Guard><Analyze/></Guard>}/><Route path="/roadmap" element={<Guard><Roadmap/></Guard>}/><Route path="/market" element={<Guard><Market/></Guard>}/><Route path="/chat" element={<Guard><Chat/></Guard>}/><Route path="/badges" element={<Guard><Badges/></Guard>}/><Route path="/profile" element={<Guard><Profile/></Guard>}/></Routes>;}
 export default function App(){return<BrowserRouter><AuthProvider><ChatProvider><AppRoutes/></ChatProvider><Toaster position="top-right" toastOptions={{style:TS,success:{iconTheme:{primary:'#2B9E96',secondary:'#fff'}},error:{iconTheme:{primary:'#E8601A',secondary:'#fff'}}}}/></AuthProvider></BrowserRouter>;}

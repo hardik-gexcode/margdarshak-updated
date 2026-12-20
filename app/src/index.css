@@ -102,3 +102,7 @@ body{background:#F5F0E8;color:#141210;font-family:'Cabinet Grotesk',system-ui,sa
 .mg-brand,.cp-public-nav a.mg-brand,.nav-logo.mg-brand {display:block;position:relative;overflow:hidden;width:162px;aspect-ratio:3.04;flex:none;border-radius:9px;background:#fff}
 .mg-brand img,.cp-public-nav .mg-brand img {display:block;position:absolute;max-width:none;width:155%;height:auto;left:-2.7%;top:-68.4%;object-fit:unset}
 @media(max-width:600px){.mg-brand,.nav-logo.mg-brand,.cp-public-nav a.mg-brand{width:131px}}
+
+.mg-menu,.mg-backdrop{display:none}
+@media(max-width:768px){.mg-menu{display:grid;background:none;border:0;color:var(--ink);cursor:pointer}.nav .mg-brand{margin-right:auto;margin-left:10px}.mg-backdrop{display:block;position:fixed;inset:64px 0 0;background:#14243b55;border:0;z-index:156}.sidebar.mg-open{display:flex;top:64px;z-index:157}}
+@media(max-width:420px){.nav .mg-brand{width:119px}.nav{padding:0 12px}.nav .apple-xp{padding:5px 7px;font-size:11px}}

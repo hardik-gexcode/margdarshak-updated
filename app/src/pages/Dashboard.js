@@ -1,10 +1,12 @@
 import {useNavigate} from 'react-router-dom';
 import {useAuth} from '../context/AuthContext';
 import AppShell from '../components/AppShell';
-import {ArrowRight,BookOpen,BrainCircuit,ChevronRight,Compass,MessageCircle,Map,ScanSearch,Sparkles} from 'lucide-react';
+import {Flame,Trophy,ArrowRight,BookOpen,BrainCircuit,ChevronRight,Compass,MessageCircle,Map,ScanSearch,Sparkles} from 'lucide-react';
 
 const actions=[
   {icon:BookOpen,label:'Explore Courses',desc:'Browse vocational courses and syllabi',path:'/courses',tone:'blue'},
+  {icon:Flame,label:'Agni Lab',desc:'Join hackathons, quizzes and olympiads',path:'/agni-lab',tone:'violet'},
+  {icon:Trophy,label:'Agni Meter',desc:'See competition rankings and awards',path:'/agni-meter',tone:'dark'},
   {icon:ScanSearch,label:'AI Skill Scan',desc:'Understand your strengths and gaps',path:'/analyze',tone:'violet'},
   {icon:Map,label:'Roadmap generator',desc:'Get your personal 90-day plan',path:'/roadmap',tone:'blue'},
   {icon:MessageCircle,label:'Margdarshak AI',desc:'Get course and account help',path:'/chat',tone:'dark'}

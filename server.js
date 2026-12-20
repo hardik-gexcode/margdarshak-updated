@@ -97,6 +97,7 @@ app.post('/api/payments/webhook', express.raw({type:'application/json',limit:'51
 app.use(['/api/chat','/api/analyze','/api/roadmap','/api/admin','/api/auth/reset-password'],express.json({limit:'10kb'}));
 app.use(express.json({ limit: '15mb' }));
 app.use('/api/payments', billing.router);
+app.use('/api/agni',require('./agni').publicRoutes(db,auth));
 app.use('/api/admin', require('./admin').adminRoutes(db));
 
 // ─── Password hashing (using built-in crypto — no external dep needed) ────────
@@ -126,11 +127,17 @@ async function dbGetUser(email) {
   }
   return memUsers.get(email) || null;
 }
-async function dbSetUser(user, creating=false) {
+async function dbSetUser(user, creating=false, points=0, badge=null) {
   if (db) {
     if (!creating) {
-      await db.prepare(`UPDATE users SET name=?,background=?,goal=?,city=?,xp=?,level=?,badges=?,avatar=?,skill_analysis=?,roadmap=? WHERE email=?`)
-        .run(user.name, user.background || '', user.goal || '', user.city || '', user.xp || 0, user.level || 1, JSON.stringify(user.badges || []), user.avatar || null, user.skillAnalysis ? JSON.stringify(user.skillAnalysis) : null, user.roadmap ? JSON.stringify(user.roadmap) : null, user.email);
+      // A concurrent course enrollment can update XP while a guidance request is running.
+      const saved=await db.prepare(`UPDATE users SET name=?,background=?,goal=?,city=?,xp=xp+?,
+        level=1+CAST((xp+?)/100 AS INTEGER),badges=CASE WHEN ? IS NULL OR EXISTS
+          (SELECT 1 FROM json_each(badges) WHERE value=?) THEN badges ELSE json_insert(badges,'$[#]',?) END,
+        avatar=?,skill_analysis=?,roadmap=? WHERE email=? RETURNING xp,level,badges`)
+        .get(user.name, user.background || '', user.goal || '', user.city || '', points, points, badge, badge, badge,
+          user.avatar || null, user.skillAnalysis ? JSON.stringify(user.skillAnalysis) : null, user.roadmap ? JSON.stringify(user.roadmap) : null, user.email);
+      Object.assign(user,saved,{badges:JSON.parse(saved.badges)});
     } else {
       await db.prepare(`INSERT INTO users (id,name,email,password_hash,background,goal,city,xp,level,badges,avatar,skill_analysis,roadmap) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)`)
         .run(user.id, user.name, user.email, user.password_hash, user.background || '', user.goal || '', user.city || '', user.xp || 0, user.level || 1, JSON.stringify(user.badges || []), user.avatar || null, user.skillAnalysis ? JSON.stringify(user.skillAnalysis) : null, user.roadmap ? JSON.stringify(user.roadmap) : null);
@@ -187,7 +194,7 @@ async function addXP(u, amt, bid) {
   u.xp = (u.xp || 0) + amt;
   u.level = Math.floor(u.xp / 100) + 1;
   if (bid && !u.badges.includes(bid)) u.badges.push(bid);
-  await dbSetUser(u);
+  await dbSetUser(u,false,amt,bid);
 }
 
 // ─── Auth Routes ──────────────────────────────────────────────────────────────
@@ -272,6 +279,7 @@ async function auth(req, res, next) {
 // ─── User Routes ──────────────────────────────────────────────────────────────
 const courses = require('./courses/routes').courseRoutes(db, auth, Date.now, undefined, billing);
 trackCourseChanges(db);
+require('./courses/rewards').install(db);
 app.use('/api', courses);
 
 app.get('/api/me', auth, async (req, res) => res.json(safe(req.user)));
@@ -335,7 +343,7 @@ app.get('/api/market', auth, (req, res) => res.json({ industries: [{ name: 'Info
 
 app.get('/api/badges', auth, (req, res) => {
   const ALL = [{ id: 'first_analysis', name: 'Navigator', icon: '🧭', desc: 'Completed first AI Skill Scan', xp: 50 }, { id: 'roadmap_created', name: 'Pathfinder', icon: '🗺️', desc: 'Generated 90-day roadmap', xp: 30 }, { id: 'first_chat', name: 'Curious Mind', icon: '💬', desc: 'First AI mentor conversation', xp: 5 }, { id: 'avatar_set', name: 'Face of India', icon: '🤳', desc: 'Uploaded profile picture', xp: 10 }, { id: 'week_streak', name: 'Consistent', icon: '🔥', desc: '7-day learning streak', xp: 100 }, { id: 'top10', name: 'Rising Star', icon: '⭐', desc: 'Reached top 10 leaderboard', xp: 200 }, { id: 'skill_master', name: 'Skill Master', icon: '🏆', desc: 'Completed 5 skill assessments', xp: 150 }, { id: 'mentor_10', name: 'Guided', icon: '🎓', desc: '10 AI mentor conversations', xp: 80 }];
-  res.json(ALL.map(b => ({ ...b, earned: (req.user.badges || []).includes(b.id) })));
+  res.json([...require('./courses/rewards').badges,...ALL].map(b => ({ ...b, earned: (req.user.badges || []).includes(b.id) })));
 });
 
 app.get('/api/leaderboard', auth, async (req, res) => {
@@ -403,7 +411,7 @@ app.get('/verify/:id', (req,res) => {
 });
 
 // React app routes — these serve React's index.html (NOT the landing page)
-['/learner.html', '/reset-password', '/auth', '/analyze', '/roadmap', '/market', '/chat', '/badges', '/profile'].forEach(r =>
+['/learner.html', '/reset-password', '/auth', '/analyze', '/roadmap', '/market', '/chat', '/badges', '/profile','/agni-lab','/agni-meter'].forEach(r =>
   app.get(r, (req, res) => res.sendFile(path.join(BUILD, 'index.html')))
 );
 
