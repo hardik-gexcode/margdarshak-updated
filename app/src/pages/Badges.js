@@ -1,7 +1,17 @@
 import{useState,useEffect}from'react';import{useAuth}from'../context/AuthContext';import AppShell from'../components/AppShell';import{Award,Trophy}from'lucide-react';
 export default function Badges(){
   const{user,api}=useAuth();const[badges,setBadges]=useState([]);const[board,setBoard]=useState([]);const[tab,setTab]=useState('badges');
-  useEffect(()=>{Promise.all([api('/badges'),api('/leaderboard')]).then(([b,l])=>{setBadges(b);setBoard(l);}).catch(()=>{});},[]);
+  const [error,setError]=useState(''),[retry,setRetry]=useState(0);
+  useEffect(()=>{
+    let active=true;
+    Promise.all([api('/badges'),api('/leaderboard')]).then(([b,l])=>{
+      if(active){setBadges(b);setBoard(l);}
+    }).catch(e=>{if(active)setError(e.message);});
+    return ()=>{active=false;};
+  },[api,retry]);
+  if(error)return <AppShell><p role="alert">{error}</p>
+    <button className="btn btn-outline" onClick={()=>{setError('');setRetry(n=>n+1);}}>Retry</button>
+  </AppShell>;
   const level=Math.floor((user?.xp||0)/100)+1;const pct=(user?.xp||0)%100;const earned=badges.filter(b=>b.earned).length;
   return<AppShell><div style={{maxWidth:900}}>
     <div className="fu" style={{marginBottom:24}}><div className="eye"><Award size={11}/>Badges & XP</div><h2 style={{fontSize:24,fontWeight:900,letterSpacing:'-.03em',marginBottom:4}}>Your progress, tracked.</h2><p style={{color:'var(--muted)',fontSize:14}}>Earn XP once per course for enrolling and again when you earn your certificate.</p></div>

@@ -93,25 +93,47 @@ export function AuthProvider({ children }) {
 
   // FIX: always read token from localStorage so it's available even on refresh
   const api = useCallback(async (p, o = {}) => {
-    const tok = localStorage.getItem('mg_tok');
-    const r = await fetch('/api' + p, {
-      ...o,
-      headers: {
-        'Content-Type': 'application/json',
-        ...(tok ? {'Authorization':'Bearer '+tok} : {}),
-        ...o.headers,
-      },
-      body: o.body ? JSON.stringify(o.body) : undefined,
-    });
-    if (r.status === 401 && tok && localStorage.getItem('mg_tok') === tok) {
-      localStorage.removeItem('mg_tok');
-      localStorage.removeItem('mg_usr');
-      setToken(null);
-      setUser(null);
+    let tok;
+    try { tok = localStorage.getItem('mg_tok'); }
+    catch {
+      // Public listings must still load in browsers that block storage.
+      if (p !== '/agni/events' && !/^\/catalog(?:\/|$)/.test(p)) {
+        throw new Error('Allow site storage and sign in again.');
+      }
     }
-    const d = await r.json();
-    if (!r.ok) throw new Error(d.error || 'Request failed');
-    return d;
+    // Only bound page reads. Never retry a submission or interrupt a payment.
+    const pageRead = (!o.method || o.method === 'GET') && !o.signal && !p.startsWith('/payments/');
+    const controller = pageRead ? new AbortController() : null;
+    const timer = controller && setTimeout(() => controller.abort(), 15000);
+    try {
+      const r = await fetch('/api' + p, {
+        ...o,
+        signal: controller?.signal || o.signal,
+        headers: {
+          'Content-Type': 'application/json',
+          ...(tok ? {'Authorization':'Bearer '+tok} : {}),
+          ...o.headers,
+        },
+        body: o.body ? JSON.stringify(o.body) : undefined,
+      });
+      if (r.status === 401 && tok && localStorage.getItem('mg_tok') === tok) {
+        localStorage.removeItem('mg_tok');
+        localStorage.removeItem('mg_usr');
+        setToken(null);
+        setUser(null);
+      }
+      const d = await r.json();
+      if (!r.ok) throw new Error(d?.error || 'Request failed');
+      return d;
+    } catch (error) {
+      if (controller?.signal.aborted) throw new Error('Loading took too long. Check your connection and try again.');
+      if (pageRead && (error instanceof TypeError || error instanceof SyntaxError)) {
+        throw new Error('Couldn’t load this information. Check your connection and try again.');
+      }
+      throw error;
+    } finally {
+      clearTimeout(timer);
+    }
   }, []);
 
   return (

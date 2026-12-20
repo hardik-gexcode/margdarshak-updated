@@ -11,8 +11,9 @@ class AppBoundary extends React.Component {
     if(!this.state.failed)return this.props.children;
     if(!this.props.staff)return <main className="adm adm-access"><div>
       <h1>Margdarshak</h1>
-      <p role="alert">We couldn’t display this page. Reload your dashboard or sign in again to refresh your profile.</p>
-      <a href="/dashboard?refresh=1">Reload dashboard</a>
+      <p role="alert">We couldn’t display this page. Check your connection and try again.</p>
+      <a href={window.location.href}>Reload this page</a>
+      <a href="/dashboard">Go to dashboard</a>
       <a href="/?auth=login">Sign in again</a>
       <a href="/contact">Contact support</a>
     </div></main>;

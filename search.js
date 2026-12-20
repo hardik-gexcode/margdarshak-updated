@@ -74,7 +74,7 @@ function coursePage(shell, catalog, course) {
     '<section class="cp-heading"><h2>'+(course ? 'Course syllabus' : 'All courses')+'</h2>'+
     '<ol style="padding:1.25rem;line-height:1.8">'+list.join('')+'</ol></section></div></main>';
   return shell.replace(/<title>[^<]*<\/title>/,()=>metadata(path,title,description,[schema],false))
-    .replace('<div id="root"></div>',()=>'<div id="root">'+outline+'</div>');
+    .replace(/<!--preview-->[\s\S]*?<!--\/preview-->/,()=>outline);
 }
 
 function discovery(app,catalog,infoSlugs) {

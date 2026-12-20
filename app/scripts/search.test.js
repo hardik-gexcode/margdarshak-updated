@@ -22,6 +22,7 @@ test('the sitemap and public HTML identify the site, courses and only the curren
   assert.doesNotMatch(sitemap,/verify|dashboard|admin|token|auth|api\/|nptel/i);
   const titles=new Set();
   const icon='/assets/margdarshak-icon.png';
+  const appCode=new JSDOM(readFileSync(join(__dirname,'../build/index.html'),'utf8')).window.document.getElementById('app-code').textContent;
   for(const url of urls){
     assert.equal(new URL(url).origin,site);
     const response=await get(new URL(url).pathname);
@@ -51,6 +52,11 @@ test('the sitemap and public HTML identify the site, courses and only the curren
       }else{
         assert.equal(graph[0].name,select('h1').textContent);
         assert.ok(doc.querySelectorAll('ol li').length>=4);
+        // The shared player code names these fields. Only the unmodified
+        // build may be embedded, and the public HTML must expose no records.
+        const script=doc.getElementById('app-code');
+        assert.ok(script.textContent===appCode);
+        script.remove();
         assert.doesNotMatch(doc.body.innerHTML,/media\.dev|clipStart|answers|recordingCredit/);
       }
     }

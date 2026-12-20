@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <!-- public-site-metadata -->
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200;12..96,300;12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Lora:ital,wght@0,400;0,500;1,400;1,500&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200;12..96,300;12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Lora:ital,wght@0,400;0,500;1,400;1,500&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'"/>
 <style>
 :root{--w:#FFFFFF;--off:#FAFAF9;--off2:#F4F3F0;--ink:#0D0D0B;--ink2:#1A1A17;--mid:#6B6860;--light:#B8B5AF;--bdr:#E8E6E1;--bdr2:#D4D1CB;--teal:#1E7A74;--tl:#2B9E96;--txl:rgba(43,158,150,0.08);--org:#C85A0F;--ol:#E8601A;--oxl:rgba(200,90,15,0.07)}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -746,6 +746,7 @@ new IntersectionObserver(es=>{
 
   let mode='login';
   let revealed=false;
+  let revealTimer;
   const REVEAL_AT=7.35; // seconds into login-paper.mp4 where the card is fully formed
 
   // The card's position within the ORIGINAL 1280×720 video frame, measured as
@@ -792,6 +793,13 @@ new IntersectionObserver(es=>{
     }
   }
 
+  function revealForm(){
+    if(revealed||!overlay.classList.contains('open'))return;
+    clearTimeout(revealTimer);
+    revealed=true;
+    formWrap.classList.add('show');
+  }
+
   function open(initialMode){
     mode=initialMode==='signup'?'signup':'login';
     applyMode();
@@ -802,10 +810,16 @@ new IntersectionObserver(es=>{
     document.body.style.overflow='hidden';
     revealed=false;
     formWrap.classList.remove('show');
-    video.currentTime=0;
-    video.play().catch(()=>{ /* autoplay blocked — reveal form immediately */ revealed=true; formWrap.classList.add('show'); });
+    // A stalled video can leave play() pending indefinitely on a slow reload.
+    clearTimeout(revealTimer);
+    revealTimer=setTimeout(revealForm,10000);
+    try{
+      video.currentTime=0;
+      video.play().catch(revealForm);
+    }catch{revealForm();}
   }
   function close(){
+    clearTimeout(revealTimer);
     overlay.classList.remove('open');
     document.body.style.overflow='';
     video.pause();
@@ -814,12 +828,8 @@ new IntersectionObserver(es=>{
   video.addEventListener('loadedmetadata',()=>{ if(overlay.classList.contains('open')) positionCard(); });
   window.addEventListener('resize',()=>{ if(overlay.classList.contains('open')) positionCard(); });
 
-  video.addEventListener('timeupdate',()=>{
-    if(!revealed && video.currentTime>=REVEAL_AT){
-      revealed=true;
-      formWrap.classList.add('show');
-    }
-  });
+  video.addEventListener('error',revealForm);
+  video.addEventListener('timeupdate',()=>{if(video.currentTime>=REVEAL_AT)revealForm();});
 
   toggle.addEventListener('click',()=>{mode=mode==='login'?'signup':'login';applyMode();errorEl.hidden=true;});
   eyeBtn.addEventListener('click',()=>{passEl.type=passEl.type==='password'?'text':'password';});

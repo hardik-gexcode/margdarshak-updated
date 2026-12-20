@@ -369,6 +369,16 @@ const homepage = search.home(fs.readFileSync(LANDING, 'utf8'));
 app.get('/', (_req, res) => res.type('html').send(homepage));
 app.get('/index.html', (_req, res) => res.redirect(301, '/'));
 
+// Validate the self-contained document on reload. The browser can reuse
+// unchanged bytes, but a new release gets a new ETag. No profile data here.
+let learnerShell;
+function learnerPage() {
+  return learnerShell ??= fs.readFileSync(path.join(BUILD,'index.html'),'utf8');
+}
+function revalidate(res) {
+  return res.set('Cache-Control','private, no-cache, must-revalidate').type('html');
+}
+
 app.get(['/courses','/courses/:course'], (req,res) => {
   const id = req.params.course;
   const course = id && catalog.find(c => c.id === id || search.coursePath(c) === '/courses/'+id);
@@ -376,13 +386,12 @@ app.get(['/courses','/courses/:course'], (req,res) => {
     // Older short courses are available to existing learners only.
     const known = require('./courses/legacy-catalog').some(c=>c.id===id);
     res.set('X-Robots-Tag','noindex');
-    return res.status(known ? 200 : 404).sendFile(path.join(BUILD,'index.html'));
+    return revalidate(res).status(known ? 200 : 404).send(learnerPage());
   }
   if (course && course.id===id) {
     return res.redirect(301,search.coursePath(course)+(req.query.pace==='6'?'?pace=6':''));
   }
-  const shell = fs.readFileSync(path.join(BUILD,'index.html'),'utf8');
-  res.type('html').send(search.coursePage(shell,catalog,course));
+  revalidate(res).send(search.coursePage(learnerPage(),catalog,course));
 });
 
 // Both post-login routes carry their own styles and code across deployments.
@@ -398,6 +407,7 @@ app.get(['/admin','/admin.html'],(req,res)=>{
   res.sendFile(fs.existsSync(page)?page:path.join(BUILD,'index.html'));
 });
 app.get('/district',(req,res)=>res.redirect('/admin'));
+app.get('/dashboard.html',(req,res)=>res.redirect('/dashboard'));
 
 // React static files (js/css/media) — only after landing route is registered
 app.use(express.static(BUILD));
@@ -405,10 +415,13 @@ app.use(express.static(BUILD));
 // Scanners may block scripts, cookies and the learner app's secondary requests.
 require('./courses/verification').registerVerification(app, courses.findCertificate);
 
-// React app routes — these serve React's index.html (NOT the landing page)
-['/learner.html', '/reset-password', '/auth', '/analyze', '/roadmap', '/market', '/chat', '/badges', '/profile','/agni-lab','/agni-meter'].forEach(r =>
-  app.get(r, (req, res) => res.sendFile(path.join(BUILD, 'index.html')))
-);
+const learnerRoutes=['/learner.html','/reset-password','/auth','/analyze','/roadmap','/market','/chat','/badges','/profile','/agni-lab','/agni-meter'];
+app.get(learnerRoutes,(req,res)=>{
+  const title={'/agni-lab':'Agni Lab','/agni-meter':'Agni Meter'}[req.path.toLowerCase().replace(/\/$/,'')];
+  const shell=learnerPage();
+  revalidate(res).send(title ? shell.replace('<title>Margdarshak</title>','<title>'+title+' · Margdarshak</title>')
+    .replace('<h1>Margdarshak</h1>','<h1>'+title+'</h1>') : shell);
+});
 
 const PORT = process.env.PORT || 3001;
 module.exports=app;

@@ -28,16 +28,25 @@ function useFeed(path){
   const version=useRef(0);
   const load=useCallback(async()=>{
     const request=++version.current;
+    setError('');
     try{
       const result=await api(path,{cache:'no-store'});
-      if(version.current===request){setData(result);setError('');}
+      const valid=path==='/agni/events' ? Array.isArray(result?.events) :
+        Array.isArray(result?.rows)&&Array.isArray(result.mine)&&Array.isArray(result.scoring);
+      if(!valid)throw new Error('Couldn’t load the competition data. Please try again.');
+      if(version.current===request)setData(result);
     }catch(e){if(version.current===request)setError(e.message);}
   },[api,path]);
   useEffect(()=>{
     if(!ready)return;
     setData(null);load();
     window.addEventListener('focus',load);
-    return ()=>{version.current++;window.removeEventListener('focus',load);};
+    window.addEventListener('online',load);
+    return ()=>{
+      version.current++;
+      window.removeEventListener('focus',load);
+      window.removeEventListener('online',load);
+    };
   },[ready,user?.id,load]);
   useEffect(()=>{
     if(!data?.events)return;
@@ -92,9 +101,8 @@ function Details({event:e,load,close,user}){
   </dialog>;
 }
 export function AgniLab(){
-  const {user,ready}=useAuth(),{data,load,error}=useFeed('/agni/events');
+  const {user}=useAuth(),{data,load,error}=useFeed('/agni/events');
   const [tab,setTab]=useState('All'),[kind,setKind]=useState(''),[query,setQuery]=useState(''),[selected,select]=useState('');
-  if(!ready)return <p role="status">Loading…</p>;
   const events=(data?.events||[]).filter(e=>(!kind||kind===e.kind)&&e.title.toLowerCase().includes(query.trim().toLowerCase()));
   const cards=events.filter(e=>tab==='All'||tab===e.status).sort((a,b)=>states.indexOf(a.status)-states.indexOf(b.status)||
     (a.status==='Expired'?b.ends-a.ends:a.status==='Ongoing'?a.ends-b.ends:a.starts-b.starts));
