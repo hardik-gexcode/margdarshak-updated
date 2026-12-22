@@ -1,4 +1,3 @@
-const PDFDocument=require('pdfkit');
 const {operator,email}=require('../search');
 
 function assets(){
@@ -144,6 +143,8 @@ function draw(doc,r,office){
 }
 
 async function render(record,office){
+  // PDFKit's fontkit dependency is ESM-only. Vercel disables require(ESM).
+  const {default:PDFDocument}=await import('pdfkit');
   const doc=new PDFDocument({size:'A4',margin:0,font:null,info:{
     Author:operator,Title:'Payment receipt '+record.number+(office?' | Office copy':' | Learner copy'),
     CreationDate:new Date(record.issued_at)
