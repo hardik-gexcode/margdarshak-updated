@@ -1,6 +1,8 @@
 const fs=require('node:fs');
 const path=require('node:path');
 const root=path.resolve(__dirname,'..');
+require('./receipt-assets').bundle();
+require('../courses/receipt-pdf').check().then(()=>console.log('Receipt PDF rendering verified.'));
 const destination=path.join(root,'public');
 fs.mkdirSync(destination,{recursive:true});
 for(const dir of ['assets','videos']) {

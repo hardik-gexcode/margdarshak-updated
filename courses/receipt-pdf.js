@@ -1,16 +1,13 @@
-const fs=require('node:fs');
-const path=require('node:path');
 const PDFDocument=require('pdfkit');
 const {operator,email}=require('../search');
 
-// Fixed local assets keep PDF downloads independent of remote image and font services.
-const logo=fs.readFileSync(path.join(__dirname,'..','assets','margdarshak-brand.png'));
-const fonts={
-  normal:fs.readFileSync(require.resolve('@fontsource/noto-sans/files/noto-sans-latin-400-normal.woff')),
-  bold:fs.readFileSync(require.resolve('@fontsource/noto-sans/files/noto-sans-latin-600-normal.woff')),
-  serif:fs.readFileSync(require.resolve('@fontsource/noto-serif/files/noto-serif-latin-400-normal.woff')),
-  indic:fs.readFileSync(require.resolve('@fontsource/noto-sans-devanagari/files/noto-sans-devanagari-devanagari-600-normal.woff'))
-};
+function assets(){
+  if(!process.env.VERCEL && !require('node:fs').existsSync(require('node:path').join(__dirname,'receipt-assets.json')))
+    return require('../scripts/receipt-assets').sourceAssets();
+  const bundle=require('./receipt-assets.json');
+  return Object.fromEntries(Object.entries(bundle).map(([k,v])=>[k,Buffer.from(v,'base64')]));
+}
+const {logo,...fonts}=assets();
 const date=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',day:'2-digit',month:'short',year:'numeric'});
 const time=new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',hour:'numeric',minute:'2-digit',hour12:true});
 const money=paise=>'₹'+(paise/100).toFixed(2);
@@ -161,4 +158,13 @@ async function render(record,office){
     doc.end();
   });
 }
-module.exports={render,amountWords};
+
+// Check the actual render path without issuing a number or storing a document.
+async function check(){
+  const pdf=await render({number:'INTERNAL-CHECK',mode:'test',issued_at:0,recipient:'PDF जाँच',
+    title:'Render check',product:'all',price:100,amount:100,channel:'coordinator'},true);
+  if(pdf.toString('ascii',0,5)!=='%PDF-'||!pdf.subarray(-16).includes('%%EOF'))
+    throw Error('Incomplete PDF render');
+  return true;
+}
+module.exports={render,amountWords,check};

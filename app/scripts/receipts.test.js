@@ -20,6 +20,8 @@ test('cash approval publishes the same receipt in checkout, profile and the admi
     await new Promise(done=>server.close(done));
     assert.deepEqual(errors,[]);
   });
+  const health=await (await fetch(origin+'/api/status')).json();
+  assert.equal(health.receiptAssets,true);
   const post=(path,data,token)=>fetch(origin+'/api/'+path,{method:'POST',body:JSON.stringify(data),
     headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})}});
   const {user,token}=await (await post('auth/register',{name:'Sample Learner',email:'sample@example.invalid',password})).json();

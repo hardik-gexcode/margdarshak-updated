@@ -351,12 +351,15 @@ app.get('/api/leaderboard', auth, async (req, res) => {
   res.json((await dbAllUsers()).map(u => ({ name: u.name, xp: u.xp || 0, level: u.level || 1, badges: (u.badges || []).length, city: u.city || 'India', avatar: u.avatar || null })).sort((a, b) => b.xp - a.xp).slice(0, 10));
 });
 
+let receiptCheck;
 app.get('/api/status',async(req,res)=>{
   if(db)await db.ready();
-  // Verify PDF dependencies, logo and fonts without creating a payment.
-  let receiptAssets=false;
-  try{receiptAssets=typeof require('./courses/receipt-pdf').render==='function';}
-  catch{console.error('Receipt PDF assets are unavailable.');}
+  // Only render once per instance, even for concurrent health checks.
+  receiptCheck??=Promise.resolve().then(()=>require('./courses/receipt-pdf').check()).catch(err=>{
+    console.error('Receipt PDF check failed:',err.message.split('\n')[0]);
+    return false;
+  });
+  const receiptAssets=await receiptCheck;
   res.status(db?200:503).json({ok:!!db,aiMode:ai.configured?'gemini-configured':'unconfigured',db:db?.remote?'libsql':db?'sqlite':'unavailable',receiptAssets});
 });
 app.use('/api',(err,req,res,next)=>{
