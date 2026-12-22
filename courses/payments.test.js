@@ -73,10 +73,15 @@ test('server prices the pass and coupon, verifies capture, shares pass across co
   assert.equal((await api('/payments/verify',verify,'b')).status,400);
   assert.equal((await api('/payments/verify',{...verify,razorpay_signature:'invalid'})).status,400);
   assert.equal((await api('/payments/verify',verify)).data.hasPass,false);
+  assert.deepEqual((await api('/payments/receipts')).data.rows,[]);
   p.status='captured';p.captured=true;p.amount=1;
   assert.equal((await api('/payments/verify',verify)).data.hasPass,false);
   p.amount=53910;
-  assert.equal((await api('/payments/verify',verify)).data.hasPass,true);
+  const confirmed=(await api('/payments/verify',verify)).data;
+  assert.equal(confirmed.hasPass,true);
+  assert.equal(confirmed.receipt.amount,53910);
+  assert.equal(confirmed.receipt.method,'Razorpay checkout');
+  assert.match(confirmed.receipt.number,/^TEST-MD-\d{4}-\d{6}$/);
   assert.equal((await api('/payments/orders',{})).data.hasPass,true);
   const enrolled=(await api(course+'/enroll',{})).data;
   assert.ok(enrolled.lectures[0].mediaUrl);
@@ -85,9 +90,12 @@ test('server prices the pass and coupon, verifies capture, shares pass across co
   const event={event:'payment.captured',payload:{payment:{entity:{...p}}}};
   assert.equal((await api('/payments/webhook',event,'')).status,400);
   assert.equal((await hook(event)).status,200);
+  assert.deepEqual((await api('/payments/receipts')).data.rows,[confirmed.receipt]);
   p.amount_refunded=53910;p.status='refunded';
   assert.equal((await hook({event:'refund.processed',payload:{refund:{entity:{payment_id:p.id}}}})).status,200);
   assert.equal((await hook(event)).status,200);
+  assert.deepEqual((await api('/payments/receipts')).data.rows,[{...confirmed.receipt,status:'refunded'}]);
+  assert.equal((await api('/payments/status')).data.receipt,null);
   assert.equal((await api('/payments/status')).data.hasPass,false);
   assert.equal((await api(course)).data.lectures[0].mediaUrl,undefined);
   assert.equal((await api(course+'/lectures/'+enrolled.lectures[0].id+'/play',{position:0})).status,403);
@@ -173,6 +181,7 @@ test('all staff see pending coordinator requests but only one can decide, and on
     assert.ok([400,409].includes((await api('/payments/requests',{...form,...invalid})).status));
   const {data}=await api('/payments/requests',form);
   assert.equal(data.review.status,'review');assert.equal(data.hasAccess,false);
+  assert.deepEqual((await api('/payments/receipts')).data.rows,[]);
   assert.equal((await api('/payments/requests',form)).status,409);
   assert.equal((await api(course+'/enroll',{})).status,402);
   assert.ok(!(await api(course)).data.lectures[0].mediaUrl);
@@ -192,18 +201,50 @@ test('all staff see pending coordinator requests but only one can decide, and on
   assert.equal((await api(path,{decision:'reject'},'',staff[1])).status,400);
   const votes=await Promise.all(staff.map(h=>api(path,{decision:'approve'},'',h)));
   assert.deepEqual(votes.map(v=>v.status).sort(),[200,409,409]);
+  const number=votes.find(v=>v.status===200).data.receipt;
+  assert.match(number,/^MD-\d{4}-000001$/);
+  const payment=(await api('/payments/status?product='+product)).data.receipt;
+  assert.equal(payment.amount,6930);
+  assert.equal(payment.number,number);
+  assert.equal(payment.approvedBy,undefined);
+  for(const headers of staff){
+    const list=(await api('/admin/receipts?q='+number,undefined,'',headers)).data;
+    assert.equal(list.rows.length,1);
+    assert.equal(list.rows[0].number,number);
+    assert.ok(list.rows[0].approvedBy);
+  }
+  const file='/receipts/'+number+'.pdf';
+  assert.equal((await api('/payments'+file,undefined,'')).status,401);
+  assert.equal((await api('/payments'+file,undefined,'other')).status,404);
+  assert.equal((await api('/admin'+file)).status,401);
+  assert.equal((await api('/admin/receipts')).status,401);
+  for(const office of [false,true]){
+    const {res}=await api((office?'/admin':'/payments')+file+'?office=true',undefined,office?'':'a',office?staff[0]:{});
+    assert.equal(res.status,200);
+    assert.match(res.headers.get('content-type'),/application\/pdf/);
+    assert.match(res.headers.get('cache-control'),/no-store/);
+    assert.ok(res.headers.get('content-disposition').includes(number+(office?'-office':'')+'.pdf'));
+    const pdf=Buffer.from(await res.arrayBuffer());
+    assert.equal(pdf.subarray(0,5).toString(),'%PDF-');
+    assert.equal((pdf.toString('latin1').match(/\/Type \/Page\b/g)||[]).length,1);
+  }
   assert.ok((await api(course+'/enroll',{})).data.lectures[0].mediaUrl);
   assert.equal((await api('/courses/110105156/enroll',{})).status,402);
   const history=(await api('/admin/payments?history=true',undefined,'',staff[2])).data;
   assert.equal(history.total,0);assert.ok(history.newest);assert.ok(history.rows[0].reviewed_by);
+  assert.equal(history.rows[0].receipt,number);
   const all={...form,product:'all',amount:59900,coupon:''};
   const id=(await api('/payments/requests',all)).data.review.order_id;
   assert.equal((await api('/payments/status?product=110105156')).data.review.product,'all');
   assert.equal((await api('/admin/payments/'+id,{decision:'reject',reason:'Check your receipt'},'',staff[2])).status,200);
+  assert.equal((await api('/payments/receipts')).data.rows.length,1);
   assert.equal((await api('/payments/status')).data.review.reason,'Check your receipt');
   const next=(await api('/payments/requests',all)).data.review.order_id;
   assert.notEqual(next,id);
   await api('/admin/payments/'+next,{decision:'approve'},'',staff[1]);
+  const second=(await api('/payments/status')).data.receipt;
+  assert.notEqual(number,second.number);
+  assert.equal((await api('/payments/status?product='+product)).data.receipt.number,number);
   assert.equal((await api('/courses/110105156/enroll',{})).status,200);
 });
 test('a server-configured 100% coupon works without gateway credentials and never trusts the browser total',async t=>{
@@ -217,10 +258,12 @@ test('a server-configured 100% coupon works without gateway credentials and neve
   assert.equal((await api('/payments/redeem',{...input,product:'all'})).data.hasPass,true);
   assert.equal((await api('/payments/status',undefined,'other')).data.hasPass,false);
   assert.equal(db.prepare('SELECT count(*) n FROM course_orders').get().n,2);
+  assert.deepEqual((await api('/payments/receipts')).data.rows,[]);
   assert.equal(created.length,0);
 });
-test('single-use Razorpay QR checks capture, amount, signature, duplicate delivery, refund, expiry and recovery',async t=>{
-  const {api,hook,created,captures,db}=await setup(t);
+test('single-use Razorpay QR checks capture, amount, signature, duplicate receipt delivery, refund, expiry and recovery',async t=>{
+  const password='test-only-password',salt='ac'.repeat(16);
+  const {api,hook,created,captures,db}=await setup(t,{ADMIN_ACCOUNTS_JSON:JSON.stringify({staff:salt+':'+scryptSync(password,salt,64).toString('hex')})});
   const path='/payments/gateway-qr',body={coupon:'LESS',amount:53910};
   assert.equal((await api(path,{...body,amount:100})).status,409);
   const {data}=await api(path,body);
@@ -237,6 +280,22 @@ test('single-use Razorpay QR checks capture, amount, signature, duplicate delive
   await hook(event);assert.equal((await api('/payments/status')).data.hasAccess,false);
   p.captured=true;
   await hook(event);await hook(event);assert.equal((await api('/payments/status')).data.hasAccess,true);
+  const receipts=(await api('/payments/receipts')).data.rows;
+  assert.equal(receipts.length,1);
+  assert.equal(receipts[0].method,'UPI QR via Razorpay');
+  assert.equal((await api('/payments/receipts/'+receipts[0].number+'.pdf')).status,200);
+  const auth=await api('/admin/login',{login:'staff',password},'');
+  const headers={cookie:auth.res.headers.get('set-cookie').split(';')[0]};
+  const register=(await api('/admin/receipts?q=pay_QR',undefined,'',headers)).data;
+  assert.equal(register.rows.length,1);
+  assert.equal(register.rows[0].number,receipts[0].number);
+  assert.equal(register.rows[0].paymentId,p.id);
+  assert.equal(register.rows[0].amount,53910);
+  assert.equal(register.rows[0].approvedBy,null);
+  const office=await api('/admin/receipts/'+receipts[0].number+'.pdf',undefined,'',headers);
+  assert.equal(office.status,200);
+  assert.ok(office.res.headers.get('content-disposition').includes('-office.pdf'));
+  assert.equal(Buffer.from(await office.res.arrayBuffer()).subarray(0,5).toString(),'%PDF-');
   assert.equal((await api('/payments/status',undefined,'b')).data.hasAccess,false);
   const stale=JSON.parse(JSON.stringify(event));
   p.status='refunded';p.amount_refunded=p.amount;

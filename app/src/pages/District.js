@@ -1,4 +1,5 @@
 import AgniAdmin from './AgniAdmin';
+import {ReceiptDownload,ReceiptRegister} from '../components/Receipts';
 import {useCallback,useEffect,useRef,useState} from 'react';
 import {ArrowLeft,ArrowRight,ArrowUpRight,Award,Bell,Check,Clipboard,Compass,Eye,EyeOff,KeyRound,LogOut,MapPin,RefreshCw,Search,ShieldCheck,UsersRound} from 'lucide-react';
 import {timeLabel} from '../components/CourseSyllabus';
@@ -164,8 +165,9 @@ function PaymentInbox({login,refresh,onError,onDecided,open}){
     const reason=new FormData(e.currentTarget).get('reason');
     setBusy(true);setError('');setNotice('');
     try{
-      await admin('payments/'+encodeURIComponent(decision.id),{decision:decision.action,reason});
-      setNotice(decision.action==='approve'?'Approved. The learner can now enroll.':'Declined. The learner can see your reason.');
+      const result=await admin('payments/'+encodeURIComponent(decision.id),{decision:decision.action,reason});
+      setNotice(decision.action==='approve'?<>Approved. The learner can now enroll.
+        {result.receipt&&<ReceiptDownload number={result.receipt} office/>}</>:'Declined. The learner can see your reason.');
       setPage(prev=>({...prev,rows:prev.rows.filter(o=>o.order_id!==decision.id)}));
       setDecision(null);onDecided();
     }catch(err){
@@ -185,7 +187,7 @@ function PaymentInbox({login,refresh,onError,onDecided,open}){
     {tab&&<>
       <div className="adm-actions">{[['queue','Pending'],['history','History']].map(([key,title])=>
         <button key={key} disabled={busy} aria-pressed={tab===key} onClick={()=>{if(tab!==key)change(key);}}>{title}</button>)}</div>
-      {notice&&<p role="status">{notice}</p>}
+      {notice&&<div role="status">{notice}</div>}
       {!page?.rows?<p>Loading…</p>:!page.rows.length?<p className="empty">{tab==='queue'?'No requests awaiting approval.':'No decisions yet.'}</p>:
         page.rows.map(o=><article key={o.order_id}>
           <div className="adm-line"><button className="plain" onClick={()=>{change('');open(o.learner);}}><Identity user={o}/></button>
@@ -193,7 +195,8 @@ function PaymentInbox({login,refresh,onError,onDecided,open}){
           <strong>{o.title}</strong>{o.coupon&&<span> · {o.coupon}</span>}
           <p>Coordinator · {o.coordinator}{o.reference?' · '+o.reference:''}</p>
           <small>Submitted {date(o.created_at)} IST</small>
-          {tab==='history'?<p>{o.status==='paid'?'Approved':'Declined'} by {o.reviewed_by} · {date(o.reviewed_at)} IST {o.reason&&' · '+o.reason}</p>:
+          {tab==='history'?<><p>{o.status==='paid'?'Approved':'Declined'} by {o.reviewed_by} · {date(o.reviewed_at)} IST {o.reason&&' · '+o.reason}</p>
+            {o.receipt&&<ReceiptDownload number={o.receipt} office/>}</>:
           decision?.id===o.order_id?<form onSubmit={decide}>
             {decision.action==='approve'?<p>Confirm you verified {money.format(o.amount/100)} with {o.coordinator}. This grants access immediately.</p>:
             <label>Reason shown to the learner<input required name="reason" maxLength={180} pattern=".*\S.*"/></label>}
@@ -268,7 +271,8 @@ function Learner({id,onError}){
     <section className="adm-panel"><h2>Payments</h2>
       {!orders.length&&<p className="empty">No orders yet.</p>}
       {orders.map(o=><article key={o.order_id}><div className="adm-line"><strong>{o.product}</strong><b>{money.format(o.amount/100)}</b></div>
-        <p>{o.mode==='test'?'Test · ':''}{o.status==='review'?'Awaiting approval':o.status} · {o.channel==='gateway_qr'?'UPI QR':o.channel}{o.reviewed_by?' · '+o.reviewed_by:''}{o.coupon?' · '+o.coupon:''}</p><small>{date(o.created_at)} · {o.order_id}</small></article>)}
+        <p>{o.mode==='test'?'Test · ':''}{o.status==='review'?'Awaiting approval':o.status} · {o.channel==='gateway_qr'?'UPI QR':o.channel}{o.reviewed_by?' · '+o.reviewed_by:''}{o.coupon?' · '+o.coupon:''}</p><small>{date(o.created_at)} · {o.order_id}</small>
+        {o.receipt&&<ReceiptDownload number={o.receipt} office/>}</article>)}
     </section>
   </div><Activity learner={id} onError={onError}/></div>;
 }
@@ -342,6 +346,7 @@ export default function District(){
       <Warning error={error}/>
       {!learner&&<AgniAdmin api={admin} onError={handleError}/>}
       <PaymentInbox key={data.login} login={data.login} refresh={refresh} onError={handleError} onDecided={()=>setRefresh(r=>r+1)} open={open}/>
+      {!learner&&<ReceiptRegister admin={admin} refresh={refresh} onError={handleError}/>}
       {learner?<Learner key={learner+refresh} id={learner} onError={handleError}/>:<>
         <section className="adm-totals">{totals.map(([name,value,Icon])=><article key={name}>
           <span><Icon size={17}/>{name}</span><b>{value}</b></article>)}</section>

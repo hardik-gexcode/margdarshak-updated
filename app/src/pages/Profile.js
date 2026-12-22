@@ -1,6 +1,7 @@
 import{useState,useRef,useEffect}from'react';
 import{useAuth}from'../context/AuthContext';
 import AppShell from'../components/AppShell';
+import {LearnerReceipts} from '../components/Receipts';
 import toast from'react-hot-toast';
 import{Camera,Save,User}from'lucide-react';
 
@@ -97,6 +98,7 @@ export default function Profile(){
           <p style={{color:'var(--muted)',fontSize:14}}>Update your details and upload a photo — your avatar comes alive in 3D.</p>
         </div>
 
+        <LearnerReceipts/>
         <div className="g2" style={{gap:24,alignItems:'start'}}>
           {/* Card col */}
           <div>

@@ -6,6 +6,7 @@ import { ArrowLeft, ArrowRight, Award, BookOpen, Clock3, Code2, Database, Trendi
 import { useAuth } from '../context/AuthContext';
 import AppShell from '../components/AppShell';
 import CoursePass from '../components/CoursePass';
+import {LearnerReceipts} from '../components/Receipts';
 import CoursePlayer from '../components/CoursePlayer';
 import CourseCheckpoint from '../components/CourseCheckpoint';
 import './courses.css';
@@ -126,6 +127,7 @@ function Classroom({ initial }) {
     {!course.enrolled && (user ? <CoursePass course={course} onAccess={enroll} enrolling={busy}/> : <div className="cp-enroll">
       <div><strong>₹99 per course · ₹599 for all nine</strong><p>This course has {course.count} lectures and {timeLabel(course.total)} of video.</p></div>
       <a className="cp-btn" href={'/?auth=login&next='+encodeURIComponent('/courses/'+course.id+(params.get('pace')==='6'?'?pace=6':''))}>Sign in to enroll <ArrowRight size={15}/></a></div>)}
+    {course.enrolled&&user&&<LearnerReceipts product={course.id}/>}
     {error && <p className="cp-alert" role="alert">{error}</p>}
     <div className={'cp-classroom' + (course.enrolled ? '' : ' preview')}>
       {course.enrolled && <section className="cp-lesson"><div className="cp-lesson-head"><span className="cp-label">Lecture {index + 1} of {course.count}</span><h2>{lesson.title}</h2>

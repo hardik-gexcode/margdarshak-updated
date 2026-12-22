@@ -1,4 +1,5 @@
 import {paymentEmail,supportEmail} from './SiteFooter';
+import {ReceiptDownload} from './Receipts';
 import { useEffect, useState } from 'react';
 import { Clock3, QrCode, Users } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
@@ -147,7 +148,8 @@ export default function CoursePass({course,onAccess, enrolling}) {
   const unapplied = coupon.trim().toUpperCase() !== (quote?.coupon || '');
   const canEnroll=status?.hasAccess || status?.purchased?.includes(course?.id);
   if(canEnroll) return <div className="cp-enroll"><div><strong>{status.hasPass?'All-course pass active':'This course is unlocked'}</strong>
-    <p>{status.hasPass?'Enroll in any course to start learning.':'Your purchase is confirmed. Enroll to start your first lecture.'}</p></div>
+    <p>{status.hasPass?'Enroll in any course to start learning.':'Your purchase is confirmed. Enroll to start your first lecture.'}</p>
+    {status.receipt&&<ReceiptDownload number={status.receipt.number}/>}</div>
     {onAccess && <button className="cp-btn" onClick={onAccess} disabled={enrolling}>{enrolling ? 'Enrolling…' : 'Enroll in course'}</button>}</div>;
   const locked=busy||confirming||unapplied;
   return <section className="cp-pass" aria-label="Course access">

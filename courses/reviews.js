@@ -1,4 +1,5 @@
 const {randomUUID}=require('node:crypto');
+const receipts=require('./receipts');
 
 function checkoutExtras({db,router,mode,quote,status,hasAccess,env,ready,pending,guarded,gateway,reconcile}){
   const dynamic=!!(ready&&env.RAZORPAY_QR_ENABLED!=='false');
@@ -89,6 +90,7 @@ function checkoutExtras({db,router,mode,quote,status,hasAccess,env,ready,pending
 
 function reviewRoutes(router,db,env,courseName){
   const mode=env.RAZORPAY_KEY_ID?.startsWith('rzp_test_')?'test':'live';
+  receipts.routes(router,db,mode,true);
   router.get('/payments',async(req,res)=>{
     const offset=Math.max(0,Math.min(parseInt(req.query.offset,10)||0,1e7));
     const decided=req.query.history==='true';
@@ -96,10 +98,12 @@ function reviewRoutes(router,db,env,courseName){
     if(req.query.summary==='true')return res.json({mode,...counts});
     const rows=await
       db.prepare(`SELECT o.order_id,o.learner,o.product,o.amount,o.coupon,o.channel,o.reference,o.coordinator,o.created_at,
-        o.status,o.reason,o.reviewed_by,o.reviewed_at,u.name,u.email FROM course_orders o JOIN users u ON u.id=o.learner
+        o.status,o.reason,o.reviewed_by,o.reviewed_at,u.name,u.email,r.seq,r.issued_at FROM course_orders o JOIN users u ON u.id=o.learner
+        LEFT JOIN course_receipts r ON r.order_id=o.order_id
         WHERE o.mode=? AND o.channel='coordinator' AND ${decided?"o.status IN ('paid','rejected')":"o.status='review'"}
         ORDER BY ${decided?'o.reviewed_at DESC':'o.created_at ASC'},o.order_id LIMIT 21 OFFSET ?`).all(mode,offset);
-    res.json({mode,...counts,more:rows.length>20,rows:rows.slice(0,20).map(row=>({...row,title:courseName(row.product)}))});
+    res.json({mode,...counts,more:rows.length>20,rows:rows.slice(0,20).map(row=>({...row,title:courseName(row.product),
+      receipt:row.seq?receipts.numberOf({...row,mode}):null}))});
   });
   router.post('/payments/:id',async(req,res)=>{
     const {decision}=req.body||{};
@@ -107,17 +111,20 @@ function reviewRoutes(router,db,env,courseName){
       return res.status(400).json({error:'Confirm your payment decision.'});
     const reason=decision==='reject'&&typeof req.body.reason==='string'?req.body.reason.trim():'';
     if(decision==='reject'&&(!reason||reason.length>180))return res.status(400).json({error:'Add a short reason for the learner.'});
+    let receipt;
     const result=await db.transaction(async()=>{
       const o=await db.prepare("SELECT * FROM course_orders WHERE order_id=? AND mode=? AND channel='coordinator'").get(req.params.id,mode);
       if(!o||o.status!=='review')return 'This request was already handled or is unavailable.';
       if(decision==='approve'&&await db.prepare("SELECT 1 FROM course_orders WHERE mode=? AND learner=? AND status='paid' AND product IN ('all',?)").get(mode,o.learner,o.product))return 'Access is already active. Check for a duplicate payment before closing this request.';
+      const at=Date.now();
       const changed=await db.prepare(`UPDATE course_orders SET status=?,reviewed_by=?,reviewed_at=?,reason=?
-        WHERE order_id=? AND status='review'`).run(decision==='approve'?'paid':'rejected',req.admin,Date.now(),reason,o.order_id);
+        WHERE order_id=? AND status='review'`).run(decision==='approve'?'paid':'rejected',req.admin,at,reason,o.order_id);
       if(!changed.changes)return 'Another admin already handled this request.';
+      if(decision==='approve')receipt=await receipts.issue(db,o,at);
       await req.activity?.(o.learner,decision==='approve'?'Payment approved':'Payment rejected',courseName(o.product)+' · '+req.admin);
     }).immediate();
     if(result)return res.status(409).json({error:result});
-    res.json({ok:true});
+    res.json({ok:true,receipt});
   });
 }
 module.exports={checkoutExtras,reviewRoutes};

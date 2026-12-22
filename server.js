@@ -93,6 +93,7 @@ const {activityLog,trackCourseChanges}=require('./activity');
 const activity=activityLog(db);
 app.use('/api',(req,res,next)=>{req.activity=activity;next();});
 const billing = require('./courses/payments').payments(db, auth);
+if(db)require('./courses/receipts').includeExisting(db);
 app.post('/api/payments/webhook', express.raw({type:'application/json',limit:'512kb'}), billing.webhook);
 app.use(['/api/chat','/api/analyze','/api/roadmap','/api/admin','/api/auth/reset-password'],express.json({limit:'10kb'}));
 app.use(express.json({ limit: '15mb' }));
@@ -352,7 +353,11 @@ app.get('/api/leaderboard', auth, async (req, res) => {
 
 app.get('/api/status',async(req,res)=>{
   if(db)await db.ready();
-  res.status(db?200:503).json({ok:!!db,aiMode:ai.configured?'gemini-configured':'unconfigured',db:db?.remote?'libsql':db?'sqlite':'unavailable'});
+  // Verify PDF dependencies, logo and fonts without creating a payment.
+  let receiptAssets=false;
+  try{receiptAssets=typeof require('./courses/receipt-pdf').render==='function';}
+  catch{console.error('Receipt PDF assets are unavailable.');}
+  res.status(db?200:503).json({ok:!!db,aiMode:ai.configured?'gemini-configured':'unconfigured',db:db?.remote?'libsql':db?'sqlite':'unavailable',receiptAssets});
 });
 app.use('/api',(err,req,res,next)=>{
   if(res.headersSent)return next(err);

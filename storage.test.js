@@ -31,8 +31,10 @@ async function checkStorage(file,phase){
   const client=createClient({url:pathToFileURL(file).href});
   try {
     const db=storage(client),auth=()=>{};
-    db.exec("CREATE TABLE IF NOT EXISTS users (id TEXT PRIMARY KEY, xp INTEGER DEFAULT 0, level INTEGER DEFAULT 1, badges TEXT DEFAULT '[]'); INSERT OR IGNORE INTO users(id) VALUES('learner');");
+    db.exec("CREATE TABLE IF NOT EXISTS users (id TEXT PRIMARY KEY, name TEXT DEFAULT 'Original learner', xp INTEGER DEFAULT 0, level INTEGER DEFAULT 1, badges TEXT DEFAULT '[]'); INSERT OR IGNORE INTO users(id) VALUES('learner');");
     const billing=payments(db,auth,{});
+    const receipts=require('./courses/receipts');
+    receipts.includeExisting(db);
     const courses=courseRoutes(db,auth,Date.now,undefined,billing);
     require('./courses/rewards').install(db);
     require('./agni').publicRoutes(db,auth);
@@ -46,9 +48,25 @@ async function checkStorage(file,phase){
       }).immediate(),/rollback/);
       assert.equal(await billing.hasAccess('learner','106106212'),false);
       await add.run('ok');
+      await db.prepare("UPDATE course_orders SET payment_id='pay_previous' WHERE order_id='ok'").run();
+      await db.prepare(`INSERT INTO course_orders(order_id,learner,mode,amount,coupon,status,created_at,product,channel)
+        VALUES('sample','learner','live',6930,'AGNIBYTES30','review',100,'106105191','coordinator')`).run();
+      await db.transaction(async()=>{
+        const order=await db.prepare("SELECT * FROM course_orders WHERE order_id='sample'").get();
+        await db.prepare("UPDATE course_orders SET status='paid',reviewed_by='admin',reviewed_at=1000 WHERE order_id='sample'").run();
+        assert.match(await receipts.issue(db,order,1000),/^MD-6970-000001$/);
+      }).immediate();
+      await db.prepare("UPDATE users SET name='Later name'").run();
       await db.prepare("INSERT INTO course_enrollments(learner,course,access_type,started_at) VALUES('learner','nptel-106106212','purchase','2026-11-01')").run();
       await budget('learner','pick','goal',async()=>({index:2}));
     } else {
+      const rows=await db.prepare('SELECT * FROM course_receipts ORDER BY seq').all();
+      assert.equal(rows.length,2);
+      assert.equal(rows[0].recipient,'Original learner');
+      assert.equal(rows[0].price,9900);
+      assert.equal(rows[1].order_id,'ok');
+      assert.equal(rows[1].confirmed_at,null);
+      assert.equal((await billing.status('learner','106105191')).receipt.number,'MD-6970-000001');
       assert.equal(await billing.hasAccess('learner','106106212'),true);
       assert.equal(await billing.hasAccess('learner','110105156'),false);
       const progress=await db.prepare("SELECT xp,badges FROM users WHERE id='learner'").get();

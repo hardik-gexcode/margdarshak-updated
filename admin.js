@@ -105,7 +105,9 @@ function adminRoutes(db, env = process.env) {
       FROM users u WHERE id=?`).get(id);
     if(!profile)return res.status(404).json({error:'Learner not found.'});
     const [orders,rows]=await Promise.all([
-      db.prepare('SELECT order_id,product,status,amount,coupon,mode,created_at,channel,reviewed_by,reason FROM course_orders WHERE learner=? ORDER BY created_at DESC').all(id),
+      db.prepare(`SELECT o.order_id,o.product,o.status,o.amount,o.coupon,o.mode,o.created_at,o.channel,o.reviewed_by,o.reason,
+        r.seq,r.issued_at FROM course_orders o LEFT JOIN course_receipts r ON r.order_id=o.order_id
+        WHERE o.learner=? ORDER BY o.created_at DESC`).all(id),
       db.prepare(`SELECT e.course,e.progress,e.started_at,c.id certificate,c.issued_at
         FROM course_enrollments e LEFT JOIN course_certificates c ON c.learner=e.learner AND c.course=e.course
         WHERE e.learner=? ORDER BY e.started_at DESC`).all(id)
@@ -117,7 +119,8 @@ function adminRoutes(db, env = process.env) {
       return {title,count,ended,submitted,watched,credited,total,correct,questions,certificate:row.certificate,started:row.started_at,issued:row.issued_at};
     });
     res.json({profile:{...profile,learnerId:require('./courses/learner-id').learnerId(id),badges:JSON.parse(profile.badges||'[]')},courses,
-      orders:orders.map(o=>({...o,product:courseName(o.product)}))});
+      orders:orders.map(o=>({...o,product:courseName(o.product),
+        receipt:o.seq&&o.mode===(env.RAZORPAY_KEY_ID?.startsWith('rzp_test_')?'test':'live')?require('./courses/receipts').numberOf(o):null}))});
   });
   router.post('/learners/:id/reset',async(req,res)=>{
     if(!req.is('application/json')||req.get('x-admin-action')!=='reset')

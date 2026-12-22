@@ -2,8 +2,10 @@ const express = require('express');
 const {createHmac, randomUUID, timingSafeEqual} = require('node:crypto');
 const {storage} = require('../storage');
 const catalog = require('./catalog');
+const receipts = require('./receipts');
 
-const PRICE=59900, SINGLE=9900, CURRENCY='INR'; // paise
+const CURRENCY='INR';
+const {priceFor}=require('./pricing');
 const products=new Map(catalog.map(c=>[c.id.replace(/^nptel-/,'') ,c]));
 const publicId=id=>id.replace(/^nptel-/,'');
 const paymentIdPattern=/^pay_[A-Za-z0-9]+$/;
@@ -38,6 +40,7 @@ function payments(database,auth,env=process.env,request=require('../provider-htt
       CREATE UNIQUE INDEX IF NOT EXISTS course_pending_approval ON course_orders(learner,mode,product) WHERE status='review';
       CREATE INDEX IF NOT EXISTS course_review_queue ON course_orders(mode,status,created_at);
       CREATE INDEX IF NOT EXISTS course_order_access ON course_orders(learner,mode,status);`);
+    receipts.install(db);
   }
   const entitlements=async learner=>new Set(db?(await db.prepare("SELECT product FROM course_orders WHERE learner=? AND mode=? AND status='paid'").all(learner,mode)).map(o=>o.product):[]);
   const hasPass=async learner=>(await entitlements(learner)).has('all');
@@ -47,7 +50,6 @@ function payments(database,auth,env=process.env,request=require('../provider-htt
   };
   const pending=(learner,product)=>db.prepare("SELECT * FROM course_orders WHERE learner=? AND mode=? AND product=? AND status='pending'").get(learner,mode,product);
   const orderById=id=>db.prepare('SELECT * FROM course_orders WHERE mode=? AND order_id=?').get(mode,id);
-  const priceFor=product=>product==='all'?PRICE:SINGLE;
   function quote(product,raw){
     if(raw!=null && typeof raw!=='string')return null;
     const price=priceFor(product),coupon=(raw||'').trim().toUpperCase();
@@ -81,7 +83,10 @@ function payments(database,auth,env=process.env,request=require('../provider-htt
     if(payment.status==='refunded'||payment.amount_refunded>=order.amount){
       await db.prepare("UPDATE course_orders SET status='refunded',payment_id=? WHERE order_id=? AND (payment_id IS NULL OR payment_id=?)").run(payment.id,order.order_id,payment.id);
     }else if(payment.status==='captured'&&payment.captured===true){
-      await db.prepare("UPDATE course_orders SET status='paid',payment_id=? WHERE order_id=? AND status IN ('pending','expired')").run(payment.id,order.order_id);
+      await db.transaction(async()=>{
+        const changed=await db.prepare("UPDATE course_orders SET status='paid',payment_id=? WHERE order_id=? AND status IN ('pending','expired')").run(payment.id,order.order_id);
+        if(changed.changes)await receipts.issue(db,order,Date.now());
+      }).immediate();
     }
   }
   async function reconcile(order){
@@ -137,11 +142,14 @@ function payments(database,auth,env=process.env,request=require('../provider-htt
     req.product=product;
     next();
   });
+  receipts.routes(router,db,mode);
   const extras=require('./reviews').checkoutExtras({db,router,mode,quote,status,hasAccess,env,ready,pending,guarded,gateway,reconcile});
   async function status(learner,product='all'){
     const [paid,current,review]=await Promise.all([entitlements(learner),db&&pending(learner,product),db&&extras.latest(learner,product)]);
     const price=priceFor(product);
-    return {product,hasPass:paid.has('all'),hasAccess:paid.has('all')||paid.has(product),
+    const access=paid.has('all')||paid.has(product);
+    return {product,hasPass:paid.has('all'),hasAccess:access,
+      receipt:access?await receipts.forProduct(db,mode,learner,product):null,
       purchased:[...paid].filter(p=>p!=='all'),ready,mode,price,currency:CURRENCY,
       methods:extras.methods,review:review&&['review','rejected'].includes(review.status)?review:null,
       qr:current?.channel==='gateway_qr'?{image:current.qr_url,expires:current.expires_at}:null,
