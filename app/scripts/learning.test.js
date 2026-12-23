@@ -106,6 +106,31 @@ test('all nine cards are vocational courses with no institutional claims',async 
   assert.doesNotMatch(w.document.body.textContent,/\bIIT\b|NPTEL|Chennai Mathematical Institute/i);
 });
 
+test('the player merges a compact pause update without replacing the video or syllabus',async t=>{
+  const course=catalog[0],lesson=course.lectures[0];
+  const detail=describe(course,{},null,true);
+  const updates=[];
+  const {w,wait}=await open(t,'/courses/'+detail.id,(url,body)=>{
+    if(!body)return detail;
+    if(url.endsWith('/play'))return {token:'test'};
+    updates.push(body);
+    return {progress:{id:lesson.id,watched:5,resume:5},watched:5};
+  },true);
+  const v=await wait('video[src]');
+  const src=v.src;
+  Object.defineProperties(v,{readyState:{value:4},paused:{value:false}});
+  v.currentTime=lesson.clipStart;
+  v.dispatchEvent(new w.Event('playing'));
+  v.dispatchEvent(new w.Event('pause'));
+  const label=await wait('.cp-lesson-footer span');
+  for(let i=0;i<80&&!label.textContent.startsWith('5s of');i++)await new Promise(r=>setTimeout(r,12));
+  assert.equal(updates.length,1);
+  assert.equal(updates[0].compact,true);
+  assert.match(label.textContent,/^5s of/);
+  assert.equal(w.document.querySelector('video[src]'),v);
+  assert.equal(v.src,src);
+});
+
 test('player honors source bounds, resumes on the right clock and opens one checkpoint on seek',async t=>{
   const course=catalog.find(c=>c.id.endsWith('111104089'));
   const lesson=course.lectures[0];

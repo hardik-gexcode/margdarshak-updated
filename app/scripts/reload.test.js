@@ -19,12 +19,40 @@ test('every app entry has visible HTML, local styles and its matching inline scr
   for(const path of paths){
     const response=await fetch(origin+path);
     assert.equal(response.status,200,path);
-    assert.match(response.headers.get('cache-control'),/no-cache|no-store/,path);
+    if(path==='/admin'||path==='/reset-password'){
+      assert.match(response.headers.get('cache-control'),/no-store/,path);
+      assert.equal(response.headers.get('vercel-cdn-cache-control'),null,path);
+    }else{
+      assert.match(response.headers.get('cache-control'),/max-age=0, must-revalidate/,path);
+      assert.match(response.headers.get('vercel-cdn-cache-control'),/max-age=86400/,path);
+    }
     const html=await response.text();
     assert.match(html,/<div id="root">\s*(?:<!--preview-->\s*)?<main/,path);
     assert.match(html,/<script id="app-code">[\s\S]{10000,}<\/script>/,path);
     assert.match(html,/<style>[^<]{1000,}/,path);
     assert.doesNotMatch(html,/<script[^>]+\bsrc=|<link[^>]+rel="stylesheet"|@import\s+url\(/i,path);
+  }
+});
+
+test('public files support cached seeking and only public API data opts into CDN reuse',async()=>{
+  for(const name of ['hero-forest-scrub','hero-forest','hq-map-scrub','login-paper']){
+    const file=await fetch(origin+'/videos/'+name+'.mp4',{headers:{Range:'bytes=0-31'}});
+    assert.equal(file.status,206);
+    assert.equal((await file.arrayBuffer()).byteLength,32);
+    assert.match(file.headers.get('cache-control'),/max-age=604800/);
+  }
+  for(const path of ['/','/api/catalog','/api/catalog/106105171']){
+    const r=await fetch(origin+path);
+    assert.equal(r.status,200);
+    assert.match(r.headers.get('vercel-cdn-cache-control'),/max-age=86400/);
+    assert.equal(r.headers.get('set-cookie'),null);
+    await r.body.cancel();
+  }
+  for(const path of ['/api/me','/api/courses','/api/payments/receipts','/api/admin/receipts']){
+    const r=await fetch(origin+path);
+    assert.equal(r.status,401);
+    assert.equal(r.headers.get('vercel-cdn-cache-control'),null);
+    assert.match(r.headers.get('cache-control'),/no-store/);
   }
 });
 

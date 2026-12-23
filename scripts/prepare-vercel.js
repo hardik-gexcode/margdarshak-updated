@@ -4,10 +4,9 @@ const root=path.resolve(__dirname,'..');
 require('./receipt-assets').bundle();
 require('../courses/receipt-pdf').check().then(()=>console.log('Receipt PDF rendering verified.'));
 const destination=path.join(root,'public');
-fs.mkdirSync(destination,{recursive:true});
-for(const dir of ['assets','videos']) {
-  fs.cpSync(path.join(root,dir),path.join(destination,dir),{recursive:true});
-}
+// Media must already be in public/ when Vercel discovers static files.
+// Never duplicate it in the server function.
+for(const dir of ['assets','videos'])fs.accessSync(path.join(destination,dir));
 fs.cpSync(path.join(root,'app/build/static'),path.join(destination,'static'),{recursive:true});
 fs.copyFileSync(path.join(root,'app/public/favicon.ico'),path.join(destination,'favicon.ico'));
 fs.copyFileSync(path.join(root,'app/public/logo-mark.png'),path.join(destination,'logo-mark.png'));

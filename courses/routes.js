@@ -73,11 +73,14 @@ function courseRoutes(db, auth, now = Date.now, published = catalog, billing = r
   db=require('../storage').storage(db);
   const router = express.Router();
   // Guests can always inspect the published syllabus, including when learner storage is offline.
-  router.get('/catalog', (req, res) => res.json(published.map(c => describe(c, null, null))));
+  // The guest catalog is based only on files in this deployment.
+  const publicCatalog=res=>res.set('Cache-Control','public, max-age=0, must-revalidate')
+    .set('Vercel-CDN-Cache-Control','public, max-age=86400');
+  router.get('/catalog', (req, res) => publicCatalog(res).json(published.map(c => describe(c, null, null))));
   router.get('/catalog/:id', (req, res) => {
     const course = published.find(c => matchesId(c, req.params.id));
     if (!course) return res.status(404).json({ error: 'Course not found.' });
-    res.json(describe(course, null, null, true));
+    publicCatalog(res).json(describe(course, null, null, true));
   });
   router.use('/courses', auth);
   router.use(['/courses', '/certificates'], (req, res, next) => {
@@ -226,6 +229,13 @@ function courseRoutes(db, auth, now = Date.now, published = catalog, billing = r
     }
     const result = await sample.immediate(req);
     if (result.error) return res.status(result.status).json({ error: result.error });
+    // Older tabs still expect the full course. End events always need it for
+    // questions and any newly awarded certificate. Ordinary saves only change
+    // playback counters, never the syllabus, video URLs or answer choices.
+    if(req.body.compact===true && req.body.event!=='ended'){
+      const {id,watched,resume}=result.course.lectures.find(l=>l.id===req.lecture.id);
+      return res.json({progress:{id,watched,resume},watched:result.course.watched});
+    }
     res.json(result.course);
   });
   const grade = db.transaction(async req => {

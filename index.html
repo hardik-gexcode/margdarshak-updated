@@ -324,7 +324,7 @@ nav:not(.on-light) .mg-brand img {filter:url(#brand-clear) url(#brand-night) dro
 
 <section id="bridge">
   <video class="bridge-video" muted loop autoplay playsinline preload="none">
-    <source src="/videos/hero-forest.mp4" type="video/mp4">
+    <source data-src="/videos/hero-forest.mp4" type="video/mp4">
   </video>
   <div class="bridge-scrim"></div>
   <div class="bridge-copy">
@@ -337,8 +337,8 @@ nav:not(.on-light) .mg-brand img {filter:url(#brand-clear) url(#brand-night) dro
 <section id="hqx">
   <div class="hqx-track">
     <div class="hqx-sticky">
-      <video id="hqVideo" class="hqx-video" muted playsinline preload="auto">
-        <source src="/videos/hq-map-scrub.mp4" type="video/mp4">
+      <video id="hqVideo" class="hqx-video" muted playsinline preload="none">
+        <source data-src="/videos/hq-map-scrub.mp4" type="video/mp4">
       </video>
       <div class="hqx-scrim"></div>
       <div class="hqx-head">
@@ -520,8 +520,8 @@ nav:not(.on-light) .mg-brand img {filter:url(#brand-clear) url(#brand-night) dro
 </footer>
 
 <div id="authModal" class="am-overlay">
-  <video id="authVideo" class="am-video" muted playsinline preload="auto">
-    <source src="/videos/login-paper.mp4" type="video/mp4">
+  <video id="authVideo" class="am-video" muted playsinline preload="none">
+    <source data-src="/videos/login-paper.mp4" type="video/mp4">
   </video>
   <div class="am-vignette"></div>
   <button class="am-close" id="amClose" type="button" aria-label="Close">✕</button>
@@ -584,8 +584,31 @@ document.addEventListener('click',e=>{
 });
 
 // SCROLL REVEAL
-const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1});
-document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1});
+  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+}else document.querySelectorAll('.rv').forEach(el=>el.classList.add('in'));
+
+// Keep the original media and scroll clocks. A deferred source avoids early
+// downloads even in browsers that ignore preload="none" for autoplay.
+function prepareClip(video){
+  const source=video.querySelector('source[data-src]');
+  if(!source)return;
+  video.preload='auto';
+  source.src=source.dataset.src;
+  source.removeAttribute('data-src');
+  video.load();
+}
+function prepareNearby(section,video){
+  if(!('IntersectionObserver' in window)){prepareClip(video);return;}
+  const observer=new IntersectionObserver(entries=>{
+    if(!entries.some(e=>e.isIntersecting))return;
+    observer.disconnect();
+    prepareClip(video);
+  },{rootMargin:Math.ceil(window.innerHeight*1.2)+'px 0px'});
+  observer.observe(section);
+}
+prepareNearby(document.getElementById('bridge'),document.querySelector('.bridge-video'));
 
 // HERO VIDEO — scrolling scrubs the video itself (same technique as the HQ Explorer)
 (function(){
@@ -594,8 +617,9 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
   const sunFlash=document.getElementById('sunFlash');
   if(!track||!video)return;
   let ready=false;
-  video.addEventListener('loadedmetadata',()=>{ready=true;video.pause();video.currentTime=0.001;render();});
-  video.load();
+  function onReady(){ready=true;video.pause();video.currentTime=0.001;render();}
+  if(video.readyState>=1)onReady();
+  else video.addEventListener('loadedmetadata',onReady,{once:true});
   function render(){
     const rect=track.getBoundingClientRect();
     const total=track.offsetHeight-window.innerHeight;
@@ -691,8 +715,8 @@ new IntersectionObserver(es=>{
   ];
 
   let ready=false;
-  video.addEventListener('loadedmetadata',()=>{ready=true;video.pause();video.currentTime=CHAPTERS[0].range[0]+0.001;});
-  video.load();
+  video.addEventListener('loadedmetadata',()=>{ready=true;video.pause();video.currentTime=CHAPTERS[0].range[0]+0.001;render();});
+  prepareNearby(track,video);
 
   let currentChapter=-1;
   function render(){
@@ -801,6 +825,7 @@ new IntersectionObserver(es=>{
   }
 
   function open(initialMode){
+    prepareClip(video);
     mode=initialMode==='signup'?'signup':'login';
     applyMode();
     errorEl.hidden=true;
@@ -838,6 +863,9 @@ new IntersectionObserver(es=>{
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay.classList.contains('open'))close();});
 
   document.querySelectorAll('[data-auth]').forEach(el=>{
+    for(const event of ['pointerenter','focus','pointerdown']){
+      el.addEventListener(event,()=>prepareClip(video),{once:true});
+    }
     el.addEventListener('click',e=>{
       e.preventDefault();
       open(el.getAttribute('data-auth'));

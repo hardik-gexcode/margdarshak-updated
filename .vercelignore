@@ -6,5 +6,10 @@
 uploads/
 **/node_modules/
 app/build/
-/public/
+/public/static/
+/public/favicon.ico
+/public/logo-mark.png
+/public/index.html
+/public/learner.html
+/courses/receipt-assets.json
 **/*.log

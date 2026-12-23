@@ -53,7 +53,7 @@ export default function CoursePlayer({ courseId, lecture, onProgress, onEnded })
       if (event !== 'tick') session = null;
       enqueue(async () => {
         if (!current.token) return;
-        const updated = await request('/progress', { event, position: pos, token: current.token });
+        const updated = await request('/progress', { event, position: pos, token: current.token, compact: true });
         if (disposed) return;
         callbacks.current.onProgress(updated);
         if (event === 'ended') {

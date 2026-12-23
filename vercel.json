@@ -4,5 +4,15 @@
   "regions": [
     "bom1"
   ],
-  "buildCommand": "npm run vercel-build"
+  "buildCommand": "npm run vercel-build",
+  "headers": [
+    {
+      "source": "/videos/(.*)",
+      "headers": [{"key":"Cache-Control","value":"public, max-age=604800"}]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [{"key":"Cache-Control","value":"public, max-age=86400"}]
+    }
+  ]
 }

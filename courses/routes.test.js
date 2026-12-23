@@ -38,9 +38,9 @@ async function fixture(t, course = catalog[0], published = catalog) {
     const { status, data } = await api(route(lecture) + '/play', { position });
     assert.equal(status, 200); return data.token;
   }
-  async function progress(lecture, token, position, elapsed, event = 'tick') {
+  async function progress(lecture, token, position, elapsed, event = 'tick', compact) {
     now += Math.round(elapsed * 1000);
-    return api(route(lecture) + '/progress', { token, position, event });
+    return api(route(lecture) + '/progress', { token, position, event, compact });
   }
   async function watchEnd(lecture, seconds) {
     let position = lecture.duration - seconds;
@@ -69,6 +69,28 @@ test('sign-in, enrollment, lecture allowlist, and server-side quiz permissions',
   assert.equal((await api(route(lesson) + '/checkpoint', { answers: [false] })).status, 400);
   assert.equal((await api(base)).data.lectures[0].questions, undefined);
   assert.equal((await api('/certificates/unknown', undefined, '')).status, 404);
+});
+
+test('compact updates retain watch time, resume and full end-of-lecture checkpoints',async t=>{
+  const course=require('./catalog')[0],lesson=course.lectures[0];
+  const {api,base,play,progress}=await fixture(t,course,[course]);
+  const full=(await api(base+'/enroll',{})).data;
+  const token=await play(lesson,0);
+  const tick=await progress(lesson,token,5,5,'tick',true);
+  assert.deepEqual(tick.data,{watched:5,progress:{id:lesson.id,watched:5,resume:5}});
+  assert.ok(JSON.stringify(tick.data).length*100 < JSON.stringify(full).length);
+  const stop=await progress(lesson,token,9,4,'stop',true);
+  assert.equal(stop.data.progress.resume,9);
+  const saved=(await api(base)).data.lectures[0];
+  assert.equal(saved.resume,9);
+  assert.equal(saved.watched,9);
+  const next=await play(lesson,9);
+  const legacy=await progress(lesson,next,10,1);
+  assert.equal(legacy.data.lectures.length,course.lectures.length);
+  const end=await progress(lesson,next,lesson.duration,1,'ended',true);
+  assert.equal(end.data.lectures[0].ended,true);
+  assert.equal(end.data.lectures[0].questions.length,lesson.questions.length);
+  assert.equal(end.data.watched,10);
 });
 
 test('only unique observed intervals count, with one player across courses', async t => {

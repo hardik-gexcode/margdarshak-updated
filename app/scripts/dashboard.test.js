@@ -40,7 +40,8 @@ test('new and returning learners can reach the dashboard after registration and 
   t.after(()=>new Promise(resolve=>server.close(resolve)));
   const origin='http://127.0.0.1:'+server.address().port;
   const entry=await fetch(origin+'/dashboard');
-  assert.match(entry.headers.get('cache-control'),/no-store/);
+  assert.match(entry.headers.get('cache-control'),/max-age=0, must-revalidate/);
+  assert.match(entry.headers.get('vercel-cdn-cache-control'),/max-age=86400/);
   assert.ok(await entry.text()===page,'Expected the standalone dashboard HTML');
   const account={email:'demo@example.invalid',name:'Sample Learner',password:require('node:crypto').randomUUID()};
   for(const route of ['register','login']){

@@ -93,6 +93,14 @@ function Classroom({ initial }) {
   const lesson = course.lectures.find(l => l.id === active);
   const index = course.lectures.indexOf(lesson);
   async function onCourseChange(next) {
+    if (next.progress) {
+      const {id, watched, resume} = next.progress;
+      setCourse(previous => ({
+        ...previous, watched: next.watched,
+        lectures: previous.lectures.map(l => l.id === id ? {...l, watched, resume} : l),
+      }));
+      return;
+    }
     setCourse(next);
     if ((!course.enrolled && next.enrolled) || (!course.certificateId && next.certificateId)) {
       try {

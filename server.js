@@ -21,13 +21,12 @@ if (!process.env.VERCEL && !process.env.TURSO_DATABASE_URL && !fs.existsSync(UPL
 if(!process.env.VERCEL && !process.env.TURSO_DATABASE_URL) app.use('/uploads', express.static(UPLOAD));
 
 // ─── Cinematic video assets (hero, HQ map, login) ─────────────────────────────
-const VIDEOS = path.join(__dirname, 'videos');
-app.use('/videos', express.static(VIDEOS, {
-  setHeaders: (res) => res.setHeader('Accept-Ranges', 'bytes') // enables scrubbing/seek
-}));
-
-const ASSETS = path.join(__dirname, 'assets');
-app.use('/assets', express.static(ASSETS));
+// Vercel serves these directly from public/. Local/self-hosted Express
+// handles range requests and gives browsers the same reuse window.
+if(!process.env.VERCEL || process.env.VERCEL_ENV==='development'){
+  app.use('/videos',express.static(path.join(__dirname,'public','videos'),{maxAge:'7d'}));
+  app.use('/assets',express.static(path.join(__dirname,'public','assets'),{maxAge:'1d'}));
+}
 info.registerInfoPages(app);
 
 // ─── SQLite (better-sqlite3 — synchronous, file-based, free, no cloud) ────────
@@ -78,6 +77,9 @@ try {
   db=null;
 }
 app.use('/api',async(req,res,next)=>{
+  // Keep account, payment and learning data private by default. Only the
+  // unpersonalized public catalog opts into shared caching below.
+  res.set('Cache-Control','private, no-store');
   if(req.path==='/status' || (req.method==='GET' && /^\/catalog(?:\/|$)/.test(req.path)))return next();
   if(!db && (hosted || cloud || process.env.NODE_ENV==='production'))return res.status(503).json({error:'Persistent storage is not configured.'});
   if(db)await db.ready();
@@ -374,7 +376,7 @@ const LANDING = path.join(__dirname, 'index.html');
 
 // Landing page FIRST — before React static, so / always shows landing
 const homepage = search.home(fs.readFileSync(LANDING, 'utf8'));
-app.get('/', (_req, res) => res.type('html').send(homepage));
+app.get('/', (_req, res) => revalidate(res).send(homepage));
 app.get('/index.html', (_req, res) => res.redirect(301, '/'));
 
 // Validate the self-contained document on reload. The browser can reuse
@@ -384,7 +386,9 @@ function learnerPage() {
   return learnerShell ??= fs.readFileSync(path.join(BUILD,'index.html'),'utf8');
 }
 function revalidate(res) {
-  return res.set('Cache-Control','private, no-cache, must-revalidate').type('html');
+  // Only for identical, build-time HTML. Learner data is fetched separately.
+  return res.set('Cache-Control','public, max-age=0, must-revalidate')
+    .set('Vercel-CDN-Cache-Control','public, max-age=86400').type('html');
 }
 
 app.get(['/courses','/courses/:course'], (req,res) => {
@@ -394,7 +398,8 @@ app.get(['/courses','/courses/:course'], (req,res) => {
     // Older short courses are available to existing learners only.
     const known = require('./courses/legacy-catalog').some(c=>c.id===id);
     res.set('X-Robots-Tag','noindex');
-    return revalidate(res).status(known ? 200 : 404).send(learnerPage());
+    if(!known)return res.set('Cache-Control','no-store').status(404).type('html').send(learnerPage());
+    return revalidate(res).send(learnerPage());
   }
   if (course && course.id===id) {
     return res.redirect(301,search.coursePath(course)+(req.query.pace==='6'?'?pace=6':''));
@@ -404,7 +409,7 @@ app.get(['/courses','/courses/:course'], (req,res) => {
 
 // Both post-login routes carry their own styles and code across deployments.
 app.get('/dashboard',(req,res)=>{
-  res.set('Cache-Control','private, no-store');
+  revalidate(res);
   const page=path.join(BUILD,'dashboard.html');
   res.sendFile(fs.existsSync(page)?page:path.join(BUILD,'index.html'));
 });
@@ -427,6 +432,7 @@ const learnerRoutes=['/learner.html','/reset-password','/auth','/analyze','/road
 app.get(learnerRoutes,(req,res)=>{
   const title={'/agni-lab':'Agni Lab','/agni-meter':'Agni Meter'}[req.path.toLowerCase().replace(/\/$/,'')];
   const shell=learnerPage();
+  if(/^\/reset-password\/?$/i.test(req.path))return res.set('Cache-Control','private, no-store').type('html').send(shell);
   revalidate(res).send(title ? shell.replace('<title>Margdarshak</title>','<title>'+title+' · Margdarshak</title>')
     .replace('<h1>Margdarshak</h1>','<h1>'+title+'</h1>') : shell);
 });
