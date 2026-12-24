@@ -1,6 +1,12 @@
 const fs=require('node:fs');
 const path=require('node:path');
 const root=path.resolve(__dirname,'..');
+// Optional operator-initiated staged recovery. No HTTP route can start a restore.
+if (process.env.MG_RESTORE_RECIPIENT && process.env.VERCEL_ENV === 'production') {
+  require('../backups/recovery').stage(require('@vercel/blob'), process.env.MG_RESTORE_DAY,
+    process.env.MG_RESTORE_RECIPIENT).then(() => console.log('Encrypted recovery transfer prepared.'))
+    .catch(() => { console.error('Could not prepare encrypted recovery transfer.'); process.exitCode=1; });
+}
 require('./receipt-assets').bundle();
 require('../courses/receipt-pdf').check().then(()=>console.log('Receipt PDF rendering verified.'));
 const destination=path.join(root,'public');

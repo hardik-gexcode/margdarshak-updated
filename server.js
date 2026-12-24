@@ -8,6 +8,7 @@ const crypto = require('crypto');
 
 require('express-async-errors');
 const app = express();
+app.get('/api/internal/cloud-backup', require('./backups/cloud').handler());
 app.use(cors());
 const search = require('./search');
 const catalog = require('./courses/catalog');

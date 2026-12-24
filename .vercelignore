@@ -3,6 +3,8 @@
 **/*.db
 **/*.db-*
 **/*.sqlite*
+**/*.mdbak
+**/*.mgrestore
 uploads/
 **/node_modules/
 app/build/

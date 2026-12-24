@@ -5,6 +5,9 @@
     "bom1"
   ],
   "buildCommand": "npm run vercel-build",
+  "crons": [
+    {"path": "/api/internal/cloud-backup", "schedule": "0 21 * * *"}
+  ],
   "headers": [
     {
       "source": "/videos/(.*)",
