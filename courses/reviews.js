@@ -94,7 +94,11 @@ function reviewRoutes(router,db,env,courseName){
   router.get('/payments',async(req,res)=>{
     const offset=Math.max(0,Math.min(parseInt(req.query.offset,10)||0,1e7));
     const decided=req.query.history==='true';
-    const counts=await db.prepare("SELECT count(*) FILTER (WHERE status='review') total,max(created_at) newest FROM course_orders WHERE mode=? AND channel='coordinator'").get(mode);
+    // Keep the notification timestamp after a decision. Count only pending
+    // rows and look up the last submission via its own index.
+    const counts=await db.prepare(`SELECT count(*) total,
+      (SELECT max(created_at) FROM course_orders WHERE mode=? AND channel='coordinator') newest
+      FROM course_orders WHERE mode=? AND status='review' AND channel='coordinator'`).get(mode,mode);
     if(req.query.summary==='true')return res.json({mode,...counts});
     const rows=await
       db.prepare(`SELECT o.order_id,o.learner,o.product,o.amount,o.coupon,o.channel,o.reference,o.coordinator,o.created_at,

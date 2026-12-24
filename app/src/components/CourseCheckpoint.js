@@ -21,7 +21,7 @@ export default function CourseCheckpoint({ courseId, lecture, onProgress, onClos
     setBusy(true); setError('');
     try {
       const data = await api('/courses/' + courseId + '/lectures/' + lecture.id + '/checkpoint', {
-        method: 'POST', body: { answers: lecture.questions.map((_, i) => answers[i]) },
+        method: 'POST', body: { sync: 2, answers: lecture.questions.map((_, i) => answers[i]) },
       });
       onProgress(data.course);
       setCertificate(data.course.certificateId);

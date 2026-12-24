@@ -5,7 +5,7 @@ import { useAuth } from '../context/AuthContext';
 let playbackQueue = Promise.resolve();
 
 export default function CoursePlayer({ courseId, lecture, onProgress, onEnded }) {
-  const { api } = useAuth();
+  const { api, user } = useAuth();
   const element = useRef(null);
   const resume = useRef(lecture.resume);
   const headerCrops = useRef(lecture.headerCrops || []);
@@ -14,11 +14,31 @@ export default function CoursePlayer({ courseId, lecture, onProgress, onEnded })
   const [error, setError] = useState('');
   const [retry, setRetry] = useState(0);
   const { id, title, duration, mediaUrl, clipStart = 0, clipEnd } = lecture;
+  const bookmark = user?.id ? ['mg_resume',user.id,courseId,id].join(':') : null;
 
   useEffect(() => {
     if (!mediaUrl) return;
     const video = element.current;
-    let disposed = false, session = null, lastPosition = 0, lastSeen = 0, lastSent = 0;
+    let disposed = false, session = null, lastPosition = 0, lastSeen = 0, lastSent = 0, lastLocal = 0;
+    let confirmed = resume.current;
+    // Store only the cursor, never a login token, answers, or completion credit.
+    // Discard it when another device has moved the server's resume point.
+    function bookmarkPosition(){
+      try {
+        const saved=bookmark && JSON.parse(localStorage.getItem(bookmark));
+        if(saved && saved.base===confirmed && Date.now()-saved.at<86400000 &&
+          Number.isFinite(saved.pos) && saved.pos>=0 && saved.pos<duration)return saved.pos;
+      } catch { /* The player still works with browser storage disabled. */ }
+      return confirmed;
+    }
+    function remember(pos){
+      try {
+        if(bookmark)localStorage.setItem(bookmark,JSON.stringify({base:confirmed,pos:Math.floor(pos),at:Date.now()}));
+      } catch { /* A failed local write must never stop the video. */ }
+    }
+    function forget(){
+      try { if(bookmark)localStorage.removeItem(bookmark); } catch { /* Storage unavailable. */ }
+    }
     const base = '/courses/' + courseId + '/lectures/' + id;
     const endTime = clipStart + duration;
     const position = () => Math.max(0, Math.min(duration, video.currentTime - clipStart));
@@ -53,11 +73,16 @@ export default function CoursePlayer({ courseId, lecture, onProgress, onEnded })
       if (event !== 'tick') session = null;
       enqueue(async () => {
         if (!current.token) return;
-        const updated = await request('/progress', { event, position: pos, token: current.token, compact: true });
+        const updated = await request('/progress', { event, position: pos, token: current.token, compact: true, sync: 2 });
+        const saved=updated.progress || updated.lectures.find(l=>l.id===id);
+        if(saved){
+          confirmed=resume.current=saved.resume;
+          if(!session||session===current)forget();
+        }
         if (disposed) return;
         callbacks.current.onProgress(updated);
         if (event === 'ended') {
-          if (updated.lectures.find(l => l.id === id)?.ended) callbacks.current.onEnded(id);
+          if (saved?.ended) callbacks.current.onEnded(id);
           else {finishing=false;setError('Could not save completion. Go to the end to try again.');}
         }
       });
@@ -68,9 +93,16 @@ export default function CoursePlayer({ courseId, lecture, onProgress, onEnded })
       const current = {};
       session = current;
       lastPosition = position();
-      lastSeen = lastSent = performance.now();
+      lastSeen = lastSent = lastLocal = performance.now();
       const initial = lastPosition;
-      enqueue(async () => { current.token = (await request('/play', { position: initial })).token; });
+      enqueue(async () => {
+        const opened=await request('/play',{position:initial,sync:2});
+        current.token=opened.token;
+        // Old API versions still receive their original five-second saves.
+        current.interval=(opened.syncSeconds||5)*1000;
+        current.initial=initial;
+        current.ranges=opened.ranges;
+      });
     }
     function stop() { send('stop', lastPosition); }
     function sample() {
@@ -82,10 +114,22 @@ export default function CoursePlayer({ courseId, lecture, onProgress, onEnded })
       }
       lastPosition = pos;
       lastSeen = now;
-      if (now - lastSent >= 5000) { lastSent = now; send('tick', pos); }
+      if (now - lastLocal >= 5000) {
+        lastLocal=now;
+        remember(pos);
+        // Match the existing display cadence, counting replays only once.
+        // Only server acknowledgements can change scores or earned hours.
+        if(session.ranges){
+          const from=session.initial;
+          const watched=session.ranges.reduce((n,[a,b])=>n+Math.max(0,b-a)
+            -Math.max(0,Math.min(pos,b)-Math.max(from,a)),Math.max(0,pos-from));
+          callbacks.current.onProgress({progress:{id,watched:Math.min(duration,Math.floor(watched)),resume:Math.floor(pos)}});
+        }
+      }
+      if (session.token && now - lastSent >= session.interval) { lastSent = now; send('tick', pos); }
     }
     function ready() {
-      const target = clipStart + Math.min(resume.current || 0, Math.max(0, duration - 1));
+      const target = clipStart + Math.min(bookmarkPosition() || 0, Math.max(0, duration - 1));
       updateHeader(target);
       if (Number.isFinite(video.duration) && Math.abs(video.currentTime - target) > 0.05) {
         video.currentTime = Math.min(target, Math.max(0, video.duration - 1));
@@ -158,7 +202,7 @@ export default function CoursePlayer({ courseId, lecture, onProgress, onEnded })
       video.removeAttribute('src');
       video.load();
     };
-  }, [api, courseId, id, duration, mediaUrl, clipStart, clipEnd, retry]);
+  }, [api, courseId, id, duration, mediaUrl, clipStart, clipEnd, retry, bookmark]);
 
   if (!mediaUrl) return <div className="cp-paused" role="status">This recording is currently unavailable.</div>;
   return <>

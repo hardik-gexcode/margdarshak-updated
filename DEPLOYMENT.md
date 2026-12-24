@@ -1,5 +1,13 @@
 # GitHub and Vercel setup for Margdarshak
 
+## Course traffic and release checks
+
+Run `node scripts/check-course-capacity.js` for a loopback exercise with 1,000 synthetic enrollments and one full completion per course. Run `node scripts/check-course-capacity.js --full` for 1,000 full completions distributed across the catalog. Both modes use in-memory SQLite, simulated time and test identities. The exhaustive mode dispatches directly through the course router. Neither uses production, fetches videos, tests payment providers or measures simultaneous production capacity.
+
+New players update their local resume position approximately every five seconds and synchronize active playback at the interval returned by the server (currently 240 seconds). Pauses, seeks, hiding the tab, leaving a lesson and reaching its end also trigger a save. A sudden device shutdown can leave unsynced time. Local positions are scoped to one learner and lesson, expire after one day and cannot grant access, XP, a score or a certificate. Keep the original response format available to tabs opened before the release.
+
+The database retains enrollment, progress, order, receipt and certificate records. The server renders receipt files on demand. Never cache account, payment or certificate responses at a shared edge. Keep database backups outside the repository and verify the restored copy in isolation before any recovery.
+
 The deployment uses the repository root. Vercel runs the Express server in `server.js`. Express handles the homepage and all direct React paths, including `/admin`, `/courses/:course` and `/verify/:id`. The build also copies static assets to `public/`. Keep the React source entrypoint `app/public/index.html` in the build. The static website alone cannot provide accounts, Gemini, checkout, or certificate verification.
 
 ## Configure before publishing

@@ -18,6 +18,18 @@ const matchesId = (course, id) => course.id === id || publicId(course.id) === id
 
 const {learnerId}=require('./learner-id');
 const {topicsFor}=require('./topics');
+const receipts=require('./receipts');
+const syncSeconds=240;
+
+// Keep static course material on the device. Only the newly finished lesson
+// needs its questions. All grading and certificate decisions stay on the server.
+function changeFor(result,lectureId,includeQuestions=false){
+  const {watched,credited,correct,submitted,ended,certificateId}=result;
+  const lesson=result.lectures.find(l=>l.id===lectureId);
+  const progress={id:lesson.id,watched:lesson.watched,resume:lesson.resume,ended:lesson.ended,best:lesson.best};
+  if(includeQuestions&&lesson.ended)progress.questions=lesson.questions;
+  return {progress,watched,credited,correct,submitted,ended,certificateId};
+}
 
 function mergeRange(ranges, start, end) {
   const merged = [];
@@ -110,6 +122,16 @@ function courseRoutes(db, auth, now = Date.now, published = catalog, billing = r
   db.migrate('course_enrollments',{access_type:"TEXT NOT NULL DEFAULT 'prior'",started_at:'TEXT'});
   db.migrate('course_certificates',{started_at:'TEXT',institute:'TEXT',topics:'TEXT'});
   const enrollment = db.prepare('SELECT progress, access_type, started_at FROM course_enrollments WHERE learner = ? AND course = ?');
+  const fromOrders=billing.mode==='live'||billing.mode==='test';
+  // Use the existing (learner,mode,status) order index without caching a
+  // permission in the browser. Refunded access is rechecked on every save.
+  const accessSQL=`EXISTS(SELECT 1 FROM course_orders
+    WHERE learner=? AND mode=? AND status='paid' AND product IN ('all',?))`;
+  const accessArgs=(user,course)=>[user.id,billing.mode,publicId(course.id)];
+  const allowed=fromOrders&&db.prepare(`SELECT progress FROM course_enrollments
+    WHERE learner=? AND course=? AND (access_type='prior' OR ${accessSQL})`);
+  const paidEnroll=fromOrders&&db.prepare(`INSERT OR IGNORE INTO course_enrollments
+    (learner,course,access_type,started_at) SELECT ?,?,'purchase',? WHERE ${accessSQL}`);
   const enroll = db.prepare('INSERT OR IGNORE INTO course_enrollments (learner, course, access_type, started_at) VALUES (?, ?, ?, ?)');
   const persist = db.prepare('UPDATE course_enrollments SET progress = ? WHERE learner = ? AND course = ?');
   const issued = db.prepare('SELECT id FROM course_certificates WHERE learner = ? AND course = ?');
@@ -126,11 +148,20 @@ function courseRoutes(db, auth, now = Date.now, published = catalog, billing = r
     return billing.hasAccess ? billing.hasAccess(user.id,course.id) : billing.hasPass(user.id);
   }
   async function stateFor(user,course) {
+    if(allowed){
+      const row=await allowed.get(user.id,course.id,...accessArgs(user,course));
+      return row?JSON.parse(row.progress):null;
+    }
     const record=await enrollment.get(user.id,course.id);
     return record && (record.access_type==='prior' || await entitled(user,course)) ? JSON.parse(record.progress) : null;
   }
   async function view(user,course,detail) {
-    return describe(course,await stateFor(user,course),(await issued.get(user.id,course.id))?.id,detail);
+    const [state,cert]=await Promise.all([stateFor(user,course),issued.get(user.id,course.id)]);
+    const data=describe(course,state,cert?.id,detail);
+    if(state&&detail&&fromOrders){
+      data.receiptNumber=(await receipts.forProduct(db,billing.mode,user.id,publicId(course.id)))?.number||null;
+    }
+    return data;
   }
   async function save(user,course,state) {
     await persist.run(JSON.stringify(state),user.id,course.id);
@@ -168,6 +199,12 @@ function courseRoutes(db, auth, now = Date.now, published = catalog, billing = r
   });
   router.get('/courses/:course',async(req,res)=>res.json(await view(req.user,req.course,true)));
   router.post('/courses/:course/enroll',async(req,res)=>{
+    if(paidEnroll){
+      await paidEnroll.run(req.user.id,req.course.id,new Date(now()).toISOString(),...accessArgs(req.user,req.course));
+      const course=await view(req.user,req.course,true);
+      if(!course.enrolled)return res.status(402).json({error:'Purchase this course or the all-course pass to enroll.'});
+      return res.json(course);
+    }
     if(await stateFor(req.user,req.course)===null && !await entitled(req.user,req.course))
       return res.status(402).json({error:'Purchase this course or the all-course pass to enroll.'});
     await enroll.run(req.user.id,req.course.id,'purchase',new Date(now()).toISOString());
@@ -176,7 +213,7 @@ function courseRoutes(db, auth, now = Date.now, published = catalog, billing = r
   router.param('lecture', async (req, res, next, id) => {
     req.lecture = req.course.lectures.find(lecture => lecture.id === id);
     if (!req.lecture) return res.status(404).json({ error: 'Lecture not found.' });
-    if (await stateFor(req.user, req.course) === null) return res.status(403).json({ error: 'Enroll to start this lecture.' });
+    // /progress and /checkpoint check enrollment inside their transactions.
     next();
   });
   const base = '/courses/:course/lectures/:lecture';
@@ -189,9 +226,16 @@ function courseRoutes(db, auth, now = Date.now, published = catalog, billing = r
     next();
   }
   router.post(base + '/play', validPosition, async (req, res) => {
+    const state=await stateFor(req.user,req.course);
+    if(!state)return res.status(403).json({error:'Enroll to start this lecture.'});
     const token = randomUUID();
     await startLease.run(req.user.id, token, req.course.id, req.lecture.id, req.position, now());
     await req.activity?.(req.user.id,'Started lecture',req.course.title+' · '+req.lecture.title);
+    if(req.body.sync===2){
+      const offset=req.lecture.clipStart||0;
+      const ranges=(state[req.lecture.id]?.ranges||[]).map(([a,b])=>[Math.max(0,a-offset),Math.min(req.lecture.duration,b-offset)]);
+      return res.json({token,syncSeconds,ranges});
+    }
     res.json({ token });
   });
   const sample = db.transaction(async req => {
@@ -209,7 +253,8 @@ function courseRoutes(db, auth, now = Date.now, published = catalog, billing = r
     const offset = lecture.clipStart || 0;
     // One active player per learner. Bound credit to elapsed server time at up
     // to 2x speed. A seek or a stale heartbeat establishes a fresh anchor.
-    if (elapsed <= 25 && delta > 0 && delta <= elapsed * 2 + 0.6) {
+    const expiry=req.body.sync===2?syncSeconds+30:25;
+    if (session.sampled_at>0 && elapsed <= expiry && delta > 0 && delta <= elapsed * 2 + 0.6) {
       const start = Math.max(session.position, position - elapsed * 2);
       if (position > start) lesson.ranges = mergeRange(lesson.ranges, offset + start, offset + position);
     }
@@ -221,6 +266,13 @@ function courseRoutes(db, auth, now = Date.now, published = catalog, billing = r
     }
     if (req.body.event === 'ended') await release.run(user.id, session.token);
     else await advance.run(position, req.body.event === 'stop' ? 0 : time, user.id);
+    if(req.body.sync===2&&req.body.event!=='ended'){
+      // A partial watch cannot award a certificate. Avoid reading the
+      // certificate or rebuilding the course and all its questions.
+      await persist.run(JSON.stringify(state),user.id,course.id);
+      const watched=lesson.ranges.reduce((n,[a,b])=>n+Math.max(0,Math.min(b,offset+lecture.duration)-Math.max(a,offset)),0);
+      return {partial:{progress:{id:lecture.id,watched:Math.floor(watched),resume:Math.max(0,lesson.resume-offset)}}};
+    }
     return { course: await save(user, course, state) };
   });
   router.post(base + '/progress', validPosition, async (req, res) => {
@@ -229,6 +281,8 @@ function courseRoutes(db, auth, now = Date.now, published = catalog, billing = r
     }
     const result = await sample.immediate(req);
     if (result.error) return res.status(result.status).json({ error: result.error });
+    if(result.partial)return res.json(result.partial);
+    if(req.body.sync===2)return res.json(changeFor(result.course,req.lecture.id,true));
     // Older tabs still expect the full course. End events always need it for
     // questions and any newly awarded certificate. Ordinary saves only change
     // playback counters, never the syllabus, video URLs or answer choices.
@@ -256,6 +310,7 @@ function courseRoutes(db, auth, now = Date.now, published = catalog, billing = r
     }
     const result = await grade.immediate(req);
     if (!result) return res.status(403).json({ error: 'Finish the video to open its checkpoint.' });
+    if(req.body.sync===2)result.course=changeFor(result.course,req.lecture.id);
     res.json(result);
   });
   // The API and QR landing page both expose only the public certificate fields.

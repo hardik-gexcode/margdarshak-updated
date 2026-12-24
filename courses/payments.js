@@ -39,6 +39,7 @@ function payments(database,auth,env=process.env,request=require('../provider-htt
       CREATE UNIQUE INDEX IF NOT EXISTS course_pending_product ON course_orders(learner,mode,product) WHERE status='pending';
       CREATE UNIQUE INDEX IF NOT EXISTS course_pending_approval ON course_orders(learner,mode,product) WHERE status='review';
       CREATE INDEX IF NOT EXISTS course_review_queue ON course_orders(mode,status,created_at);
+      CREATE INDEX IF NOT EXISTS course_coordinator_newest ON course_orders(mode,created_at) WHERE channel='coordinator';
       CREATE INDEX IF NOT EXISTS course_order_access ON course_orders(learner,mode,status);`);
     receipts.install(db);
   }

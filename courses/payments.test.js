@@ -228,7 +228,10 @@ test('all staff see pending coordinator requests but only one can decide, and on
     assert.equal(pdf.subarray(0,5).toString(),'%PDF-');
     assert.equal((pdf.toString('latin1').match(/\/Type \/Page\b/g)||[]).length,1);
   }
-  assert.ok((await api(course+'/enroll',{})).data.lectures[0].mediaUrl);
+  const classroom=(await api(course+'/enroll',{})).data;
+  assert.ok(classroom.lectures[0].mediaUrl);
+  assert.equal(classroom.receiptNumber,number);
+  assert.equal((await api(course+'/enroll',{})).data.receiptNumber,number);
   assert.equal((await api('/courses/110105156/enroll',{})).status,402);
   const history=(await api('/admin/payments?history=true',undefined,'',staff[2])).data;
   assert.equal(history.total,0);assert.ok(history.newest);assert.ok(history.rows[0].reviewed_by);

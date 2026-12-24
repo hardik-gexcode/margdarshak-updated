@@ -70,6 +70,8 @@ try {
       email TEXT NOT NULL,
       created_at TEXT DEFAULT (datetime('now'))
     );
+    CREATE INDEX IF NOT EXISTS sessions_by_email ON sessions(email);
+    CREATE INDEX IF NOT EXISTS learners_by_signup ON users(created_at DESC,id);
   `);
   if(db.remote) db.exec('CREATE TABLE IF NOT EXISTS avatars (learner TEXT PRIMARY KEY,id TEXT UNIQUE NOT NULL,mime TEXT NOT NULL,data BLOB NOT NULL);');
 } catch(e) {
@@ -271,6 +273,15 @@ app.post('/api/auth/reset-password',async(req,res)=>{
 async function auth(req, res, next) {
   const token = req.headers.authorization?.replace('Bearer ', '');
   if (!token) return res.status(401).json({ error: 'Unauthorized.' });
+  // A course or order request needs an identity, never a full profile, AI
+  // results or password hash. A single indexed join still checks revocation.
+  if(db && /^\/api\/(courses|payments)(?:[/?]|$)/i.test(req.originalUrl)){
+    const identity=await db.prepare(`SELECT u.id,u.name FROM sessions s
+      JOIN users u ON u.email=s.email WHERE s.token=?`).get(token);
+    if(!identity)return res.status(401).json({error:'Session expired. Please log in again.'});
+    req.user=identity;
+    return next();
+  }
   const email = await dbGetSession(token);
   if (!email) return res.status(401).json({ error: 'Session expired. Please log in again.' });
   const user = await dbGetUser(email);

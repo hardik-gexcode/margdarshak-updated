@@ -40,7 +40,14 @@ function storage(source) {
   }
   const db={
     isStore:true,remote,ready,
-    exec(sql){if(remote) setup.push(sql);else source.exec(sql);},
+    exec(sql){
+      if(!remote)return source.exec(sql);
+      // Send adjacent setup scripts in one network call without moving
+      // statements across column migrations or changing transaction order.
+      const i=setup.length-1;
+      if(typeof setup[i]==='string')setup[i]+='\n;\n'+sql;
+      else setup.push(sql);
+    },
     migrate(table,columns) {
       if(remote) return setup.push({table,columns});
       source.transaction(()=>{

@@ -11,7 +11,7 @@ const build=path.join(__dirname,'../build');
 const bundle=JSON.parse(fs.readFileSync(path.join(build,'asset-manifest.json'))).entrypoints
   .filter(name=>name.endsWith('.js')).map(name=>fs.readFileSync(path.join(build,name),'utf8')).join('\n');
 
-async function open(t,route,api,session=false){
+async function open(t,route,api,session=false,prepare){
   const errors=[];
   const log=new VirtualConsole();
   log.on('jsdomError',e=>errors.push(e.message));
@@ -29,6 +29,7 @@ async function open(t,route,api,session=false){
     w.HTMLDialogElement.prototype.showModal=function(){this.open=true;};
     w.HTMLDialogElement.prototype.close=function(){this.open=false;};
   }
+  prepare?.(w);
   w.eval(bundle);
   const wait=async selector=>{
     for(let i=0;i<120;i++){
@@ -129,6 +130,56 @@ test('the player merges a compact pause update without replacing the video or sy
   assert.match(label.textContent,/^5s of/);
   assert.equal(w.document.querySelector('video[src]'),v);
   assert.equal(v.src,src);
+});
+
+test('local playback updates and bookmarks avoid network saves until sync, pause and end',async t=>{
+  const course=catalog[0],lesson=course.lectures.find(l=>l.duration>300);
+  const detail=describe({...course,lectures:[lesson]}, {},null,true);
+  detail.receiptNumber=null;
+  const key='mg_resume:example:'+detail.id+':'+lesson.id;
+  let sample,ms=0;
+  const sent=[];
+  const {w,wait}=await open(t,'/courses/'+detail.id,(url,body)=>{
+    if(url==='/api/me')return {id:'example',name:'Learner'};
+    if(!body)return detail;
+    if(url.endsWith('/play'))return {token:'local',syncSeconds:240,ranges:[]};
+    sent.push(body.event);
+    const progress={id:lesson.id,watched:body.position,resume:body.position};
+    if(body.event==='ended'){
+      progress.ended=true;
+      progress.questions=lesson.questions.map(({prompt,options})=>({prompt,options}));
+      return {progress,ended:1,credited:lesson.duration};
+    }
+    return {progress};
+  },true,w=>{
+    const interval=w.setInterval.bind(w);
+    w.setInterval=(fn,delay,...args)=>{
+      if(delay===400){sample=fn;return 0;}
+      return interval(fn,delay,...args);
+    };
+    Object.defineProperty(w.performance,'now',{value:()=>ms});
+  });
+  const v=await wait('video[src]');
+  Object.defineProperties(v,{readyState:{value:4},paused:{value:false}});
+  const fire=name=>v.dispatchEvent(new w.Event(name));
+  const flush=()=>new Promise(r=>setTimeout(r,30));
+  v.currentTime=lesson.clipStart;
+  fire('playing');await flush();
+  function step(){ms+=5000;v.currentTime+=5;sample();}
+  for(let i=0;i<47;i++)step();
+  await flush();
+  assert.equal(JSON.parse(w.localStorage.getItem(key)).pos,235);
+  assert.match((await wait('.cp-lesson-footer span')).textContent,/3m of/);
+  assert.deepEqual(sent,[]);
+  step();await flush();
+  assert.deepEqual(sent,['tick']);
+  step();fire('pause');await flush();
+  assert.deepEqual(sent,['tick','stop']);
+  assert.equal(w.localStorage.getItem(key),null);
+  Object.defineProperty(v,'duration',{value:lesson.clipStart+lesson.duration});
+  v.currentTime=lesson.clipStart+lesson.duration;fire('ended');
+  await wait('dialog[open]');
+  assert.deepEqual(sent,['tick','stop','ended']);
 });
 
 test('player honors source bounds, resumes on the right clock and opens one checkpoint on seek',async t=>{

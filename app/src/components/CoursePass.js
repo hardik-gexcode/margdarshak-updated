@@ -130,9 +130,21 @@ export default function CoursePass({course,onAccess, enrolling}) {
       }catch{/* Keep the manual refresh available if the connection drops. */}
       finally{running=false;}
     }
-    const timer=setInterval(refresh,qrActive?6000:20000);
+    // A coordinator can take hours to review a request. Slow down unattended
+    // checks while retaining instant refresh on return and the manual button.
+    let attempts=0,timer;
+    function schedule(){
+      const delay=qrActive ? 6000 : Math.min(240000,20000*2**Math.min(4,Math.floor(attempts/3)));
+      timer=setTimeout(async()=>{
+        if(!active)return;
+        if(!document.hidden){attempts++;await refresh();}
+        if(active)schedule();
+      },delay);
+    }
+    schedule();
     window.addEventListener('focus',refresh);
-    return ()=>{active=false;clearInterval(timer);window.removeEventListener('focus',refresh);};
+    document.addEventListener('visibilitychange',refresh);
+    return ()=>{active=false;clearTimeout(timer);window.removeEventListener('focus',refresh);document.removeEventListener('visibilitychange',refresh);};
   },[waiting,qrActive,product,api,busy]);
   const total=quote?.amount??status?.price??(single?9900:59900);
   async function complete(path,data={}){
